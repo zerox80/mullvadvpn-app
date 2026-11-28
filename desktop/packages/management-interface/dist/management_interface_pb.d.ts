@@ -589,6 +589,8 @@ export namespace ErrorState {
     CUSTOM_TUNNEL_HOST_RESOLUTION_ERROR = 4,
     NETWORK_IPV4_UNAVAILABLE = 5,
     NETWORK_IPV6_UNAVAILABLE = 6,
+    NO_MATCHING_RELAY_ENTRY_UNAVAILABLE_IP_VERSION = 7,
+    NO_MATCHING_RELAY_IP_UNAVAILABLE_IP_VERSION = 8,
     }
 
 }
@@ -1879,11 +1881,6 @@ export class Settings extends jspb.Message {
     getUpdateDefaultLocation(): boolean;
     setUpdateDefaultLocation(value: boolean): Settings;
 
-    hasCustomVpn(): boolean;
-    clearCustomVpn(): void;
-    getCustomVpn(): CustomVpnSettings | undefined;
-    setCustomVpn(value?: CustomVpnSettings): Settings;
-
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Settings.AsObject;
     static toObject(includeInstance: boolean, msg: Settings): Settings.AsObject;
@@ -1909,7 +1906,6 @@ export namespace Settings {
         relayOverridesList: Array<RelayOverride.AsObject>,
         recents?: Recents.AsObject,
         updateDefaultLocation: boolean,
-        customVpn?: CustomVpnSettings.AsObject,
     }
 }
 
@@ -2368,10 +2364,7 @@ export class CustomVpnConfig extends jspb.Message {
     addPeers(value?: CustomVpnConfig.PeerConfig, index?: number): CustomVpnConfig.PeerConfig;
     getEnabled(): boolean;
     setEnabled(value: boolean): CustomVpnConfig;
-
-    hasName(): boolean;
-    clearName(): void;
-    getName(): string | undefined;
+    getName(): string;
     setName(value: string): CustomVpnConfig;
 
     serializeBinary(): Uint8Array;
@@ -2389,11 +2382,14 @@ export namespace CustomVpnConfig {
         tunnel?: CustomVpnConfig.TunnelConfig.AsObject,
         peersList: Array<CustomVpnConfig.PeerConfig.AsObject>,
         enabled: boolean,
-        name?: string,
+        name: string,
     }
 
 
     export class TunnelConfig extends jspb.Message { 
+
+        hasPrivateKey(): boolean;
+        clearPrivateKey(): void;
         getPrivateKey(): Uint8Array | string;
         getPrivateKey_asU8(): Uint8Array;
         getPrivateKey_asB64(): string;
@@ -2450,6 +2446,29 @@ export namespace CustomVpnConfig {
         }
     }
 
+}
+
+export class CustomVpnRawImport extends jspb.Message { 
+    getName(): string;
+    setName(value: string): CustomVpnRawImport;
+    getWireguardConfig(): string;
+    setWireguardConfig(value: string): CustomVpnRawImport;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): CustomVpnRawImport.AsObject;
+    static toObject(includeInstance: boolean, msg: CustomVpnRawImport): CustomVpnRawImport.AsObject;
+    static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+    static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+    static serializeBinaryToWriter(message: CustomVpnRawImport, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): CustomVpnRawImport;
+    static deserializeBinaryFromReader(message: CustomVpnRawImport, reader: jspb.BinaryReader): CustomVpnRawImport;
+}
+
+export namespace CustomVpnRawImport {
+    export type AsObject = {
+        name: string,
+        wireguardConfig: string,
+    }
 }
 
 export class CustomVpnSettings extends jspb.Message { 
@@ -3085,6 +3104,11 @@ export class DaemonEvent extends jspb.Message {
     getLeakInfo(): LeakInfo | undefined;
     setLeakInfo(value?: LeakInfo): DaemonEvent;
 
+    hasCustomVpnSettings(): boolean;
+    clearCustomVpnSettings(): void;
+    getCustomVpnSettings(): CustomVpnSettings | undefined;
+    setCustomVpnSettings(value?: CustomVpnSettings): DaemonEvent;
+
     getEventCase(): DaemonEvent.EventCase;
 
     serializeBinary(): Uint8Array;
@@ -3107,6 +3131,7 @@ export namespace DaemonEvent {
         removeDevice?: RemoveDeviceEvent.AsObject,
         newAccessMethod?: AccessMethodSetting.AsObject,
         leakInfo?: LeakInfo.AsObject,
+        customVpnSettings?: CustomVpnSettings.AsObject,
     }
 
     export enum EventCase {
@@ -3119,6 +3144,7 @@ export namespace DaemonEvent {
         REMOVE_DEVICE = 6,
         NEW_ACCESS_METHOD = 7,
         LEAK_INFO = 8,
+        CUSTOM_VPN_SETTINGS = 9,
     }
 
 }

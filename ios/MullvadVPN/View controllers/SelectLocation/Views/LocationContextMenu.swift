@@ -10,7 +10,7 @@ extension ExitLocationView {
             case let location as CustomListLocationNode:
                 Section(LocalizedStringKey(location.name)) {
                     Button {
-                        viewModel.showEditCustomList(name: location.name)
+                        customListSheetType = .edit(location.customList)
                     } label: {
                         HStack {
                             Text("Edit list")
@@ -20,26 +20,15 @@ extension ExitLocationView {
                     }
 
                     Button(role: .destructive) {
-                        alert = .init(
-                            type: .warning,
-                            messages: ["Do you want to delete the list **\(location.name)**?"],
-                            actions: [
-                                .init(
-                                    type: .destructivePrimary,
-                                    title: "Delete list",
-                                    handler: {
-                                        viewModel.delete(customList: location.customList)
-                                        alert = nil
-                                    }
-                                ),
-                                .init(
-                                    type: .secondary,
-                                    title: "Cancel",
-                                    handler: {
-                                        alert = nil
-                                    }
-                                ),
-                            ]
+                        alert = .deleteCustomListAlert(
+                            customListName: location.name,
+                            onDelete: {
+                                viewModel.delete(customList: location.customList)
+                                alert = nil
+                            },
+                            onCancel: {
+                                alert = nil
+                            }
                         )
                     } label: {
                         HStack {
@@ -53,11 +42,13 @@ extension ExitLocationView {
             default:
                 if let customListNode = location.parent?.asCustomListNode {
                     Button(role: .destructive) {
-                        viewModel
-                            .removeLocationFromCustomList(
-                                location: location,
-                                customListName: customListNode.name
-                            )
+                        Task {
+                            await viewModel
+                                .removeLocationFromCustomList(
+                                    location: location,
+                                    customListName: customListNode.name
+                                )
+                        }
                         UIImpactFeedbackGenerator(
                             style: .medium
                         )
@@ -94,11 +85,13 @@ extension ExitLocationView {
                     return isAlreadyInList
                 }
                 Button(customList.name) {
-                    viewModel
-                        .addLocationToCustomList(
-                            location: location,
-                            customListName: customList.name
-                        )
+                    Task {
+                        await viewModel
+                            .addLocationToCustomList(
+                                location: location,
+                                customListName: customList.name
+                            )
+                    }
                     UIImpactFeedbackGenerator(
                         style: .medium
                     )
@@ -115,7 +108,7 @@ extension ExitLocationView {
                         title: "Create",
                         identifier: nil,
                         handler: { listName in
-                            viewModel
+                            await viewModel
                                 .addLocationToCustomList(
                                     location: location,
                                     customListName: listName

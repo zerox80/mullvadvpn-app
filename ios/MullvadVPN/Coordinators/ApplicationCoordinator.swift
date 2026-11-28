@@ -284,17 +284,14 @@ final class ApplicationCoordinator: Coordinator, Presenting, @preconcurrency Roo
     ) -> Bool {
         context.dismissedRoutes.allSatisfy { dismissedRoute in
             /*
-             Prevent dismissal of "out of time" route in response to device state change when
-             making payment. It will dismiss itself once done.
+             Prevent dismissal of "out of time" route in response to device state change. It
+             will dismiss itself once payment is done.
              */
-            if dismissedRoute.route == .outOfTime {
-                guard let coordinator = dismissedRoute.coordinator as? OutOfTimeCoordinator else {
-                    return false
-                }
-                return !coordinator.isMakingPayment
+            return if dismissedRoute.route == .outOfTime {
+                false
+            } else {
+                true
             }
-
-            return true
         }
     }
 
@@ -968,6 +965,8 @@ final class ApplicationCoordinator: Coordinator, Presenting, @preconcurrency Roo
     }
 
     private func addTunnelObserver() {
+        updateDeviceInfo(deviceState: tunnelManager.deviceState)
+
         let tunnelObserver =
             TunnelBlockObserver(
                 didUpdateTunnelStatus: { [weak self] _, tunnelStatus in
@@ -982,12 +981,9 @@ final class ApplicationCoordinator: Coordinator, Presenting, @preconcurrency Roo
                     self?.checkForMigratedSettings()
                 }
             )
-
-        tunnelManager.addObserver(tunnelObserver)
-
         self.tunnelObserver = tunnelObserver
 
-        updateDeviceInfo(deviceState: tunnelManager.deviceState)
+        tunnelManager.addObserver(tunnelObserver)
     }
 
     private func deviceStateDidChange(_ deviceState: DeviceState, previousDeviceState: DeviceState) {
@@ -1105,13 +1101,14 @@ final class ApplicationCoordinator: Coordinator, Presenting, @preconcurrency Roo
                             alertViewController.onDismiss?()
                             navigateToAppStore()
                         }
-                        tunnelManager.addObserver(tunnelObserver)
 
                         // Turn off IAN and trigger a tunnel reconnection.
                         let newIncludeAllNetworksSettings = IncludeAllNetworksSettings(
                             includeAllNetworksState: .off,
                             localNetworkSharingState: tunnelManager.settings.includeAllNetworks.localNetworkSharingState
                         )
+
+                        tunnelManager.addObserver(tunnelObserver)
                         tunnelManager.updateSettings([.includeAllNetworks(newIncludeAllNetworksSettings)])
                     }
                 ),

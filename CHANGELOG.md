@@ -30,8 +30,11 @@ Line wrap the file at 100 chars.                                              Th
 
 #### Linux
 - Add back support for managing DNS via NetworkManager.
+- Add a build option that disables the GUI update notification in packages.
 
 ### Changed
+- The `Automatic` anti-censorship method is now faster at finding a working method. It tries
+  multiple obfuscators during the connecting state, and picks the first working one.
 - Update LWO to improved v2 protocol.
 - Remove `mullvad tunnel set daita-direct-only` command. Superseded by automatic multihop setting.
 - Improve obfuscation performance by using GotaTun. This mainly affects Shadowsocks.
@@ -106,6 +109,16 @@ Line wrap the file at 100 chars.                                              Th
 #### Windows
 - Apply gRPC pipe ownership check correctly on Windows. This fixes the advisory
   `GHSA-wchj-r66m-4m48`.
+
+
+## [2026.6] - 2026-11-25
+This release is identical to 2026.6-beta1.
+
+
+## [2026.6-beta1] - 2026-11-13
+### Fixed
+#### macOS
+- Add support for eslogger format version 12. This fixes Split Tunneling on macOS 27.3.
 
 
 ## [2026.5] - 2026-09-11

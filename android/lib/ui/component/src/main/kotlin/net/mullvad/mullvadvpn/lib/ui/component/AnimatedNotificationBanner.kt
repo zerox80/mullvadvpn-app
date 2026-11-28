@@ -25,12 +25,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLocaleList
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.toUpperCase
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
+import net.mullvad.mullvadvpn.lib.common.compose.rememberPrevious
 import net.mullvad.mullvadvpn.lib.model.InAppNotification
 import net.mullvad.mullvadvpn.lib.model.MultihopMigrationData
 import net.mullvad.mullvadvpn.lib.model.StatusLevel
@@ -126,7 +128,7 @@ private fun Notification(modifier: Modifier = Modifier, notificationBannerData: 
             },
         )
         Text(
-            text = title.toUpperCase(),
+            text = title.toUpperCase(LocalLocaleList.current.first()),
             modifier =
                 Modifier.constrainAs(textTitle) {
                         top.linkTo(parent.top)

@@ -5,7 +5,6 @@ import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.time.Duration
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -81,7 +80,6 @@ class ConnectViewModel(
             showNotificationPromptEffect(),
         )
 
-    @OptIn(FlowPreview::class)
     val uiState: StateFlow<ConnectUiState> =
         combine(
                 connectionPath(),
@@ -141,6 +139,7 @@ class ConnectViewModel(
                 )
             }
             .launchOnStart { accountRepository.fetchAccountData(ignoreLastSuccessful = false) }
+            .launchOnStart { deviceRepository.updateDevice() }
             .stateIn(
                 viewModelScope,
                 SharingStarted.WhileSubscribed(VIEW_MODEL_STOP_TIMEOUT),
@@ -153,7 +152,6 @@ class ConnectViewModel(
                 accountRepository.fetchAccountData()
             }
         }
-        viewModelScope.launch { deviceRepository.updateDevice() }
     }
 
     fun onDisconnectClick() {

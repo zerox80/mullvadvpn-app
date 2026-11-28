@@ -40,16 +40,16 @@ Supported versions: The three most recent major releases. Both Intel (x86-64) an
 
 | Version          | Architecture   | Type of test |
 |------------------|----------------|--------------|
-| 14 (Sonoma)      | x86-64 (Intel) | e2e          |
-| 14 (Sonoma)      | ARM64          | e2e, manual  |
+| 15 (Sequoia)     | x86-64 (Intel) | manual       |
 | 15 (Sequoia)     | ARM64          | e2e, manual  |
 | 26 (Tahoe)       | ARM64          | e2e, manual  |
+| 27 (Golden Gate) | ARM64          | e2e, manual  |
 
 ### Linux
 
 Supported versions:
 - **Ubuntu**: The two latest LTS releases and the latest non-LTS release
-- **Fedora**: Versions that are not yet [EOL](https://fedoraproject.org/wiki/End_of_life)
+- **Fedora**: Versions that are not yet End of Life.
 - **Debian**: 12 and newer
 
 Both x86-64 and ARM64 are supported on all supported distributions.
@@ -64,10 +64,11 @@ DEs, but we don't regularly test those.
 | Debian 12              | x86-64       | manual       |
 | Debian 13              | x86-64       | e2e, manual  |
 | Ubuntu 24.04           | x86-64       | e2e, manual  |
-| Ubuntu 25.10           | x86-64       | e2e, manual  |
 | Ubuntu 26.04           | x86-64       | e2e, manual  |
+| Ubuntu 26.10           | x86-64       | e2e, manual  |
 | Fedora 43              | x86-64       | e2e, manual  |
 | Fedora 44              | x86-64       | e2e, manual  |
+| Fedora 45              | x86-64       | e2e, manual  |
 
 ## Android
 

@@ -74,6 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ${{ needs.prepare-linux.outputs.container_image }}
+      # Required for creating the namespaces for nftables snapshot tests
+      options: --privileged
 
     strategy:
       matrix:
@@ -115,6 +117,12 @@ jobs:
 
       - name: Test crates
         run: ci/cargo-ci.sh test --workspace
+
+      - name: Run nftables snapshot tests
+        if: ${{ matrix.rust == 'stable' }}
+        # TODO: Debian 11 is too old, so we are not testing cgroup2. Pass --features cgroup2 when
+        # container has been updated.
+        run: ci/cargo-ci.sh test -p talpid-core --test nftables_snapshot -- --ignored
 
   build-macos:
     runs-on: macos-latest
