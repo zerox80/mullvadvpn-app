@@ -1,5 +1,7 @@
 package net.mullvad.mullvadvpn.lib.usecase
 
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -9,6 +11,8 @@ import net.mullvad.mullvadvpn.lib.common.util.isWhenNeededMultihop
 import net.mullvad.mullvadvpn.lib.common.util.relaylist.FilteredCountry
 import net.mullvad.mullvadvpn.lib.common.util.relaylist.RelayMetadataMap
 import net.mullvad.mullvadvpn.lib.common.util.relaylist.filter
+import net.mullvad.mullvadvpn.lib.common.util.relaylist.relaysSize
+import net.mullvad.mullvadvpn.lib.di.UiScope
 import net.mullvad.mullvadvpn.lib.grpc.ManagementService
 import net.mullvad.mullvadvpn.lib.model.Constraint
 import net.mullvad.mullvadvpn.lib.model.DiscardedRelay
@@ -30,8 +34,12 @@ import net.mullvad.mullvadvpn.lib.repository.SettingsRepository
 data class FilteredCountries(
     val countries: List<RelayItem.Location.Country> = emptyList(),
     val relayMetadata: RelayMetadataMap = emptyMap(),
+    val relayListMetaData: RelayListMetaData =
+        RelayListMetaData(filteredRelays = countries.size, allRelays = countries.size),
 )
 
+@Inject
+@SingleIn(UiScope::class)
 class FilteredRelayListUseCase(
     private val relayListRepository: RelayListRepository,
     private val settingsRepository: SettingsRepository,
@@ -97,7 +105,15 @@ class FilteredRelayListUseCase(
             val filtered = relayList.filter(partitions.relevantHostnames())
             val countries = filtered.map { it.country }
             val metadata = buildMap { filtered.map { it.relayMetadata }.forEach(::putAll) }
-            FilteredCountries(countries = countries, relayMetadata = metadata)
+            FilteredCountries(
+                countries = countries,
+                relayMetadata = metadata,
+                relayListMetaData =
+                    RelayListMetaData(
+                        filteredRelays = countries.relaysSize(),
+                        allRelays = partitions.allRelaysSize(),
+                    ),
+            )
         }
 
     private fun RelayPartitions.relevantHostnames(): Map<PartitionHostname, NeedsOtherEntry> {
@@ -105,6 +121,8 @@ class FilteredRelayListUseCase(
             discards.filter { it.shouldBeShown() }.associate { it.hostname to false }
         return matches + discardsToShow
     }
+
+    private fun RelayPartitions.allRelaysSize() = matches.size + discards.size
 
     private fun DiscardedRelay.shouldBeShown(): Boolean =
         with(why) {
@@ -134,12 +152,14 @@ class FilteredRelayListUseCase(
                         when (ownershipProviderSource) {
                             RelayHopType.ENTRY ->
                                 relaySettings.relayConstraints.wireguardConstraints.entryProviders
+
                             RelayHopType.EXIT -> relaySettings.relayConstraints.providers
                         },
                     ownership =
                         when (ownershipProviderSource) {
                             RelayHopType.ENTRY ->
                                 relaySettings.relayConstraints.wireguardConstraints.entryOwnership
+
                             RelayHopType.EXIT -> relaySettings.relayConstraints.ownership
                         },
                 ),
@@ -157,3 +177,8 @@ class FilteredRelayListUseCase(
             ownership = relaySettings.relayConstraints.ownership,
         )
 }
+
+data class RelayListMetaData(
+    val filteredRelays: Int,
+    val allRelays: Int,
+)

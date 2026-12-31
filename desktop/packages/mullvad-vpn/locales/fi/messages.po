@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: mullvad-app\n"
 "Language-Team: Finnish\n"
 "Language: fi_FI\n"
-"PO-Revision-Date: 2026-10-15 07:52\n"
+"PO-Revision-Date: 2026-12-16 15:34\n"
 
 msgid "%(amount)d more..."
 msgstr "%(amount)d lisää..."
@@ -63,6 +63,9 @@ msgstr "Tiliasetukset"
 msgid "Add"
 msgstr "Lisää"
 
+msgid "Always"
+msgstr "Aina"
+
 msgid "Any"
 msgstr "Mikä tahansa"
 
@@ -71,6 +74,9 @@ msgstr "Ota käyttöön"
 
 msgid "Automatic"
 msgstr "Automaattinen"
+
+msgid "Automatic (%(location)s)"
+msgstr "Automaattinen (%(location)s)"
 
 msgid "Back"
 msgstr "Takaisin"
@@ -113,6 +119,9 @@ msgstr "Yhdistetään"
 
 msgid "CONNECTING..."
 msgstr "YHDISTETÄÄN..."
+
+msgid "Continue"
+msgstr "Jatka"
 
 msgid "Create"
 msgstr "Luo"
@@ -168,9 +177,6 @@ msgstr "Muokkaa"
 msgid "Enable"
 msgstr "Ota käyttöön"
 
-msgid "Enable anyway"
-msgstr "Ota silti käyttöön"
-
 #. Error message shown trying to login but the app fails
 #. to fetch the list of registered devices.
 msgid "Failed to fetch list of devices"
@@ -179,8 +185,8 @@ msgstr "Laiteluettelon nouto epäonnistui"
 msgid "FAILED TO SECURE CONNECTION"
 msgstr "YHTEYDEN SUOJAAMINEN EPÄONNISTUI"
 
-msgid "Filters"
-msgstr "Suodattimet"
+msgid "Go back"
+msgstr "Palaa takaisin"
 
 #. Button label for system settings.
 msgid "Go to System Settings"
@@ -195,11 +201,17 @@ msgstr "Opas"
 msgid "Import"
 msgstr "Tuo"
 
+msgid "Internet"
+msgstr "Internet"
+
 msgid "IPv4"
 msgstr "IPv4"
 
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "Kill switch"
+msgstr "Tappokytkin"
 
 msgid "Learn more"
 msgstr "Lisätietoja"
@@ -210,6 +222,9 @@ msgstr "alle vuorokausi"
 msgid "less than a day left"
 msgstr "alle vuorokausi jäljellä"
 
+msgid "Lockdown mode"
+msgstr "Lukitustila"
+
 #. This refers to the multihop setting in the VPN settings view. This is
 #. displayed when the feature is on.
 msgid "Multihop"
@@ -217,6 +232,9 @@ msgstr "Multihop"
 
 msgid "Name"
 msgstr "Nimi"
+
+msgid "Never"
+msgstr "Ei koskaan"
 
 msgid "New list"
 msgstr "Uusi luettelo"
@@ -251,8 +269,6 @@ msgstr "Salasana"
 msgid "Port"
 msgstr "Portti"
 
-#. This refers to the quantum resistance setting in the WireGuard settings view.
-#. This is displayed when the feature is on.
 msgid "Quantum resistance"
 msgstr "Kvanttihyökkäysten esto"
 
@@ -279,15 +295,20 @@ msgstr "Pakollinen"
 msgid "Save"
 msgstr "Tallenna"
 
+msgid "Search entry location or server"
+msgstr "Hae tulosijaintia tai -palvelinta"
+
+msgid "Search exit location or server"
+msgstr "Hae lähtösijaintia tai -palvelinta"
+
 msgid "Search for..."
 msgstr "Hae..."
 
-#. Placeholder text for search field in select location view
-msgid "Search locations or servers"
-msgstr "Hae sijainteja tai palvelimia"
-
 msgid "SECURE CONNECTION"
 msgstr "SUOJATTU YHTEYS"
+
+msgid "Selected"
+msgstr "Valittu"
 
 #. Text for button that sets a location as entry relay.
 msgid "Set as entry"
@@ -305,6 +326,11 @@ msgstr "Järjestelmän oletusarvo"
 
 msgid "Test"
 msgstr "Testaa"
+
+#. Error message informing the user that they have too many failed login
+#. attempts and must wait for a while until they can try to login again.
+msgid "Too many login attempts, please try again later"
+msgstr ""
 
 msgid "Troubleshoot"
 msgstr "Vianetsintä"
@@ -327,6 +353,20 @@ msgstr "Käytä"
 msgid "Username"
 msgstr "Käyttäjätunnus"
 
+msgid "When needed"
+msgstr "Tarvittaessa"
+
+msgid "Your device"
+msgstr "Laitteesi"
+
+#. Accessibility label for carousel slides.
+#. Available placeholders:
+#. %(index)s - Will be replaced with the active slide number.
+#. %(total)s - Will be replaced with the total number of slides.
+msgctxt "accessibility"
+msgid "%(index)s of %(total)s"
+msgstr "%(index)s/%(total)s"
+
 #. Text for screen readers to describe the LWO settings navigation button.
 #. Available placeholders:
 #. %(lwo)s - will be replaced with LWO
@@ -344,6 +384,11 @@ msgstr "%(title)s, Näkymä ladattu"
 msgctxt "accessibility"
 msgid "%(wireguard)s port settings"
 msgstr "%(wireguard)s-porttiasetukset"
+
+#. Accessibility description for the list of active filters.
+msgctxt "accessibility"
+msgid "Active filters"
+msgstr "Käytössä olevat suodattimet"
 
 #. This is an accessibility label for a button that adds a location to a custom list.
 #. Available placeholders:
@@ -364,10 +409,24 @@ msgctxt "accessibility"
 msgid "Add a new custom list"
 msgstr "Lisää uusi mukautettu luettelo"
 
-#. Accessibility description for button clearing the ownership filter.
+#. Accessibility label for link to anti-censorship settings.
 msgctxt "accessibility"
-msgid "Clear ownership filter"
-msgstr "Tyhjennä omistajuussuodatin"
+msgid "Anti-censorship settings"
+msgstr "Sensuurinesto-asetukset"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic"
+msgstr "Automaattinen"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic multihop"
+msgstr "Automaattinen multihop"
+
+msgctxt "accessibility"
+msgid "Clear search"
+msgstr "Tyhjennä haku"
 
 msgctxt "accessibility"
 msgid "Close notification"
@@ -377,12 +436,38 @@ msgctxt "accessibility"
 msgid "Collapse %(location)s"
 msgstr "Näytä vähemmän: %(location)s"
 
-#. Accessibility label for a button that connects to a location.
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the entry location.
+msgctxt "accessibility"
+msgid "Configure filters for entry location"
+msgstr "Määritä tulosijainnin suodattimet"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the exit location.
+msgctxt "accessibility"
+msgid "Configure filters for exit location"
+msgstr "Määritä lähtösijainnin suodattimet"
+
+#. Accessibility label for button that connects and sets an exit location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect and use %(location)s as exit"
+msgstr "Muodosta yhteys ja käytä sijaintia %(location)s lähtösijaintina"
+
+#. Accessibility label for button that connects to a location.
 #. Available placeholders:
 #. %(location)s - The name of the location that will be connected to when the button is clicked.
 msgctxt "accessibility"
 msgid "Connect to %(location)s"
 msgstr "Yhdistä sijaintiin %(location)s"
+
+#. Accessibility label for button that connects to a location and uses an automatic entry.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect to %(location)s, will connect via an automatic entry"
+msgstr "Muodosta yhteys kohteeseeen %(location)s käyttämällä automaattista tulosijaintia"
 
 #. Provided to accessibility tools such as screenreaders to describe a button
 #. which copies the account number to the clipboard.
@@ -395,6 +480,11 @@ msgctxt "accessibility"
 msgid "DAITA information carousel"
 msgstr "DAITA-tietokaruselli"
 
+#. Accessibility label for link to DAITA settings.
+msgctxt "accessibility"
+msgid "DAITA settings"
+msgstr "DAITA-asetukset"
+
 #. Accessibility label for button to delete a custom list.
 #. The placeholder is replaced with the name of the custom list.
 msgctxt "accessibility"
@@ -406,6 +496,12 @@ msgstr "Poista mukautettu luettelo %(listName)s"
 msgctxt "accessibility"
 msgid "Edit custom list %(listName)s"
 msgstr "Muokkaa mukautettua luetteloa %(listName)s"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that entry location filters are disabled due to the use of the Automatic entry location.
+msgctxt "accessibility"
+msgid "Entry location filters are overridden due to use of Automatic entry location"
+msgstr "Tulosijaintisuodattimet ohitetaan automaattisen tulosijainnin käytön takia"
 
 msgctxt "accessibility"
 msgid "Expand %(location)s"
@@ -444,6 +540,36 @@ msgctxt "accessibility"
 msgid "Hide account number"
 msgstr "Piilota tilin numero"
 
+#. Accessibility label for illustration of multihop entry set to automatic.
+msgctxt "accessibility"
+msgid "Illustration showing multihop entry set to automatic"
+msgstr "Havainnekuva esittää multihopin tulopaikan asetettuna automaattiseksi"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "accessibility"
+msgid "Illustration showing separate filters for entry and exit locations"
+msgstr "Havainnekuva esittää erillisiä suodattimia tulo- ja lähtösijainneille"
+
+#. Alt text for an illustration showing traffic when using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop"
+msgstr "Havainnekuva esittää liikennettä multihopia käytettäessä"
+
+#. Alt text for an illustration showing traffic when using multihop with the "Always" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"Always\" mode enabled"
+msgstr "Havainnekuva esittää liikennettä, kun aina-tila on käytössä multihopia käytettäessä"
+
+#. Alt text for an illustration showing traffic when using multihop with the "When needed" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"When needed\" mode enabled"
+msgstr "Havainnekuva esittää liikennettä, kun tarvittaessa-tila on käytössä multihopia käytettäessä"
+
+#. Alt text for an illustration showing traffic without using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic without using multihop"
+msgstr "Havainnekuva esittää liikennettä ilman multihopia"
+
 #. Alt text for an illustration showing VPN traffic with DAITA.
 msgctxt "accessibility"
 msgid "Illustration showing VPN traffic with DAITA enabled"
@@ -469,6 +595,11 @@ msgstr "Kirjaudu sisään tilille numero %(accountNumber)s"
 msgctxt "accessibility"
 msgid "More information"
 msgstr "Lisätietoja"
+
+#. Accessibility label for a carousel that explains the multihop feature to the user.
+msgctxt "accessibility"
+msgid "Multihop information carousel"
+msgstr "Multihop-tietokaruselli"
 
 #. Accessibility label for link to go to download page.
 msgctxt "accessibility"
@@ -517,6 +648,10 @@ msgctxt "accessibility"
 msgid "Previous slide"
 msgstr "Edellinen dia"
 
+msgctxt "accessibility"
+msgid "Read more about the automatic entry location"
+msgstr "Lue lisää automaattisesta tulosijainnista"
+
 #. Accessibility label for button to remove a location from a custom list.
 #. The first placeholder is replaced with the name of the location.
 #. The second placeholder is replaced with the name of the custom list.
@@ -536,6 +671,28 @@ msgctxt "accessibility"
 msgid "Remove item"
 msgstr "Poista kohde"
 
+#. Accessibility description for button removing the ownership filter.
+msgctxt "accessibility"
+msgid "Remove ownership filter"
+msgstr "Poista omistajuussuodatin"
+
+#. Accessibility description for button to remove the ownership filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove ownership filter (inactive)"
+msgstr "Poista omistajuussuodatin (ei aktiivinen)"
+
+#. Accessibility description for button removing the providers filter.
+msgctxt "accessibility"
+msgid "Remove providers filter"
+msgstr "Poista palveluntarjoajasuodatin"
+
+#. Accessibility description for button to remove the providers filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove providers filter (inactive)"
+msgstr "Poista palveluntarjoajasuodatin (ei aktiivinen)"
+
 msgctxt "accessibility"
 msgid "Select location. Current location is %(location)s"
 msgstr "Valitse sijainti. Nykyinen sijainti on %(location)s."
@@ -553,6 +710,17 @@ msgstr "Näytä tilin numero"
 msgctxt "accessibility"
 msgid "UDP-over-TCP settings"
 msgstr "UDP TCP:n kautta -asetukset"
+
+#. Accessibility label for button that sets an entry location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Use %(location)s as entry"
+msgstr "Käytä sijaintia %(location)s tulosijaintina"
+
+msgctxt "accessibility"
+msgid "Use automatic entry location"
+msgstr "Käytä automaattista tulosijaintia"
 
 msgctxt "accessibility"
 msgid "Use the right arrow key to focus the settings button."
@@ -837,6 +1005,11 @@ msgctxt "app-info-view"
 msgid "Enable to get notified when new beta versions of the app are released."
 msgstr "Ota käyttöön, niin saat ilmoituksen uusista sovelluksen beetaversioista."
 
+#. Label for migrated settings list item.
+msgctxt "app-info-view"
+msgid "Migrated settings"
+msgstr "Siirretyt asetukset"
+
 msgctxt "app-info-view"
 msgid "This option is unavailable while using a beta version."
 msgstr "Tämä toiminto ei ole käytössä beetaversiossa."
@@ -1068,12 +1241,6 @@ msgstr "%(city)s (%(hostname)s)"
 msgctxt "connect-view"
 msgid "Active features"
 msgstr "Käytössä olevat ominaisuudet"
-
-#. This is used as a feature indicator to show that multihop is used
-#. to enable the connection.
-msgctxt "connect-view"
-msgid "Automatic multihop"
-msgstr "Automaattinen multihop"
 
 msgctxt "connect-view"
 msgid "Congrats!"
@@ -1381,14 +1548,24 @@ msgctxt "error-boundary-view"
 msgid "Something went wrong. Please contact us at %(email)s"
 msgstr "Jokin meni vikaan. Ota meihin yhteyttä osoitteeseen %(email)s"
 
-#. Title label in navigation bar
+#. Title label in navigation bar for entry location filters
 msgctxt "filter-nav"
-msgid "Filter"
-msgstr "Suodata"
+msgid "Entry filter"
+msgstr "Tulosuodatin"
+
+#. Title label in navigation bar for exit location filters
+msgctxt "filter-nav"
+msgid "Exit filter"
+msgstr "Poistumissuodatin"
 
 msgctxt "filter-view"
 msgid "All providers"
 msgstr "Kaikki palveluntarjoajat"
+
+#. Info text describing that filters are not applied when an automatic location is used.
+msgctxt "filter-view"
+msgid "Filters are overridden when using an automatic location"
+msgstr "Suodattimet ohitetaan automaattista sijaintia käytettäessä"
 
 msgctxt "filter-view"
 msgid "Mullvad owned only"
@@ -1425,9 +1602,12 @@ msgctxt "in-app-notifications"
 msgid "%(suggestedUpgradeVersion)s is ready to be installed."
 msgstr "%(suggestedUpgradeVersion)s on valmis asennettavaksi."
 
+#. Message shown in the in-app notification when Lockdown mode is enabled and the internet is blocked.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "in-app-notifications"
-msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Please click “Connect“ or disable “%(lockdownModeSettingName)s“ to unblock internet."
-msgstr "<a>%(lockdownModeSettingName)s</a> on käytössä. Poista internetin esto napsauttamalla Yhdistä tai poistamalla %(lockdownModeSettingName)s käytöstä."
+msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Connect to a location or disable %(lockdownModeSettingName)s to unblock the internet. Apps excluded with split tunneling might not work properly in this mode."
+msgstr "<a>%(lockdownModeSettingName)s</a> on käytössä. Poista internetin esto muodostamalla yhteys sijaintiin tai poistamalla %(lockdownModeSettingName)s käytöstä. Sovellukset, jotka on suljettu pois split tunnelingilla, eivät välttämättä toimi oikein tässä tilassa."
 
 msgctxt "in-app-notifications"
 msgid "ACCOUNT CREDIT EXPIRES SOON"
@@ -1449,6 +1629,10 @@ msgstr "VERKKOYHTEYS ESTETTY"
 msgctxt "in-app-notifications"
 msgid "Click here to install update."
 msgstr "Asenna päivitys napsauttamalla tätä."
+
+msgctxt "in-app-notifications"
+msgid "Click here to read more"
+msgstr "Lue lisää napsauttamalla tästä"
 
 #. Notification subtitle when the installer failed.
 msgctxt "in-app-notifications"
@@ -1533,6 +1717,10 @@ msgctxt "in-app-notifications"
 msgid "READY TO INSTALL UPDATE"
 msgstr "VALMIS PÄIVITYKSEN ASENNUKSEEN"
 
+msgctxt "in-app-notifications"
+msgid "RESOLVE CONNECTION ISSUES"
+msgstr "RATKAISE YHTEYSONGELMAT"
+
 #. Accessibility label for the button to retry download of the installer.
 msgctxt "in-app-notifications"
 msgid "Retry download of the installer"
@@ -1547,6 +1735,18 @@ msgstr "Yritä asennusta uudelleen"
 msgctxt "in-app-notifications"
 msgid "Send problem report"
 msgstr "Lähetä ongelmaraportti"
+
+msgctxt "in-app-notifications"
+msgid "SETTINGS MIGRATED"
+msgstr "ASETUKSET SIIRRETTIIN"
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
+msgstr "Jotkin asetuksistasi on siirretty. Tarkista muutokset ja ratkaise ongelmat."
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes."
+msgstr "Jotkin asetuksistasi on siirretty, tarkista muutokset."
 
 #. Notification subtitle when the installer verification failed.
 msgctxt "in-app-notifications"
@@ -1612,6 +1812,28 @@ msgstr "VAHVISTUS ON SUORITETTU! KÄYNNISTETÄÄN ASENNUSOHJELMAA..."
 msgctxt "in-app-notifications"
 msgid "VERIFICATION FAILED"
 msgstr "VAHVISTUS EPÄONNISTUI"
+
+#. Third paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s doesn’t protect you if you manually disconnect or quit the app. If that’s something you want, you can enable %(lockdownModeSettingName)s."
+msgstr "%(killSwitchSettingName)s ei suojaa sinua, jos katkaiset yhteyden manuaalisesti tai poistut sovelluksesta. Jos haluat käyttää toimintoa, voit ottaa %(lockdownModeSettingName)sn käyttöön."
+
+#. Second paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is a core part of the app’s leak prevention, and can’t be disabled."
+msgstr "%(killSwitchSettingName)s on keskeinen osa sovelluksen vuotojen estoa, eikä sitä voi poistaa käytöstä."
+
+#. First paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is active while you’re connected to the VPN. It automatically blocks all network traffic if your network, internet connection or the VPN tunnel stops working. Once your connection is restored, the app will unblock your traffic."
+msgstr "%(killSwitchSettingName)s on aktiivinen, kun olet yhteydessä VPN:ään. Se estää automaattisesti kaiken verkkoliikenteen, jos verkkosi, internetyhteytesi tai VPN-tunnelisi lakkaa toimimasta. Kun yhteys palautuu, sovellus poistaa liikenteen eston."
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
@@ -1708,6 +1930,10 @@ msgstr "Tulo"
 msgctxt "locations-feature"
 msgid "Exit"
 msgstr "Lähtö"
+
+msgctxt "locations-feature"
+msgid "You currently have entry filters applied. Switching to “When needed”, the app will ignore filter settings for the entry server that is being automatically selected."
+msgstr "Sinulla on tällä hetkellä tulosuodattimia käytössä. Jos tilaksi vaihdetaan \"tarvittaessa\", sovellus ei huomioi suodatinasetuksia automaattisesti valittavalle tulopalvelimelle."
 
 #. This is a warning message shown when the app is blocking the users
 #. internet connection while logged out.
@@ -1860,6 +2086,156 @@ msgstr "Mukautettu portti voi olla mikä tahansa sallittu arvo: %(portRanges)s."
 msgctxt "lwo-settings-view"
 msgid "Valid ranges: %(portRanges)s"
 msgstr "Kelvolliset portit: %(portRanges)s"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "\"Direct only\" removed"
+msgstr "\"Vain suora\" poistettu"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: In this mode, filters are ignored for the additional server."
+msgstr "Huomio: tässä tilassa suodattimia ei huomioida lisäpalvelimelle."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: With the \"Automatic\" location, filters are ignored for the entry server."
+msgstr "Huomio: kun sijainti on \"automaattinen\", suodattimia ei huomioida tulopalvelimelle."
+
+#. Label for button that changes the multihop mode to "when needed" in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Change to \"When needed\""
+msgstr "Vaihda asetukseksi \"tarvittaessa\""
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Filters can now be set separately for entry and exit locations"
+msgstr "Suodattimia voi asettaa nyt erikseen tulo- ja poistumissijainneille"
+
+#. Title for the migrated settings view
+msgctxt "migrated-settings-view"
+msgid "Migrated settings"
+msgstr "Siirretyt asetukset"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop entry set to \"Automatic\""
+msgstr "Multihop-tuloksi asetettiin \"automaattinen\""
+
+#. Description of the new multihop mode "Never".
+msgctxt "migrated-settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "Multihop ei ole käytössä. Valitun sijainnin täytyy tukea kaikkia aktiivisia asetuksia, jotta voit muodostaa yhteyden."
+
+#. Description of the new multihop mode "Always".
+msgctxt "migrated-settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "Multihop on käytössä. Yhteytesi ohjataan tulopalvelimen kautta ennen poistumista valitun sijainnin kautta."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop is now split into three modes: When needed, Always, and Never. This gives you more flexibility with your connection preferences."
+msgstr "Multihop on nyt jaettu kolmeen tilaan: tarvittaessa, aina ja ei koskaan. Tämä antaa enemmän joustavuutta yhteysasetuksiisi."
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "New multihop modes"
+msgstr "Uudet multihop-tilat"
+
+#. Description shown in migration wizard when there are no migrations available.
+msgctxt "migrated-settings-view"
+msgid "No settings migrations are available."
+msgstr "Asetusten siirtoja ei ole saatavilla."
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Separate filters"
+msgstr "Erilliset suodattimet"
+
+#. Label for button that changes the multihop entry server to automatic in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Set entry to \"Automatic\""
+msgstr "Aseta tulopalvelimeksi \"automaattinen\""
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop entry"
+msgstr "Ehdotettu multihopin tulopaikka"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop mode"
+msgstr "Ehdotettu multihop-tila"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The DAITA sub-setting \"Direct only\" has been removed and simplified to avoid blocking connections. Instead with DAITA enabled, you make this option with the multihop setting."
+msgstr "DAITAn aliasetus \"vain suora\" on poistettu käytöstä, ja sitä on yksinkertaistettu yhteyksien estämisen välttämiseksi. Kun DAITA on käytössä, tämä valinta tehdään sen sijaan multihop-asetuksella."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The multihop mode \"Always\" now features an \"Automatic\" location for the entry server selection."
+msgstr "Multihop-tilassa asetus \"aina\" käsittää nyt \"automaattisen\" sijainnin tulopalvelimen valintana."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
+msgstr "Tämä tila sallii sovellukselle multihopin toteuttamisen automaattisesti lisäpalvelimen kautta tarvittaessa, jotta nykyiset asetuksesi toimisivat valitun sijainnin kanssa."
+
+msgctxt "migrated-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "Tämä ilmaistaan symbolilla <img></img>."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid getting blocked, we recommend that you set your multihop mode to \"When needed\"."
+msgstr "Suosittelemme asettamaan multihop-tilaksi \"tarvittaessa\", jottei yhteyttäsi estettäisi."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to \"Automatic\"."
+msgstr "Suosittelemme asettamaan multihop-tulopalvelimeksi \"automaattinen\", jottei sinun tarvitse vaihtaa tulopalvelinta manuaalisesti."
+
+#. Description of the new multihop mode "When needed".
+msgctxt "migrated-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically enable multihop via a different entry server."
+msgstr "Jotta nykyiset asetuksesi toimisivat valitun sijainnin kanssa eikä yhteyttä estettäisi, sovellus saattaa käyttää multihopia automaattisesti eri tulopalvelimen kautta."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"Always\" or \"Never\" you must manually select a DAITA server."
+msgstr "Kun multihop-asetuksena on \"aina\" tai \"ei koskaan\", DAITA-palvelin on valittava manuaalisesti."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"When needed\" the app might use an additional server to make sure you connect to your selected location using DAITA."
+msgstr "Kun multihop-asetuksena on \"tarvittaessa\", sovellus voi käyttää lisäpalvelinta varmistaakseen, että muodostat yhteyden valittuun sijaintiin DAITAa käyttämällä."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
+msgstr "Kun tämä valitaan, sovellus valitsee automaattisesti satunnaisen palvelimen priorisoiden poistumissijaintia lähimpänä olevat palvelimet suorituskyvyn parantamiseksi."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Your current filters were applied to both entry and exit locations."
+msgstr "Nykyiset suodattimet otettiin käyttöön sekä tulo- että poistumissijainneille."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Always”."
+msgstr "Multihop-asetuksesi siirrettiin \"pois päältä\" -tilasta \"aina\"-tilaan."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Never”."
+msgstr "Multihop-asetuksesi siirrettiin \"pois päältä\" -tilasta \"ei koskaan\" -tilaan."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “When needed”."
+msgstr "Multihop-asetuksesi siirrettiin \"pois päältä\" -tilasta \"tarvittaessa\"-tilaan."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “On” to “Always”."
+msgstr "Multihop-asetuksesi siirrettiin \"päällä\" -tilasta \"aina\"-tilaan."
 
 #. Title label in navigation bar
 msgctxt "navigation-bar"
@@ -2014,6 +2390,10 @@ msgid "Unable to start tunnel connection. This could be because of conflicts wit
 msgstr "Tunneliyhteyttä ei voida muodostaa; tämä saattaa johtua ristiriidoista VMwaren kanssa. Suorita vianetsintä."
 
 msgctxt "notifications"
+msgid "Unable to start tunnel connection. This is because device installation is disabled on this system, please troubleshoot."
+msgstr ""
+
+msgctxt "notifications"
 msgid "Update available. Install the latest app version to stay up to date"
 msgstr "Päivitys saatavilla. Pysy ajan tasalla asentamalla sovelluksen uusin versio."
 
@@ -2105,6 +2485,15 @@ msgctxt "select-location-view"
 msgid "Always"
 msgstr "Aina"
 
+#. Text in dialog warning that any enabled filters are ignored for the entry server when the “Automatic” location is selected
+msgctxt "select-location-view"
+msgid "Attention: With the “Automatic” location, any enabled filters are ignored for the entry server."
+msgstr "Huomio: kun sijainti on \"automaattinen\", käytössä olevia suodattimia ei huomioida tulopalvelimelle."
+
+msgctxt "select-location-view"
+msgid "Clear search"
+msgstr "Tyhjennä haku"
+
 #. Message shown in the custom list section when the user has at least one custom list.
 #. Instructs the user how to add locations to the custom list.
 msgctxt "select-location-view"
@@ -2128,17 +2517,17 @@ msgctxt "select-location-view"
 msgid "Enable recents"
 msgstr "Ota viimeisimmät käyttöön"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an entry location
 msgctxt "select-location-view"
 msgid "Entry"
 msgstr "Tulo"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an exit location
 msgctxt "select-location-view"
 msgid "Exit"
 msgstr "Lähtö"
-
-msgctxt "select-location-view"
-msgid "Filtered:"
-msgstr "Suodatettu:"
 
 #. Title for a menu with items for the Multihop mode setting options.
 msgctxt "select-location-view"
@@ -2151,17 +2540,24 @@ msgctxt "select-location-view"
 msgid "Never"
 msgstr "Ei koskaan"
 
+#. Text describing that the user has applied filters which does not match any servers
+msgctxt "select-location-view"
+msgid "No matching servers found"
+msgstr "Vastaavia palvelimia ei löytynyt"
+
 #. Message shown when the user has no recent locations.
 msgctxt "select-location-view"
 msgid "No recent selection history"
 msgstr "Ei viimeisimpien valintojen historiaa"
 
-#. Label for indicator that shows that obfuscation is being used as a filter.
-#. Available placeholders:
-#. %(obfuscation)s - type of obfuscation in use
 msgctxt "select-location-view"
-msgid "Obfuscation: %(obfuscation)s"
-msgstr "Hämäys: %(obfuscation)s"
+msgid "No result for: “%(searchTerm)s“"
+msgstr "Ei tuloksia haulle \"%(searchTerm)s\""
+
+#. Text describing that the user should try to update their filters
+msgctxt "select-location-view"
+msgid "Please try changing your filters."
+msgstr "Kokeile muuttaa suodattimiasi."
 
 msgctxt "select-location-view"
 msgid "Providers: %(numberOfProviders)d"
@@ -2172,9 +2568,22 @@ msgctxt "select-location-view"
 msgid "Recents"
 msgstr "Viimeisimmät"
 
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
 msgctxt "select-location-view"
-msgid "Setting: %(settingName)s"
-msgstr "Asetus: %(settingName)s"
+msgid "Selection does not match filter settings"
+msgstr "Valinta ei vastaa suodatinasetuksia"
+
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
+msgctxt "select-location-view"
+msgid "Selection is unavailable"
+msgstr "Valinta ei ole käytettävissä"
+
+#. Text for a button that sets multihop mode to "Always".
+msgctxt "select-location-view"
+msgid "Set multihop to \"Always\""
+msgstr "Aseta multihop-tilaksi \"aina\""
 
 #. Text showing how many locations are currently shown out of the total number of locations, e.g. "Showing 5 of 250"
 #. Available placeholders:
@@ -2184,11 +2593,32 @@ msgctxt "select-location-view"
 msgid "Showing %(visibleRelays)s of %(totalRelays)s"
 msgstr "Näytetään %(visibleRelays)s/%(totalRelays)s"
 
+#. Text explaining that the entry server is automatically selected based on the chosen location.
+msgctxt "select-location-view"
+msgid "The entry server is currently selected to automatically work with your selected location."
+msgstr "Tulopalvelin valitaan tällä hetkellä automaattisesti, jotta se toimii valitsemasi sijainnin kanssa."
+
+#. Text explaning that if the user want to manually select a server, they need to switch multihop mode.
+msgctxt "select-location-view"
+msgid "To manually select an entry server please switch multihop mode to \"Always\"."
+msgstr "Jos haluat valita tulopalvelimen manuaalisesti, vaihda multihop-tilaksi \"aina\"."
+
 #. Label for a menu option to change the Multihop mode setting
 #. option to "When needed".
 msgctxt "select-location-view"
 msgid "When needed"
 msgstr "Tarvittaessa"
+
+#. Text in dialog explaining the behavior of the “Automatic” location option
+msgctxt "select-location-view"
+msgid "When the “Automatic” location is selected, the app automatically picks a random entry server, prioritizing those closer to the exit location for better performance."
+msgstr "Kun \"automaattinen\" sijainti valitaan, sovellus valitsee automaattisesti satunnaisen tulopalvelimen priorisoiden poistumissijaintia lähimpänä olevat palvelimet suorituskyvyn parantamiseksi."
+
+#. Text in dialog explaining that selecting the “Automatic” location option
+#. will override the entry filters the user has selected.
+msgctxt "select-location-view"
+msgid "You currently have entry filters applied. Selecting the “Automatic” location, the app will ignore filter settings for the entry server."
+msgstr "Tulosuodattimia on tällä hetkellä käytössä. Jos valitset automaattisen sijainnin, sovellus ohittaa suodatinasetukset tulopalvelimen osalta."
 
 msgctxt "settings-import"
 msgid "Clear all overrides"
@@ -2281,11 +2711,32 @@ msgctxt "settings-view"
 msgid "Multihop"
 msgstr "Multihop"
 
+#. Information to the user about multihop "Never" mode.
+msgctxt "settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "Multihop ei ole käytössä. Valitun sijainnin täytyy tukea kaikkia aktiivisia asetuksia, jotta voit muodostaa yhteyden."
+
+#. Information to the user about multihop "Always" mode.
+msgctxt "settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "Multihop on käytössä. Yhteytesi ohjataan tulopalvelimen kautta ennen poistumista valitun sijainnin kautta."
+
+#. Information to the user about multihop in general.
+#. %(wireGuard)s - Will be replaced by "WireGuard"
+#. <br></br> - Will be replaced by a line break.
+msgctxt "settings-view"
+msgid "Multihop routes your traffic into one %(wireGuard)s server and out another, making it harder to trace. This increases anonymity online at the cost of increased latency. Multihop has three different modes to choose between: <br></br> When needed, Always, and Never."
+msgstr "Multihop ohjaa liikenteesi yhteen %(wireGuard)s-palvelimeen ja ulos toisen kautta, jolloin sen jäljittäminen on vaikeampaa. Tämä vahvistaa anonymiteettia verkossa, mutta lisää viivettä. Multihopissa on valittavana kolme tilaa: <br></br>tarvittaessa, aina ja ei koskaan."
+
 #. Display name of the currently selected option for the Multihop mode setting
 #. when the "Never" option is selected.
 msgctxt "settings-view"
 msgid "Never"
 msgstr "Ei koskaan"
+
+msgctxt "settings-view"
+msgid "Not all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
+msgstr "Kaikki sijaintimme ja palvelimemme eivät tue kaikkia sovelluksen ominaisuuksia. Jos valitsemasi sijainti tai palvelin ei tue ominaisuuksia, jotka olet ottanut käyttöön, sovellus käyttää automaattisesti multihopia yhteensopivan palvelimen kautta."
 
 #. Title label in navigation bar
 msgctxt "settings-view"
@@ -2296,6 +2747,16 @@ msgstr "Asetukset"
 msgctxt "settings-view"
 msgid "Support"
 msgstr "Tuki"
+
+msgctxt "settings-view"
+msgid "This ensures your connection does not get blocked due to incompatible settings."
+msgstr "Tämä varmistaa, ettei yhteyttäsi estetä yhteensopimattomien asetusten takia."
+
+#. Information to the user about multihop "When needed" mode.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "settings-view"
+msgid "This will be indicated by the <img></img> symbol"
+msgstr "Tämä ilmaistaan symbolilla <img></img>"
 
 #. Label for the app info list item indicating that an update is available and can be downloaded
 msgctxt "settings-view"
@@ -2533,6 +2994,10 @@ msgid "Connecting. %(location)s"
 msgstr "Yhdistetään. %(location)s"
 
 msgctxt "troubleshoot"
+msgid "Check if security software or a system policy on your device disables device installation."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Disable split tunneling"
 msgstr "Poista split tunneling käytöstä"
 
@@ -2553,12 +3018,20 @@ msgid "If you have installed another VPN then try to uninstall that."
 msgstr "Jos olet asentanut toisen VPN:n, kokeile poistaa se."
 
 msgctxt "troubleshoot"
+msgid "In the registry editor, go to HKEY_LOCAL_MACHINE > SYSTEM > CurrentControlSet > Services > DeviceInstall > Parameters."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Make sure you have NF tables support."
 msgstr "Varmista, että käytössäsi on Nftables-tuki."
 
 msgctxt "troubleshoot"
 msgid "Open system settings"
 msgstr "Avaa järjestelmäasetukset"
+
+msgctxt "troubleshoot"
+msgid "Set the registry value “DeviceInstallDisabled” to 0, or delete it."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "This error can happen when something other than Mullvad is actively updating the DNS."
@@ -2587,6 +3060,10 @@ msgstr "Yritä poistaa VMwaren asennus."
 msgctxt "troubleshoot"
 msgid "Unable to communicate with the split tunnel driver."
 msgstr "Viestintä sovelluskohtaisen yhdistämisen ohjaimen kanssa ei onnistu."
+
+msgctxt "troubleshoot"
+msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is caused by device installation being disabled on this system."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is often caused by conflicts with the VMware Bridge Protocol."
@@ -2702,10 +3179,6 @@ msgid "Anti-censorship"
 msgstr "Sensuurinesto"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "Huomio: jos tämä otetaan käyttöön, verkkoon yhdistäminen vaatii aina Mullvad VPN -yhteyden."
-
-msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
 msgstr "Huomio: <b>%(customDnsFeatureName)s</b> ja tämä asetus eivät voi olla käytössä samanaikaisesti."
 
@@ -2779,10 +3252,6 @@ msgid "It does this by allowing network communication outside the tunnel to loca
 msgstr "Ominaisuus siis sallii verkkoviestinnän tunnelin ulkopuolella paikallisille lähetys- ja monilähetysalueille sekä näillä yksityisillä IP-alueilla kumpaankin suuntaan:"
 
 msgctxt "vpn-settings-view"
-msgid "Kill switch"
-msgstr "Tappokytkin"
-
-msgctxt "vpn-settings-view"
 msgid "Launch app on start-up"
 msgstr "Käynnistä sovellus, kun järjestelmä käynnistyy"
 
@@ -2809,24 +3278,8 @@ msgid "Social media"
 msgstr "Sosiaalinen media"
 
 msgctxt "vpn-settings-view"
-msgid "The app’s built-in kill switch is always on. This setting will additionally block the internet if clicking Disconnect or Quit."
-msgstr "Sovelluksen sisäänrakennettu tappokytkin on aina käytössä. Tämä asetus estää lisäksi verkkoyhteyden, jos katkaiset sovellusyhteyden tai suljet sovelluksen."
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents."
-msgstr "Tappokytkin eroaa lukitustilasta siten, että se estää vuotoja tapahtumasta automaattisten tunnelin uudelleenyhdistysten, ohjelmistojen kaatumisen ja vastaavien tapahtumien aikana."
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Tappokytkin eroaa lukitustilasta siten, että se estää vuotoja tapahtumasta automaattisten tunnelin uudelleenyhdistysten, ohjelmistojen kaatumisen ja vastaavien tapahtumien aikana. Kun lukitustila puolestaan on käytössä, voit muodostaa yhteyden internetiin ainoastaan Mullvadin VPN-palvelimen kautta. Sovelluksen yhteyden manuaalinen katkaiseminen tai sovelluksen sulkeminen estävät verkkoyhteyden muodostamisen."
-
-msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
 msgstr "DNS-palvelin, jonka haluat lisätä, on yksityinen IP-osoite. Varmista, että verkkoliittymäsi määritykset mahdollistavat palvelimen käytön."
-
-msgctxt "vpn-settings-view"
-msgid "This built-in feature prevents your traffic from leaking outside of the VPN tunnel if your network suddenly stops working or if the tunnel fails, it does this by blocking your traffic until your connection is reestablished."
-msgstr "Tämä sisäänrakennettu ominaisuus estää liikennettäsi vuotamasta VPN-tunnelin ulkopuolelle, jos verkkosi yhtäkkiä lakkaa toimimasta tai jos tunneli epäonnistuu yhteyden muodostamisessa. Se estää liikenteen, kunnes yhteys on muodostettu uudelleen."
 
 msgctxt "vpn-settings-view"
 msgid "This feature allows access to other devices on the local network, such as for sharing, printing, streaming, etc."
@@ -2860,6 +3313,11 @@ msgctxt "vpn-settings-view"
 msgid "Warning: The malware blocker is not an anti-virus and should not be treated as such, this is just an extra layer of protection."
 msgstr "Varoitus: haittaohjelmien estotoiminto ei ole virustorjuntaohjelma, eikä sitä pidä käyttää sellaisena – kyseessä on vain ylimääräinen suojauskerros."
 
+#. Warning message shown in dialog when enabling lockdown mode.
+msgctxt "vpn-settings-view"
+msgid "Warning: this will block the internet if you aren’t connected through the Mullvad app."
+msgstr "Varoitus: tämä estää internetin, jos et ole muodostanut yhteyttä Mullvad-sovelluksen kautta."
+
 msgctxt "vpn-settings-view"
 msgid "When this feature is enabled it stops the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
 msgstr "Kun tämä ominaisuus on käytössä, se estää laitetta ottamasta yhteyttä tiettyihin verkkotunnuksiin tai -sivustoihin, jotka tunnetaan mainosten, haittaohjelmien, seurantaohjelmien tai muiden vastaavien jakelijoina."
@@ -2868,9 +3326,12 @@ msgctxt "vpn-settings-view"
 msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN tunnel to communicate with internet services."
 msgstr "Kun tämä ominaisuus on käytössä, IPv6:ta voidaan käyttää IPv4:n rinnalla VPN-tunnelissa yhteydenpidossa internetpalveluiden kanssa."
 
+#. Explanation shown in the info dialog for Lockdown mode.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Kun lukitustila on käytössä, voit muodostaa yhteyden internetiin ainoastaan Mullvadin VPN-palvelimen kautta. Sovelluksen yhteyden manuaalinen katkaiseminen tai sovelluksen sulkeminen estävät verkkoyhteyden muodostamisen."
+msgid "With %(lockdownModeSettingName)s enabled, you can only reach the internet if you’re connected through the Mullvad app. Your network traffic will be blocked if you manually disconnect or quit the app."
+msgstr "Kun %(lockdownModeSettingName)s on käytössä, pääset internetiin vain, jos olet muodostanut yhteyden Mullvad-sovelluksen kautta. Verkkoliikenteesi estetään, jos katkaiset yhteyden manuaalisesti tai poistut sovelluksesta."
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -2906,8 +3367,17 @@ msgid "Always"
 msgstr "Aina"
 
 msgctxt "wireguard-settings-view"
+msgid "An additional server is used to match your settings for your selected location"
+msgstr "Lisäpalvelinta käytetään sovittamaan asetuksesi valitsemaasi sijaintiin"
+
+msgctxt "wireguard-settings-view"
 msgid "Attention: This increases network traffic and will also negatively affect speed, latency, and battery usage. Use with caution on limited plans."
 msgstr "Huomio: Toiminto kasvattaa verkkoliikennettä ja vaikuttaa sen vuoksi negatiivisesti sekä nopeuteen, viiveeseen että akun kulumiseen. Käytä harkiten, kun datasopimuksesi on rajoitettu."
+
+#. Warning about ignoring filter settings for the automatically selected entry server.
+msgctxt "wireguard-settings-view"
+msgid "Attention: This will ignore filter settings for the entry server that is being automatically selected."
+msgstr "Huomio: tämä ohittaa suodatinasetukset automaattisesti valittavan tulopalvelimen osalta."
 
 msgctxt "wireguard-settings-view"
 msgid "By using sophisticated AI it’s possible to analyze the traffic of data packets going in and out of your device (even if the traffic is encrypted)."
@@ -2941,10 +3411,6 @@ msgstr "MTU"
 msgctxt "wireguard-settings-view"
 msgid "Multihop"
 msgstr "Multihop"
-
-msgctxt "wireguard-settings-view"
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online."
-msgstr "Multihop reitittää liikenteesi yhteen WireGuard-palvelimeen ja ulos toisesta palvelimesta, mikä tekee siitä hankalampaa jäljittää. Tuloksena on suurempi viive, mutta se parantaa nimettömyyttä verkossa."
 
 #. Label for the Multihop mode setting's option to never use the multihop
 #. feature.
@@ -3000,6 +3466,17 @@ msgctxt "wireguard-settings-view"
 msgid "This feature makes the WireGuard tunnel resistant to potential attacks from quantum computers."
 msgstr "Tämä ominaisuus tekee WireGuard-tunnelista kestävän kvanttitietokoneiden mahdollisia hyökkäyksiä vastaan."
 
+#. Explanation for the symbol indicating automatic multihop.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "wireguard-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "Tämä ilmaistaan symbolilla <img></img>."
+
+#. Explanation for the "When needed" option in the Multihop mode setting.
+msgctxt "wireguard-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server."
+msgstr "Jotta nykyiset asetuksesi toimisivat valitun sijainnin kanssa eikä yhteyttä estettäisi, sovellus saattaa käyttää multihopia automaattisesti eri tulopalvelimen kautta."
+
 msgctxt "wireguard-settings-view"
 msgid "UDP-over-TCP"
 msgstr "UDP TCP:n kautta"
@@ -3025,1142 +3502,4 @@ msgstr "Tarvittaessa"
 msgctxt "wireguard-settings-view"
 msgid "Which TCP port the UDP-over-TCP obfuscation protocol should connect to on the VPN server."
 msgstr "Määrittää, mihin VPN-palvelimen TCP-porttiin \"UDP TCP:n kautta\" -hämäysteknologia-protokollan tulee muodostaa yhteys."
-
-msgid "%1$d out of %2$d"
-msgstr "%1$d/%2$d"
-
-msgid "%1$s Back"
-msgstr "%1$s Takaisin"
-
-msgid "%1$s more..."
-msgstr "%1$s lisää..."
-
-msgid "%1$s was added to \"%2$s\""
-msgstr "%1$s lisättiin luetteloon \"%2$s\""
-
-msgid "%1$s was removed from \"%2$s\""
-msgstr "%1$s poistettiin luettelosta \"%2$s\""
-
-msgid "%1$s, %2$s, %3$s"
-msgstr "%1$s, %2$s, %3$s"
-
-msgid "%s (Entry)"
-msgstr "%s (tulo)"
-
-msgid "%s (Exit)"
-msgstr "%s (lähtö)"
-
-msgid "%s (added)"
-msgstr "%s (lisätty)"
-
-msgid "%s (removed)"
-msgstr "%s (poistettu)"
-
-msgid "%s is already selected as entry relay"
-msgstr "%s on jo valittu tulovälityspalvelimeksi"
-
-msgid "%s is already selected as exit relay"
-msgstr "%s on jo valittu lähtövälityspalvelimeksi"
-
-msgid "%s is unavailable"
-msgstr "%s ei ole käytettävissä"
-
-msgid "%s settings."
-msgstr "%s-asetukset."
-
-msgid "%s was added to your account."
-msgstr "%s lisättiin tilillesi."
-
-msgid "(%d)"
-msgstr "(%d)"
-
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. Napsautettuasi alla olevaa \"Siirry VPN-asetuksiin\" -painiketta napsauta Mullvad VPN:n nimen vierestä löytyvää hammaspyöräkuvaketta."
-
-msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
-msgstr "2. Ota automaattinen yhteyden muodostus käyttöön napsauttamalla \"Aina päällä oleva VPN\" -kohdan vieressä olevaa valintapainiketta."
-
-msgid "3. To enable Lockdown mode, click on the toggle next to \"Block connections without VPN\".<br /><br /><b>Warning: This setting blocks split apps and the Local Network Sharing feature.</b>"
-msgstr "3. Ota lukitustila käyttöön napsauttamalla kohdan \"Estä yhteydet ilman VPN:ää\" vieressä olevaa kytkintä.<br /><br /><b>Varoitus: Tämä asetus estää jaetut sovellukset ja paikallisen verkon jakamisominaisuuden.</b>"
-
-msgid "30 days was added to your account."
-msgstr "Tilillesi lisättiin 30 päivää käyttöaikaa."
-
-msgid "90 days was added to your account."
-msgstr "Tilillesi lisättiin 90 päivää käyttöaikaa."
-
-msgid "<b>Account recovery will not be possible.</b>"
-msgstr "<b>Tilin palauttaminen ei ole mahdollista.</b>"
-
-msgid "<b>Always</b>\\nMultihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "<b>Aina</b>\\nMultihop on käytössä. Yhteytesi ohjataan tulopalvelimen kautta ennen poistumista valitun sijainnin kautta."
-
-msgid "<b>Attention: DNS settings might not go into effect immediately.</b>"
-msgstr "<b>Huomio: uudet DNS-asetukset eivät välttämättä astu voimaan välittömästi.</b>"
-
-msgid "<b>Attention:</b> Local network sharing is not compatible with “Block connections without VPN”."
-msgstr "<b>Huomio:</b> paikallisen verkon jakaminen ei sovi yhteen Estä yhteydet ilman VPN:ää -asetuksen kanssa."
-
-msgid "<b>Attention:</b> Only some servers support the full port range."
-msgstr "<b>Huomio:</b> vain tietyt palvelimet tukevat koko porttiväliä."
-
-msgid "<b>Attention:</b> The app will close automatically and needs to be manually opened again after selecting a new icon and title. This will not impact your VPN connection."
-msgstr "<b>Huomio:</b> Sovellus sulkeutuu automaattisesti uuden kuvakkeen ja otsikon valitsemisen jälkeen, ja se täytyy avata uudelleen manuaalisesti. Tämä ei vaikuta VPN-yhteyteesi."
-
-msgid "<b>DNS content blockers</b>"
-msgstr "<b>DNS-sisällönestotoiminnot</b>"
-
-msgid "<b>Never</b>\\nMultihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "<b>Ei koskaan</b>\\nMultihop ei ole käytössä. Valitun sijainnin täytyy tukea kaikkia aktiivisia asetuksia, jotta voit muodostaa yhteyden."
-
-msgid "<b>Please note that these methods do not improve performance, and may increase system utilization and battery consumption.</b>"
-msgstr "<b>Huomioithan, että nämä tavat eivät paranna suorituskykyä ja voivat lisätä järjestelmän käyttöastetta ja akun käyttöä.</b>"
-
-msgid "<b>Private IP ranges</b>"
-msgstr "<b>Yksityiset IP-alueet</b>"
-
-msgid "<b>This action cannot be undone.</b>"
-msgstr "<b>Tätä toimintoa ei voi kumota.</b>"
-
-msgid "<b>This can impact your anonymity.</b> Avoid enabling this on public or untrusted networks, as your device may become visible to others."
-msgstr "<b>Tämä saattaa vaikuttaa anonymiteettiisi.</b> Vältä asetuksen käyttämistä julkisissa tai epäluotettavissa verkoissa, sillä laitteesi saattaa näkyä muille."
-
-msgid "<b>Warning:</b>"
-msgstr "<b>Varoitus:</b>"
-
-msgid "<b>When needed</b>\\nNot all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
-msgstr "<b>Tarvittaessa</b>\\nKaikki sijaintimme ja palvelimemme eivät tue kaikkia sovelluksen ominaisuuksia. Jos valitsemasi sijainti tai palvelin ei tue ominaisuuksia, jotka olet ottanut käyttöön, sovellus käyttää automaattisesti multihopia yhteensopivan palvelimen kautta."
-
-msgid "<b>You will lose access to this account on all devices.</b>"
-msgstr "<b>Menetät pääsyn tälle tilille kaikilla laitteilla.</b>"
-
-msgid "API reachable, adding method..."
-msgstr "API tavoitettavissa, menetelmää lisätään..."
-
-msgid "API unreachable, save method anyway?"
-msgstr "API ei ole tavoitettavissa. Tallennetaanko menetelmä silti?"
-
-msgid "Account credit expires in a few minutes"
-msgstr "Tilin käyttöaika päättyy muutaman minuutin kuluttua"
-
-msgid "Account deleted"
-msgstr "Tili poistettiin"
-
-msgid "Account number must match"
-msgstr "Tilin numeron täytyy täsmätä"
-
-msgid "Account recovery will not be possible."
-msgstr "Tilin palauttaminen ei ole mahdollista."
-
-msgid "Account time reminders"
-msgstr "Muistutukset tilin käyttöajasta"
-
-msgid "Add 30 days time (%s)"
-msgstr "Lisää 30 päivää käyttöaikaa (%s)"
-
-msgid "Add 90 days time (%s)"
-msgstr "Lisää 90 päivää käyttöaikaa (%s)"
-
-msgid "Add DNS server"
-msgstr "Lisää DNS-palvelin"
-
-msgid "Add locations"
-msgstr "Lisää sijainteja"
-
-msgid "Add time"
-msgstr "Lisää käyttöaikaa"
-
-msgid "Add to list"
-msgstr "Lisää luetteloon"
-
-msgid "Adding method..."
-msgstr "Lisätään menetelmää..."
-
-msgid "After updating a VPN app on Android 16, devices might end up in a state where VPN apps are no longer able to reach the internet."
-msgstr "Kun VPN-sovellus päivitetään Android 16:ssa, laitteen saattavat päätyä tilaan, jossa VPN-sovellukset eivät voi enää muodostaa yhteyttä internetiin."
-
-msgid "All"
-msgstr "Kaikki"
-
-msgid "All applications"
-msgstr "Kaikki sovellukset"
-
-msgid "All overrides will be reset and servers IP addresses, in the Select location view, will go back to default."
-msgstr "Kaikki ohitukset nollataan ja palvelinten IP-osoitteet palautuvat oletusarvoihin sijainnin valintanäkymässä."
-
-msgid "Always-on VPN assigned to %s"
-msgstr "%s on määritetty aina päällä olevan VPN:n asetukseksi"
-
-msgid "Always-on VPN assigned to other VPN"
-msgstr "Aina päällä oleva VPN on määritetty toiselle VPN:lle"
-
-msgid "An additional server is used to match your settings for your selected location"
-msgstr "Lisäpalvelinta käytetään sovittamaan asetuksesi valitsemaasi sijaintiin"
-
-msgid "An entry server is currently selected automatically when needed to ensure a working connection. To manually select an entry server, please switch multihop mode to “Always”."
-msgstr "Toimivan yhteyden varmistamiseksi tulopalvelin valitaan tällä hetkellä automaattisesti ja tarvittaessa. Jos haluat valita tulopalvelimen manuaalisesti, vaihda multihop-tilaksi \"aina\"."
-
-msgid "Android 16 has a known issue. Please restart your device and try again. To learn more,"
-msgstr "Android 16:ssa on tunnettu ongelma. Käynnistä laitteesi uudelleen ja yritä uudelleen. Saat lisätietoja"
-
-msgid "Any remaining time will be null and void."
-msgstr "Jäljellä oleva käyttöaika mitätöityy."
-
-msgid "App icon"
-msgstr "Sovelluksen kuvake"
-
-msgid "Appearance"
-msgstr "Ulkoasu"
-
-msgid "Applying changes..."
-msgstr "Muutoksia otetaan käyttöön..."
-
-msgid "Are you sure you want to log <b>%s</b> out?"
-msgstr "Haluatko varmasti kirjata laitteen <b>%s</b> ulos?"
-
-msgid "At least one method needs to be enabled"
-msgstr "Vähintään yhden menetelmän on oltava käytössä"
-
-msgid "Attention: If \"Block connections without VPN\" is enabled, split apps will not have Internet. Always keep in mind that split tunneling is a privacy risk."
-msgstr "Huomio: Jos \"Estä yhteydet ilman VPN:ää\" -vaihtoehto on käytössä, sovelluskohtaisesti yhdistettävillä sovelluksilla ei ole pääsyä internetiin. Muista aina, että sovelluskohtainen yhdistäminen on tietosuojariski."
-
-msgid "Attention: In this mode, filters are ignored for the additional server."
-msgstr "Huomio: tässä tilassa suodattimia ei huomioida lisäpalvelimelle."
-
-msgid "Attention: This will ignore filter settings for the server that is being used as an entry point."
-msgstr "Huomio: tämä ohittaa suodatinasetukset sisääntuloreittinä käytettävän tulopalvelimen osalta."
-
-msgid "Attention: With the “Automatic” location, filters are ignored for the entry server."
-msgstr "Huomio: kun sijainti on \"automaattinen\", suodattimia ei huomioida tulopalvelimelle."
-
-msgid "Auto-connect & Lockdown mode"
-msgstr "Automaattinen yhdistäminen ja lukitustila"
-
-msgid "Auto-connect is called Always-on VPN in the Android system settings and it makes sure you are constantly connected to the VPN tunnel and auto connects after restart."
-msgstr "Automaattista yhdistämistä kutsutaan aina päällä olevaksi VPN-yhteydeksi Androidin järjestelmäasetuksissa. Se varmistaa, että olet jatkuvasti yhteydessä VPN-tunneliin, sekä muodostaa yhteyden automaattisesti aina uudelleenkäynnistyksen jälkeen."
-
-msgid "Automatic (%s)"
-msgstr "Automaattinen (%s)"
-
-msgid "Automatically connect on device start-up."
-msgstr "Muodosta yhteys automaattisesti, kun laite käynnistetään."
-
-msgid "Blocking internet (device offline)"
-msgstr "Internetyhteys on estetty (laite on offline-tilassa)"
-
-msgid "Blocking..."
-msgstr "Estetään..."
-
-msgid "Browser"
-msgstr "Selain"
-
-msgid "By attaching your account token it links this report to your account, which helps us resolve your issue quicker. All reports are automatically deleted after a period of time."
-msgstr "Tilin tunnisteen liittäminen yhdistää tämän raportin tiliisi, mikä auttaa meitä ratkaisemaan ongelmasi nopeammin. Kaikki raportit poistetaan automaattisesti tietyn ajan kuluttua."
-
-msgid "By checking this box I agree to the risks involved with deleting my account"
-msgstr "Valitsemalla tämän ruudun hyväksyn tilini poistamiseen liittyvät riskit"
-
-msgid "Can’t connect?"
-msgstr "Eikö yhteyden muodostaminen onnistu?"
-
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "Vaihda Mullvad VPN -sovelluksen otsikko ja kuvake Android-laitteellasi. Mullvad VPN:ään liittyvien ilmoitusten kuvake ei muutu."
-
-msgid "Change to “When needed”"
-msgstr "Vaihda asetukseksi \"tarvittaessa\""
-
-msgid "Clear input"
-msgstr "Tyhjennä syöte"
-
-msgid "Click here to read more"
-msgstr "Lue lisää napsauttamalla tästä"
-
-msgid "Collapse"
-msgstr "Näytä vähemmän"
-
-msgid "Connect on device start-up"
-msgstr "Luo yhteys, kun laite käynnistyy"
-
-msgid "Connect to a different network"
-msgstr "Muodosta yhteys toiseen verkkoon"
-
-msgid "Connecting..."
-msgstr "Yhdistetään..."
-
-msgid "Contact support"
-msgstr "Ota yhteyttä tukeen"
-
-msgid "Continue"
-msgstr "Jatka"
-
-msgid "Copied Mullvad account number to clipboard"
-msgstr "Mullvad-tilin numero kopioitu leikepöydälle"
-
-msgid "Copied logs to clipboard"
-msgstr "Lokit kopioitu leikepöydälle"
-
-msgid "Copy"
-msgstr "Kopioi"
-
-msgid "Could not display remaining days."
-msgstr "Jäljellä olevia päiviä ei voida näyttää."
-
-msgid "Create new list"
-msgstr "Luo uusi luettelo"
-
-msgid "Critical error (your attention is required)"
-msgstr "Vakava virhe (vaatii huomiotasi)"
-
-msgid "Current: %s"
-msgstr "Nykyinen: %s"
-
-msgid "Custom DNS server addresses %1$s are invalid"
-msgstr "Mukautetut DNS-palvelimen osoitteet %1$s ovat virheellisiä"
-
-msgid "DNS settings"
-msgstr "DNS-asetukset"
-
-msgid "DNS settings might not go into effect immediately."
-msgstr "Uudet DNS-asetukset eivät välttämättä astu voimaan välittömästi."
-
-msgid "Delete \"%s\"?"
-msgstr "Poistetaanko \"%s\"?"
-
-msgid "Delete account"
-msgstr "Poista tili"
-
-msgid "Delete method"
-msgstr "Poista menetelmä"
-
-msgid "Delete method?"
-msgstr "Poista menetelmä?"
-
-msgid "Deleting your account cannot be undone."
-msgstr "Tilisi poistamista ei voi kumota."
-
-msgid "Deleting your account:"
-msgstr "Kun poistat tilisi:"
-
-msgid "Direct"
-msgstr "Suora"
-
-msgid "Disable all \"%s\" above to activate this setting."
-msgstr "Ota tämä asetus käyttöön poistamalla kaikki %s käytöstä yllä."
-
-msgid "Disable multihop"
-msgstr "Poista multihop käytöstä"
-
-msgid "Discard"
-msgstr "Hylkää"
-
-msgid "Discard changes?"
-msgstr "Hylätäänkö muokkaukset?"
-
-msgid "Disconnected (No VPN permission)"
-msgstr "Yhteys katkaistu (ei VPN-käyttöoikeutta)"
-
-msgid "Disconnecting..."
-msgstr "Katkaistaan yhteyttä..."
-
-msgid "Dismiss"
-msgstr "Jätä huomiotta"
-
-msgid "Edit custom lists"
-msgstr "Muokkaa mukautettuja luetteloita"
-
-msgid "Edit list"
-msgstr "Muokkaa luetteloa"
-
-msgid "Edit lists"
-msgstr "Muokkaa luetteloita"
-
-msgid "Edit locations"
-msgstr "Muokkaa sijainteja"
-
-msgid "Enable all & retry"
-msgstr "Ota kaikki käyttöön ja yritä uudelleen"
-
-msgid "Enable all access methods in the app"
-msgstr "Ota kaikki käyttötavat käyttöön sovelluksessa"
-
-msgid "Enable method"
-msgstr "Ota menetelmä käyttöön"
-
-msgid "Enable this for services such as file sharing, printing, media streaming, and device discovery to work while connected to the VPN."
-msgstr "Tätä asetusta käyttämällä palvelut, kuten tiedostojen jakaminen, tulostaminen, median suoratoisto ja laitteiden havaitseminen toimivat, kun olet yhteydessä VPN:ään."
-
-msgid "Enter MTU"
-msgstr "Syötä MTU"
-
-msgid "Enter account number digits"
-msgstr "Anna tilin numero"
-
-msgid "Enter an account number"
-msgstr "Syötä tilin numero"
-
-msgid "Entry filter"
-msgstr "Tulosuodatin"
-
-msgid "Entry relay is the same as exit relay"
-msgstr "Tulovälityspalvelin on sama kuin lähtövälityspalvelin"
-
-msgid "Excluded applications"
-msgstr "Poissuljetut sovellukset"
-
-msgid "Exit filter"
-msgstr "Poistumissuodatin"
-
-msgid "Expand"
-msgstr "Näytä enemmän"
-
-msgid "External link"
-msgstr "Ulkoinen linkki"
-
-msgid "FAILED TO CONNECT"
-msgstr "YHDISTÄMINEN EPÄONNISTUI"
-
-msgid "Failed to apply patch"
-msgstr "Muutostiedoston käyttöönotto ei onnistunut"
-
-msgid "Failed to delete account, please contact support"
-msgstr "Tilin poistaminen epäonnistui. Ota yhteyttä tukeen."
-
-msgid "Failed to load products, please try again"
-msgstr "Tuotteiden lataaminen epäonnistui, yritä uudelleen"
-
-msgid "Failed to set to current - API not reachable"
-msgstr "Nykyisen asetus epäonnistui – APIa ei tavoiteta"
-
-msgid "Failed to set to current - Unknown reason"
-msgstr "Nykyisen asetus epäonnistui – Tuntematon syy"
-
-msgid "File"
-msgstr "Tiedosto"
-
-msgid "Filters are overridden when using an automatic location"
-msgstr "Suodattimet ohitetaan automaattista sijaintia käytettäessä"
-
-msgid "Filters can now be set separately for entry and exit locations."
-msgstr "Suodattimia voi asettaa nyt erikseen tulo- ja poistumissijainneille."
-
-msgid "For details, please see our %s."
-msgstr "Lisätietoja antaa %s."
-
-msgid "For the VPN to connect automatically on device startup, the app must have VPN permissions. You can grant these by clicking “Connect” in the map view and selecting “OK” if prompted. Additionally, ensure the app is installed on the internal storage by checking the storage information in the app details in system settings."
-msgstr "Jotta VPN voi muodostaa yhteyden automaattisesti kun laite käynnistetään, sovelluksella täytyy olla VPN-oikeudet. Voit antaa ne napsauttamalla \"Yhdistä\" karttanäkymässä ja valitsemalla OK kysyttäessä. Varmista lisäksi, että sovellus on asennettu sisäiseen tallennustilaan, tarkistamalla tallennustilatiedot sovelluksen tiedoista järjestelmäasetuksista."
-
-msgid "Generating..."
-msgstr "Luodaan..."
-
-msgid "Go to VPN settings"
-msgstr "Siirry VPN-asetuksiin"
-
-msgid "Going to login will unblock the internet on this device."
-msgstr "Kirjautumiseen siirtyminen purkaa internetin käytön eston tältä laitteelta."
-
-msgid "Google Play payment pending"
-msgstr "Google Play -maksu odottaa"
-
-msgid "Google Play payment pending, this might take some time"
-msgstr "Google Play -maksu odottaa. Tässä voi kestää jonkin aikaa."
-
-msgid "Google Play payment verification failed"
-msgstr "Google Playn maksun vahvistus epäonnistui"
-
-msgid "Google Play unavailable"
-msgstr "Google Play ei ole käytettävissä"
-
-msgid "How it works"
-msgstr "Näin se toimii"
-
-msgid "IPv4 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv4 ei ole käytettävissä. Kokeile vaihtaa Laitteen IP-versio -asetus."
-
-msgid "IPv6 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv6 ei ole käytettävissä. Kokeile vaihtaa Laitteen IP-versio -asetus."
-
-msgid "Icon and title"
-msgstr "Kuvake ja otsikko"
-
-msgid "If the icon and title is still not changed after the app has closed, please try restarting the device."
-msgstr "Jos kuvake ja otsikko eivät vaihdu sovelluksen sulkemisen jälkeenkään, kokeile käynnistää laite uudelleen."
-
-msgid "If these steps don’t work, please send an email to support using the button below. It will automatically attach the logs which have been anonymized."
-msgstr "Jos nämä vaiheet eivät toimi, lähetä sähköpostiviesti tuelle käyttämällä alla olevaa painiketta. Se liittää automaattisesti anonymisoidut lokit."
-
-msgid "If you have any issues"
-msgstr "Jos kohtaat ongelmia"
-
-msgid "Import new overrides by"
-msgstr "Uusien ohitusten tuontitapa"
-
-msgid "Import successful, overrides active"
-msgstr "Tuonti onnistui ja ohituksia on käytössä"
-
-msgid "Importing new overrides might replace some previously imported overrides."
-msgstr "Uusien ohitusten tuonti saattaa korvata joitain aiemmin tuotuja ohituksia."
-
-msgid "In-app products unavailable, please make sure you have the latest version of Google Play."
-msgstr "Sovelluksen sisäiset tuotteet eivät ole käytettävissä. Varmista, että sinulla on Google Playn uusin versio."
-
-msgid "Include my account token for faster help with payment or account related issues"
-msgstr "Lisää tilitunnukseni, jotta saan nopeampaa apua maksuihin tai tiliin liittyvissä ongelmissa"
-
-msgid "Info"
-msgstr "Tietoa"
-
-msgid "Internet"
-msgstr "Internet"
-
-msgid "Invalid IP address"
-msgstr "Virheellinen IP-osoite"
-
-msgid "Invalid IPv6 config, please try to change the VPN settings."
-msgstr "Virheellinen IPv6-määritys, kokeile muuttaa VPN-asetuksia."
-
-msgid "Invalid MTU value"
-msgstr "Virheellinen MTU-arvo"
-
-msgid "Invalid or missing value \"%1$s\""
-msgstr "Arvo \"%1$s\" puuttuu tai on virheellinen"
-
-msgid "It does this by performing an extra key exchange using a quantum safe algorithm and mixing the result into WireGuard’s regular encryption. This extra step uses approximately 500 kiB of traffic every time a new tunnel is established."
-msgstr "Tunneli torjuu hyökkäykset suorittamalla ylimääräisen avaimenvaihdon käyttämällä ensin kvanttiturvallista algoritmia, jonka tuloksen se sekoittaa WireGuardin tavalliseen salaukseen. Tämä ylimääräinen vaihe käyttää noin 500 kiB liikennettä joka kerta, kun uusi tunneli luodaan."
-
-msgid "Less than a day left on this account"
-msgstr "Tilin käyttöaikaa on jäljellä alle päivä"
-
-msgid "Lets you select apps that should access the Internet directly without going through the VPN tunnel."
-msgstr "Voit valita sovelluksia, joiden pitäisi muodostaa yhteys Internetiin suoraan kulkematta VPN-tunnelin läpi."
-
-msgid "List name"
-msgstr "Luettelon nimi"
-
-msgid "Loading products"
-msgstr "Ladataan tuotteita"
-
-msgid "Locations"
-msgstr "Sijainnit"
-
-msgid "Locations were changed for \"%s\""
-msgstr "Kohteen \"%s\" sijainteja vaihdettiin"
-
-msgid "Log in"
-msgstr "Kirjaudu sisään"
-
-msgid "Makes sure the device is always on the VPN tunnel."
-msgstr "Varmistaa, että laite on aina yhteydessä VPN-tunnelin kautta."
-
-msgid "Migrated settings"
-msgstr "Siirretyt asetukset"
-
-msgid "More actions"
-msgstr "Lisää toimintoja"
-
-msgid "Mullvad services unavailable"
-msgstr "Mullvad-palvelut eivät ole käytettävissä"
-
-msgid "Multihop entry set to “Automatic”"
-msgstr "Multihop-tuloksi asetettiin \"automaattinen\""
-
-msgid "Multihop is disabled"
-msgstr "Multihop ei ole käytössä"
-
-msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "Multihop ei ole käytössä. Valitun sijainnin täytyy tukea kaikkia aktiivisia asetuksia, jotta voit muodostaa yhteyden."
-
-msgid "Multihop is enabled"
-msgstr "Multihop on käytössä"
-
-msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "Multihop on käytössä. Yhteytesi ohjataan tulopalvelimen kautta ennen poistumista valitun sijainnin kautta."
-
-msgid "Multihop is now split into three modes: When needed, Always, and Never.\\nThis gives you more flexibility with your connection preferences."
-msgstr "Multihop on nyt jaettu kolmeen tilaan: tarvittaessa, aina ja ei koskaan.\\nTämä tarjoaa enemmän joustavuutta yhteysasetuksiisi."
-
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online. Multihop has three different modes to choose between:\\nWhen needed, Always, and Never."
-msgstr "Multihop ohjaa liikenteesi yhteen WireGuard-palvelimeen ja ulos toisen kautta, jolloin sen jäljittäminen on vaikeampaa. Tämä lisää viivettä, mutta vahvistaa anonymiteettia verkossa. Multihopissa on valittavana kolme tilaa:\\ntarvittaessa, aina ja ei koskaan."
-
-msgid "Multihop when needed"
-msgstr "Multihop tarvittaessa"
-
-msgid "Name is already taken."
-msgstr "Nimi on jo olemassa."
-
-msgid "Name was changed to %s"
-msgstr "Nimeksi vaihdettiin \"%s\""
-
-msgid "Navigate"
-msgstr "Siirry"
-
-msgid "New multihop modes"
-msgstr "Uudet multihop-tilat"
-
-msgid "Next %1$s"
-msgstr "Seuraava %1$s"
-
-msgid "No Android app store installed, could not open link"
-msgstr "Androidin sovelluskauppaa ei ole asennettu, joten linkin avaaminen ei onnistu"
-
-msgid "No browser app installed, could not open link"
-msgstr "Selainsovellusta ei ole asennettu, joten linkin avaaminen ei onnistu"
-
-msgid "No changelog was added for this version"
-msgstr "Tälle versiolle ei lisätty muutoslokia"
-
-msgid "No custom lists available"
-msgstr "Mukautettuja luetteloita ei löytynyt"
-
-msgid "No email app available on the device"
-msgstr "Laitteella ei ole saatavilla sähköpostisovellusta"
-
-msgid "No entry server match your settings, try changing server or other settings."
-msgstr "Mikään tulopalvelin ei vastaa asetuksiasi. Kokeile vaihtaa palvelinta tai muuttaa muita asetuksia."
-
-msgid "No exit server match your settings, try changing server or other settings."
-msgstr "Mikään poistumispalvelin ei vastaa asetuksiasi. Kokeile vaihtaa palvelinta tai muuttaa muita asetuksia."
-
-msgid "No internet connection"
-msgstr "Ei verkkoyhteyttä"
-
-msgid "No matching servers found."
-msgstr "Vastaavia palvelimia ei löytynyt."
-
-msgid "No result for \"%s\", please try a different search"
-msgstr "Haulle \"%s\" ei löytynyt tuloksia. Kokeile toista hakua."
-
-msgid "Not found"
-msgstr "Ei löydy"
-
-msgid "Notes"
-msgstr "Huomautukset"
-
-msgid "Notification settings"
-msgstr "Ilmoitusasetukset"
-
-msgid "Open app details"
-msgstr "Avaa sovelluksen tiedot"
-
-msgid "Overrides active"
-msgstr "Ohituksia on käytössä"
-
-msgid "Overrides cleared"
-msgstr "Ohitukset on poistettu"
-
-msgid "Overrides inactive"
-msgstr "Ohituksia ei ole käytössä"
-
-msgid "Password (optional)"
-msgstr "Salasana (valinnainen)"
-
-msgid "Paste or write overrides to be imported"
-msgstr "Liitä tai kirjoita ohitukset, jotka haluat tuoda"
-
-msgid "Patch not matching specification"
-msgstr "Muutostiedosto ei vastaa määritelmää"
-
-msgid "Picks a suitable location based on your exit location, this is based on a number of different factors such as distance, provider, and server load."
-msgstr "Valitsee sopivan sijainnin poistumissijaintisi perusteella. Tämä perustuu useisiin eri tekijöihin, kuten etäisyyteen, palveluntarjoajaan ja palvelimen kuormitukseen."
-
-msgid "Please enter a message"
-msgstr "Syötä viesti"
-
-msgid "Please enter a name"
-msgstr "Syötä nimi"
-
-msgid "Please enter a port"
-msgstr "Syötä portti"
-
-msgid "Please enter a valid IPv4 or IPv6 address"
-msgstr "Anna kelvollinen IPv4- tai IPv6-osoite"
-
-msgid "Please enter a valid remote server port"
-msgstr "Anna kelvollinen etäpalvelimen portti"
-
-msgid "Please enter a value"
-msgstr "Syötä arvo"
-
-msgid "Please enter an IP address"
-msgstr "Syötä IP-osoite"
-
-msgid "Please enter an IP override text"
-msgstr "Syötä IP:n korvausteksti"
-
-msgid "Please press connect to request VPN permission"
-msgstr "Pyydä VPN:n käyttölupa yhteydenluontipainiketta painamalla"
-
-msgid "Please remove a device before continuing logging in"
-msgstr "Poista laite ennen kuin jatkat sisäänkirjautumista"
-
-msgid "Please restart your device and try connecting again. If this does not work, please write an email to %s in Swedish or English."
-msgstr "Käynnistä laitteesi uudelleen ja yritä muodostaa yhteys uudelleen. Jos tämä ei toimi, lähetä sähköpostiviesti osoitteeseen %s ruotsiksi tai englanniksi."
-
-msgid "Please try changing your filters."
-msgstr "Kokeile muuttaa suodattimiasi."
-
-msgid "Port is out of range"
-msgstr "Portti on alueen ulkopuolella"
-
-msgid "Prevents the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
-msgstr "Estää laitetta ottamasta yhteyttä tiettyihin verkkotunnuksiin ja sivustoihin, jotka tunnetaan mainosten, haittaohjelmien, seurantaohjelmien tai muiden vastaavien jakelijoina."
-
-msgid "Privacy policy"
-msgstr "Tietosuojakäytäntö"
-
-msgid "Read more"
-msgstr "Lue lisää"
-
-msgid "Recents disabled and history cleared"
-msgstr "Viimeisimmät on poistettu käytöstä ja historia on tyhjennetty"
-
-msgid "Recursion limit"
-msgstr "Toistorajoitus"
-
-msgid "Refunds will not be possible."
-msgstr "Hyvitykset eivät ole mahdollisia."
-
-msgid "Remove %s?"
-msgstr "Poistetaanko %s?"
-
-msgid "Remove custom port"
-msgstr "Poista mukautettu portti"
-
-msgid "Reset"
-msgstr "Nollaa"
-
-msgid "Reset all overrides"
-msgstr "Nollaa kaikki ohitukset"
-
-msgid "Reset overrides"
-msgstr "Nollaa ohitukset"
-
-msgid "Reset to default"
-msgstr "Palauta oletusarvo"
-
-msgid "Resolve connection issues"
-msgstr "Ratkaise yhteysongelmat"
-
-msgid "Restart your device"
-msgstr "Käynnistä laitteesi uudelleen"
-
-msgid "Search"
-msgstr "Haku"
-
-msgid "Send email"
-msgstr "Lähetä sähköpostia"
-
-msgid "Separate filters"
-msgstr "Erilliset suodattimet"
-
-msgid "Set WireGuard MTU value. Valid range: %1$d - %2$d."
-msgstr "Aseta WireGuardin MTU-arvo väliltä %1$d–%2$d."
-
-msgid "Set as multihop entry"
-msgstr "Aseta multihopin tulopaikaksi"
-
-msgid "Set as multihop entry (incompatible)"
-msgstr "Aseta multihopin tulopaikaksi (epäyhteensopiva)"
-
-msgid "Set as multihop exit"
-msgstr "Aseta multihopin lähtöpaikaksi"
-
-msgid "Set as multihop exit (incompatible)"
-msgstr "Aseta multihopin lähtöpaikaksi (epäyhteensopiva)"
-
-msgid "Set entry to “Automatic”"
-msgstr "Aseta tulopalvelimeksi \"automaattinen\""
-
-msgid "Set multihop to “Always”"
-msgstr "Aseta multihop-tilaksi \"aina\""
-
-msgid "Set port"
-msgstr "Määritä portti"
-
-msgid "Settings Migrated"
-msgstr "Asetukset siirretty"
-
-msgid "Share…"
-msgstr "Jaa…"
-
-msgid "Show location in notification"
-msgstr "Näytä sijainti ilmoituksessa"
-
-msgid "Show system apps"
-msgstr "Näytä järjestelmäsovellukset"
-
-msgid "Shows current VPN tunnel status"
-msgstr "Näyttää VPN-tunnelin nykyisen tilan"
-
-msgid "Shows reminders when the account time is about to expire"
-msgstr "Näyttää muistutuksia, kun tilin käyttöaika on umpeutumassa"
-
-msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
-msgstr "Jotkin asetuksistasi on siirretty. Tarkista muutokset ja ratkaise ongelmat."
-
-msgid "Some of your settings have been migrated, please review the changes."
-msgstr "Jotkin asetuksistasi on siirretty, tarkista muutokset."
-
-msgid "Something went wrong while verifying your purchase. Please contact support."
-msgstr "Jokin meni vikaan ostostasi vahvistettaessa. Ota yhteyttä tukeen."
-
-msgid "Submit"
-msgstr "Lähetä"
-
-msgid "Suggested action"
-msgstr "Ehdotettu toimi"
-
-msgid "Suggested multihop entry"
-msgstr "Ehdotettu multihopin tulopaikka"
-
-msgid "System network settings"
-msgstr "järjestelmän verkkoasetuksissa"
-
-msgid "TCP"
-msgstr "TCP"
-
-msgid "Test method"
-msgstr "Testaa menetelmä"
-
-msgid "Testing %s..."
-msgstr "Testataan menetelmää %s..."
-
-msgid "Text"
-msgstr "Teksti"
-
-msgid "Thanks for being part of our community.\\nPrivacy is for the people!"
-msgstr "Kiitos, kun olit osa yhteisöämme.\\nYksityisyys on ihmisiä varten!"
-
-msgid "The Auto-connect and Lockdown mode settings can be found in the Android system settings, follow this guide to enable one or both."
-msgstr "Automaattisen yhdistämisen ja lukitustilan asetukset löytyvät Androidin järjestelmäasetuksista. Voit ottaa jommankumman tai molemmat käyttöön tämän oppaan ohjeilla."
-
-msgid "The DAITA sub-setting “Direct only” has been removed and simplified to avoid blocking connections. Instead, with DAITA enabled, you make this option with the multihop setting."
-msgstr "DAITAn aliasetus \"vain suora\" on poistettu käytöstä, ja sitä on yksinkertaistettu yhteyksien estämisen välttämiseksi. Kun DAITA on käytössä, tämä valinta tehdään sen sijaan multihop-asetuksella."
-
-msgid "The IPv6 DNS server will not work unless you enable \"IPv6\" under VPN settings."
-msgstr "IPv6-DNS-palvelin ei toimi, ellet ota IPv6:ta käyttöön VPN-asetuksista."
-
-msgid "The Lockdown mode is called \"Block connections without VPN\" in the Android system settings. It helps minimize leaks, however it has some known limitations which you can read more about"
-msgstr "Lukitustila löytyy Android-järjestelmäasetuksista nimellä \"Estä yhteydet ilman VPN:ää\". Lukitustila auttaa minimoimaan vuodot, mutta siihen liittyy myös muutamia tunnettuja rajoituksia. Voit lukea niistä lisää"
-
-msgid "The \"Current\" method represent which method the app is using to reach the API."
-msgstr "\"Nykyinen\" menetelmä edustaa sitä, mitä menetelmää sovellus käyttää APIn tavoittamiseen."
-
-msgid "The app allows local multicast and broadcast network traffic, as well as traffic to and from private IP ranges, to bypass the VPN tunnel."
-msgstr "Sovellus sallii VPN-tunnelin ohittamisen paikalliselle lähetys- ja monilähetysverkkoliikenteelle sekä liikenteelle yksityisille IP-alueille ja yksityisiltä IP-alueilta."
-
-msgid "The app is blocking internet, please disconnect first"
-msgstr "Sovellus estää internetyhteyden, katkaise sen yhteys ensin"
-
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "Sovellus ei voinut luoda tiliä, koska se ei saanut yhteyttä Mullvad API:hin."
-
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "Sovellus ei voinut kirjautua, koska se ei saanut yhteyttä Mullvad API:hin."
-
-msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
-msgstr "Sovellus käyttää multihopia vain, jos se ei voi muodostaa yhteyttä valitsemaasi sijaintiin. Näin voi tapahtua, jos tämän sijainnin palvelin ei tue valitsemiasi ominaisuuksia. Tässä tapauksessa sovellus ohjaa liikenteesi näitä ominaisuuksia tukevan palvelimen kautta ennen kuin se saavuttaa valitsemasi sijainnin."
-
-msgid "The local DNS server will not work unless you enable \"Local Network Sharing\" under VPN settings."
-msgstr "Paikallinen DNS-palvelin ei toimi, ellet ota paikallisen verkon jakamista käyttöön VPN-asetuksista."
-
-msgid "The multihop mode “Always” now features an “Automatic” location for the entry server selection."
-msgstr "Multihop-tilassa asetus \"aina\" käsittää nyt \"automaattisen\" sijainnin tulopalvelimen valintana."
-
-msgid "The selected %s port is not supported, please change it under"
-msgstr "Valittua %s-porttia ei tueta. Vaihda portti"
-
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "Nämä tavat voivat olla hyödyllisiä tilanteissa, joissa sinua on estetty pääsemästä Mullvadiin. Kun \"automaattinen\" valitaan, sovellus kokeilee kaikkia tapoja, kunnes jokin niistä toimii."
-
-msgid "This address has already been entered."
-msgstr "Tämä osoite on annettu jo."
-
-msgid "This ensures your connection does not get blocked due to incompatible settings."
-msgstr "Tämä varmistaa, ettei yhteyttäsi estetä yhteensopimattomien asetusten takia."
-
-msgid "This field is required"
-msgstr "Tämä kenttä on pakollinen"
-
-msgid "This impacts your anonymity"
-msgstr "Tämä vaikuttaa anonymiteettiisi"
-
-msgid "This is already set as current"
-msgstr "Tämä on jo asetettu nykyiseksi"
-
-msgid "This might be due to censorship or network issues. Please try to:"
-msgstr "Tämä voi johtua sensuurista tai verkko-ongelmista. Kokeile seuraavia:"
-
-msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
-msgstr "Tämä tila sallii sovellukselle multihopin toteuttamisen automaattisesti lisäpalvelimen kautta tarvittaessa, jotta nykyiset asetuksesi toimisivat valitun sijainnin kanssa."
-
-msgid "This will be indicated by the %1$s symbol."
-msgstr "Tämä ilmaistaan symbolilla %1$s."
-
-msgid "Time added"
-msgstr "Käyttöaikaa lisätty"
-
-msgid "To add locations to a list, press the pen or long press on a country, city, or server."
-msgstr "Jos haluat lisätä luetteloon sijainteja, paina kynää tai paina pitkään maata, kaupunkia tai palvelinta."
-
-msgid "To avoid getting blocked, we recommend that you set your multihop mode to “When needed”."
-msgstr "Suosittelemme asettamaan multihop-tilaksi \"tarvittaessa\", jottei yhteyttäsi estettäisi."
-
-msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to “Automatic”."
-msgstr "Suosittelemme asettamaan multihop-tulopalvelimeksi \"automaattinen\", jottei sinun tarvitse vaihtaa tulopalvelinta manuaalisesti."
-
-msgid "To create a custom list press the \"+\""
-msgstr "Voit luoda mukautetun luettelon painamalla \"+\""
-
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "Poista Mullvad VPN -tilisi antamalla tilinumerosi alla."
-
-msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
-msgstr "Jotta nykyiset asetuksesi toimisivat valitun sijainnin kanssa eikä yhteyttä estettäisi, sovellus saattaa käyttää multihopia automaattisesti eri tulopalvelimen kautta.\\nTämä ilmaistaan ​​symbolilla %1$s."
-
-msgid "Toggle VPN"
-msgstr "Vaihda VPN:ää"
-
-msgid "Too many attempts, please try again later"
-msgstr "Liian monta yritystä. Yritä myöhemmin uudelleen."
-
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "Poista yksityinen DNS käytöstä %s, sillä se saattaa häiritä Mullvadin DNS-asetuksia."
-
-msgid "UDP"
-msgstr "UDP"
-
-msgid "Unable to apply firewall rules. Please troubleshoot or send a problem report."
-msgstr "Palomuurisääntöjä ei voida käyttää. Suorita vianetsintä tai lähetä ongelmaraportti."
-
-msgid "Unable to open the VPN permission dialog, please check your OS configuration"
-msgstr "VPN-käyttöoikeusvalintaikkunan avaaminen ei onnistu, tarkista käyttöjärjestelmäsi määritys"
-
-msgid "Unable to parse patch"
-msgstr "Muutostiedoston jäsentäminen ei onnistu"
-
-msgid "Unable to reach API"
-msgstr "Yhteyden muodostaminen API:hin ei onnistu"
-
-msgid "Unable to reach API, %s"
-msgstr "Yhteyden muodostaminen API:hin ei onnistu. %s."
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "Tunneliyhteyden käynnistäminen ei onnistu. Poista aina päällä oleva VPN käytöstä ennen Mullvad VPN:n käyttämistä."
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "Tunneliyhteyden käynnistäminen ei onnistu. Poista aina päällä oleva VPN käytöstä sovellukselle <b>%s</b> ennen Mullvad VPN:n käyttämistä."
-
-msgid "Unable to verify account number, please contact support"
-msgstr "Tilin numeron vahvistaminen ei onnistu. Ota yhteyttä tukeen."
-
-msgid "Unable to verify purchase"
-msgstr "Oston vahvistaminen ei onnistunut"
-
-msgid "Unavailable"
-msgstr "Ei saatavilla"
-
-msgid "Undo"
-msgstr "Kumoa"
-
-msgid "Unknown or prohibited key \"%1$s\""
-msgstr "Tuntematon tai kielletty avain \"%1$s\""
-
-msgid "Update DNS server"
-msgstr "Päivitä DNS-palvelin"
-
-msgid "Update list name"
-msgstr "Päivitä luettelon nimi"
-
-msgid "Update server list"
-msgstr "Päivitä palvelinluettelo"
-
-msgid "Updating server list in the background..."
-msgstr "Palvelinluetteloa päivitetään taustalla..."
-
-msgid "Use method"
-msgstr "Käytä menetelmä"
-
-msgid "VPN Settings not available on device"
-msgstr "VPN-asetukset eivät olet käytettävissä laitteella"
-
-msgid "VPN permission error"
-msgstr "VPN-lupavirhe"
-
-msgid "VPN permission was denied"
-msgstr "VPN:n käyttöoikeus evättiin"
-
-msgid "VPN permission was denied or another app has \"Always-on VPN\" enabled"
-msgstr "VPN:n käyttöoikeus evättiin tai toisella sovelluksella on aina päällä oleva VPN käytössä"
-
-msgid "VPN tunnel status"
-msgstr "VPN-tunnelin tila"
-
-msgid "Valid range for all servers: %s"
-msgstr "Kelvollinen väli kaikille palvelimille: %s"
-
-msgid "Value: %s"
-msgstr "Arvo: %s"
-
-msgid "Verifying API method..."
-msgstr "Vahvistetaan API-menetelmää..."
-
-msgid "Verifying purchase"
-msgstr "Ostoksen vahvistaminen"
-
-msgid "Verifying purchase..."
-msgstr "Ostosta vahvistetaan..."
-
-msgid "Verifying voucher…"
-msgstr "Kuponkia vahvistetaan…"
-
-msgid "Voucher code is too short"
-msgstr "Kuponkikoodi on liian lyhyt"
-
-msgid "Warning"
-msgstr "Varoitus"
-
-msgid "We are still verifying your purchase, this might take some time. Your time will be added if the verification is successful."
-msgstr "Vahvistamme vielä ostostasi. Siinä saattaa vierähtää jonkin aikaa. Tilillesi lisätään käyttöaikaa, kunhan ostoksen vahvistus onnistuu."
-
-msgid "We couldn’t verify your latest purchase. Please check your internet connection and try again. If the issue persists, please contact support."
-msgstr "Viimeisimmän ostosi vahvistaminen ei onnistunut. Tarkista internetyhteytesi ja yritä uudelleen. Jos ongelma jatkuu, ota yhteyttä tukeen."
-
-msgid "We couldn’t verify your purchase. Please check your internet connection and try again."
-msgstr "Ostosi vahvistaminen ei onnistunut. Tarkista internetyhteytesi ja yritä uudelleen."
-
-msgid "We were unable to start the payment process, please make sure you have the latest version of Google Play."
-msgstr "Emme pystyneet aloittamaan maksun käsittelyä. Varmista, että käytät Google Playn uusinta versiota."
-
-msgid "We were unable to start the payment process, please try again later."
-msgstr "Emme pystyneet aloittamaan maksun käsittelyä. Yritä myöhemmin uudelleen."
-
-msgid "Weather"
-msgstr "Sää"
-
-msgid "Welcome, this device is now called <b>%s</b>."
-msgstr "Tervetuloa! Tämän laitteen nimi on nyt <b>%s</b>."
-
-msgid "When multihop is set to “Always” or “Never” you must manually select a DAITA server."
-msgstr "Kun multihop-asetuksena on \"aina\" tai \"ei koskaan\", DAITA-palvelin on valittava manuaalisesti."
-
-msgid "When multihop is set to “When needed” the app might use an additional server to make sure you connect to your selected location using DAITA."
-msgstr "Kun multihop-asetuksena on \"tarvittaessa\", sovellus voi käyttää lisäpalvelinta varmistaakseen, että muodostat yhteyden valittuun sijaintiin DAITAa käyttämällä."
-
-msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
-msgstr "Kun tämä valitaan, sovellus valitsee automaattisesti satunnaisen palvelimen priorisoiden poistumissijaintia lähimpänä olevat palvelimet suorituskyvyn parantamiseksi."
-
-msgid "WireGuard port"
-msgstr "WireGuard-portti"
-
-msgid "Yes, log out device"
-msgstr "Kyllä, kirjaa laite ulos"
-
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "Olet poistamassa Mullvad VPN -tiliäsi."
-
-msgid "You can add more time via the account view or website to continue using the VPN."
-msgstr "Voit lisätä aikaa tilinäkymän tai verkkosivuston kautta, jotta voit jatkaa VPN:n käyttöä."
-
-msgid "You can add more time via the account view to continue using the VPN."
-msgstr "Voit jatkaa VPN:n käyttöä lisäämällä aikaa tilinäkymän kautta."
-
-msgid "You can either use our built-in content blockers or use a custom DNS server. This might cause issues on certain websites, services, and apps."
-msgstr "Voit käyttää sisäänrakennettuja sisällönestotoimintojamme tai mukautettua DNS-palvelinta. Tämä saattaa aiheuttaa ongelmia tietyillä verkkosivustoilla sekä tietyissä palveluissa ja sovelluksissa."
-
-msgid "You will lose access to this account on all devices."
-msgstr "Menetät pääsyn tälle tilille kaikilla laitteilla."
-
-msgid "You will lose your remaining"
-msgstr "Menetät jäljellä olevat"
-
-msgid "Your current filters were applied to both entry and exit locations."
-msgstr "Nykyiset suodattimet otettiin käyttöön sekä tulo- että poistumissijainneille."
-
-msgid "Your device"
-msgstr "Laitteesi"
-
-msgid "Your device (%s)"
-msgstr "Laitteesi (%s)"
-
-msgid "Your latest purchase is still being verified. Logging in to another account will cause the verification to fail. Do you still want to log out?"
-msgstr "Viimeisintä ostostasi vahvistetaan edelleen. Kirjautuminen toiselle tilille johtaa vahvistuksen epäonnistumiseen. Haluatko silti kirjautua ulos?"
-
-msgid "Your multihop setting was migrated from “Off” to “Always”"
-msgstr "Multihop-asetuksesi siirrettiin \"pois päältä\" -tilasta \"aina\"-tilaan"
-
-msgid "Your multihop setting was migrated from “Off” to “Never”"
-msgstr "Multihop-asetuksesi siirrettiin \"pois päältä\" -tilasta \"ei koskaan\" -tilaan"
-
-msgid "Your multihop setting was migrated from “Off” to “When needed”"
-msgstr "Multihop-asetuksesi siirrettiin \"pois päältä\" -tilasta \"tarvittaessa\"-tilaan"
-
-msgid "Your multihop setting was migrated from “On” to “Always”"
-msgstr "Multihop-asetuksesi siirrettiin \"päällä\" -tilasta \"aina\"-tilaan"
-
-msgid "\"%s\" was created"
-msgstr "\"%s\" luotiin"
-
-msgid "\"%s\" was deleted"
-msgstr "\"%s\" poistettiin"
-
-msgid "click here"
-msgstr "painamalla tästä"
-
-msgid "here"
-msgstr "täältä"
-
-msgid "less than one day"
-msgstr "alle vuorokausi"
-
-msgid "privacy policy"
-msgstr "tietosuojakäytäntö"
-
-msgid "read more here"
-msgstr "lue lisää täällä"
-
-msgid "via %1$s, %2$s"
-msgstr "kauttakulku: %1$s, %2$s"
-
-msgid "“Direct Only” removed"
-msgstr "\"Vain suora\" poistettu"
-
-msgid "%d day"
-msgid_plural "%d days"
-msgstr[0] "%d päivä"
-msgstr[1] "%d päivää"
-
-msgid "%d location"
-msgid_plural "%d locations"
-msgstr[0] "%d sijainti"
-msgstr[1] "%d sijaintia"
-
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] "%d kuukausi"
-msgstr[1] "%d kuukautta"
-
-msgid "1 day left on this account"
-msgid_plural "%d days left on this account"
-msgstr[0] "1 päivä jäljellä tällä tilillä"
-msgstr[1] "%d päivää jäljellä tällä tilillä"
-
-msgid "1 year left on this account"
-msgid_plural "%d years left on this account"
-msgstr[0] "1 vuosi jäljellä tällä tilillä"
-msgstr[1] "%d vuotta jäljellä tällä tilillä"
-
-msgid "Account credit expires in a day"
-msgid_plural "Account credit expires in %d days"
-msgstr[0] "Tilin käyttöaika päättyy vuorokauden kuluttua"
-msgstr[1] "Tilin käyttöaika päättyy %d vuorokauden kuluttua"
-
-msgid "Account credit expires in an hour"
-msgid_plural "Account credit expires in %d hours"
-msgstr[0] "Tilin käyttöaika päättyy tunnin kuluttua"
-msgstr[1] "Tilin käyttöaika päättyy %d tunnin kuluttua"
-
-msgid "You will lose your remaining day."
-msgid_plural "You will lose your remaining %d days."
-msgstr[0] "Menetät jäljellä olevan päivän."
-msgstr[1] "Menetät jäljellä olevat %d päivää."
 

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: mullvad-app\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-10-26 08:28\n"
+"PO-Revision-Date: 2026-12-16 15:34\n"
 
 msgid "%(amount)d more..."
 msgstr "其他 %(amount)d 个…"
@@ -57,6 +57,9 @@ msgstr "帐户设置"
 msgid "Add"
 msgstr "添加"
 
+msgid "Always"
+msgstr "始终"
+
 msgid "Any"
 msgstr "任何"
 
@@ -65,6 +68,9 @@ msgstr "应用"
 
 msgid "Automatic"
 msgstr "自动"
+
+msgid "Automatic (%(location)s)"
+msgstr "自动（%(location)s）"
 
 msgid "Back"
 msgstr "返回"
@@ -107,6 +113,9 @@ msgstr "正在连接"
 
 msgid "CONNECTING..."
 msgstr "正在连接…"
+
+msgid "Continue"
+msgstr "继续"
 
 msgid "Create"
 msgstr "创建"
@@ -162,9 +171,6 @@ msgstr "编辑"
 msgid "Enable"
 msgstr "启用"
 
-msgid "Enable anyway"
-msgstr "仍然启用"
-
 #. Error message shown trying to login but the app fails
 #. to fetch the list of registered devices.
 msgid "Failed to fetch list of devices"
@@ -173,8 +179,8 @@ msgstr "无法获取设备列表"
 msgid "FAILED TO SECURE CONNECTION"
 msgstr "无法保护连接"
 
-msgid "Filters"
-msgstr "筛选器"
+msgid "Go back"
+msgstr "返回"
 
 #. Button label for system settings.
 msgid "Go to System Settings"
@@ -189,11 +195,17 @@ msgstr "指南"
 msgid "Import"
 msgstr "导入"
 
+msgid "Internet"
+msgstr "互联网"
+
 msgid "IPv4"
 msgstr "IPv4"
 
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "Kill switch"
+msgstr "终止开关"
 
 msgid "Learn more"
 msgstr "了解详情"
@@ -204,6 +216,9 @@ msgstr "不足 1 天"
 msgid "less than a day left"
 msgstr "剩余时间不足 1 天"
 
+msgid "Lockdown mode"
+msgstr "锁定模式"
+
 #. This refers to the multihop setting in the VPN settings view. This is
 #. displayed when the feature is on.
 msgid "Multihop"
@@ -211,6 +226,9 @@ msgstr "多跳"
 
 msgid "Name"
 msgstr "名称"
+
+msgid "Never"
+msgstr "从不"
 
 msgid "New list"
 msgstr "新建列表"
@@ -245,8 +263,6 @@ msgstr "密码"
 msgid "Port"
 msgstr "端口"
 
-#. This refers to the quantum resistance setting in the WireGuard settings view.
-#. This is displayed when the feature is on.
 msgid "Quantum resistance"
 msgstr "抗量子"
 
@@ -273,15 +289,20 @@ msgstr "必填"
 msgid "Save"
 msgstr "保存"
 
+msgid "Search entry location or server"
+msgstr "搜索入口位置或服务器"
+
+msgid "Search exit location or server"
+msgstr "搜索出口位置或服务器"
+
 msgid "Search for..."
 msgstr "搜索…"
 
-#. Placeholder text for search field in select location view
-msgid "Search locations or servers"
-msgstr "搜索位置或服务器"
-
 msgid "SECURE CONNECTION"
 msgstr "安全连接"
+
+msgid "Selected"
+msgstr "已选"
 
 #. Text for button that sets a location as entry relay.
 msgid "Set as entry"
@@ -299,6 +320,11 @@ msgstr "系统默认值"
 
 msgid "Test"
 msgstr "测试"
+
+#. Error message informing the user that they have too many failed login
+#. attempts and must wait for a while until they can try to login again.
+msgid "Too many login attempts, please try again later"
+msgstr ""
 
 msgid "Troubleshoot"
 msgstr "故障排除"
@@ -321,6 +347,20 @@ msgstr "使用"
 msgid "Username"
 msgstr "用户名"
 
+msgid "When needed"
+msgstr "按需"
+
+msgid "Your device"
+msgstr "您的设备"
+
+#. Accessibility label for carousel slides.
+#. Available placeholders:
+#. %(index)s - Will be replaced with the active slide number.
+#. %(total)s - Will be replaced with the total number of slides.
+msgctxt "accessibility"
+msgid "%(index)s of %(total)s"
+msgstr "%(index)s/%(total)s"
+
 #. Text for screen readers to describe the LWO settings navigation button.
 #. Available placeholders:
 #. %(lwo)s - will be replaced with LWO
@@ -338,6 +378,11 @@ msgstr "%(title)s，已加载视图"
 msgctxt "accessibility"
 msgid "%(wireguard)s port settings"
 msgstr "%(wireguard)s 端口设置"
+
+#. Accessibility description for the list of active filters.
+msgctxt "accessibility"
+msgid "Active filters"
+msgstr "已启用的筛选器"
 
 #. This is an accessibility label for a button that adds a location to a custom list.
 #. Available placeholders:
@@ -358,10 +403,24 @@ msgctxt "accessibility"
 msgid "Add a new custom list"
 msgstr "添加到新的自定义列表"
 
-#. Accessibility description for button clearing the ownership filter.
+#. Accessibility label for link to anti-censorship settings.
 msgctxt "accessibility"
-msgid "Clear ownership filter"
-msgstr "清除所有权筛选器"
+msgid "Anti-censorship settings"
+msgstr "反审查设置"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic"
+msgstr "自动"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic multihop"
+msgstr "自动多跳"
+
+msgctxt "accessibility"
+msgid "Clear search"
+msgstr "清除搜索"
 
 msgctxt "accessibility"
 msgid "Close notification"
@@ -371,12 +430,38 @@ msgctxt "accessibility"
 msgid "Collapse %(location)s"
 msgstr "折叠 %(location)s"
 
-#. Accessibility label for a button that connects to a location.
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the entry location.
+msgctxt "accessibility"
+msgid "Configure filters for entry location"
+msgstr "配置入口位置筛选器"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the exit location.
+msgctxt "accessibility"
+msgid "Configure filters for exit location"
+msgstr "配置出口位置筛选器"
+
+#. Accessibility label for button that connects and sets an exit location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect and use %(location)s as exit"
+msgstr "连接并使用%(location)s作为出口"
+
+#. Accessibility label for button that connects to a location.
 #. Available placeholders:
 #. %(location)s - The name of the location that will be connected to when the button is clicked.
 msgctxt "accessibility"
 msgid "Connect to %(location)s"
 msgstr "连接到%(location)s"
+
+#. Accessibility label for button that connects to a location and uses an automatic entry.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect to %(location)s, will connect via an automatic entry"
+msgstr "连接到%(location)s，将通过自动入口进行连接"
 
 #. Provided to accessibility tools such as screenreaders to describe a button
 #. which copies the account number to the clipboard.
@@ -389,6 +474,11 @@ msgctxt "accessibility"
 msgid "DAITA information carousel"
 msgstr "DAITA 信息轮播"
 
+#. Accessibility label for link to DAITA settings.
+msgctxt "accessibility"
+msgid "DAITA settings"
+msgstr "DAITA 设置"
+
 #. Accessibility label for button to delete a custom list.
 #. The placeholder is replaced with the name of the custom list.
 msgctxt "accessibility"
@@ -400,6 +490,12 @@ msgstr "删除自定义列表“%(listName)s”"
 msgctxt "accessibility"
 msgid "Edit custom list %(listName)s"
 msgstr "编辑自定义列表“%(listName)s”"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that entry location filters are disabled due to the use of the Automatic entry location.
+msgctxt "accessibility"
+msgid "Entry location filters are overridden due to use of Automatic entry location"
+msgstr "由于使用了“自动”入口位置，入口位置筛选器被覆盖"
 
 msgctxt "accessibility"
 msgid "Expand %(location)s"
@@ -438,15 +534,45 @@ msgctxt "accessibility"
 msgid "Hide account number"
 msgstr "隐藏帐号"
 
+#. Accessibility label for illustration of multihop entry set to automatic.
+msgctxt "accessibility"
+msgid "Illustration showing multihop entry set to automatic"
+msgstr "示意图：多跳入口设为“自动”"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "accessibility"
+msgid "Illustration showing separate filters for entry and exit locations"
+msgstr "示意图：为入口和出口位置分别设置筛选器"
+
+#. Alt text for an illustration showing traffic when using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop"
+msgstr "示意图：使用多跳时的流量"
+
+#. Alt text for an illustration showing traffic when using multihop with the "Always" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"Always\" mode enabled"
+msgstr "示意图：使用多跳且启用了“始终”模式时的流量"
+
+#. Alt text for an illustration showing traffic when using multihop with the "When needed" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"When needed\" mode enabled"
+msgstr "示意图：使用多跳且启用了“按需”模式时的流量"
+
+#. Alt text for an illustration showing traffic without using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic without using multihop"
+msgstr "示意图：未使用多跳时的流量"
+
 #. Alt text for an illustration showing VPN traffic with DAITA.
 msgctxt "accessibility"
 msgid "Illustration showing VPN traffic with DAITA enabled"
-msgstr "显示启用了 DAITA 的 VPN 流量的插图"
+msgstr "示意图：启用 DAITA 时的 VPN 流量"
 
 #. Alt text for an illustration showing VPN traffic without DAITA.
 msgctxt "accessibility"
 msgid "Illustration showing VPN traffic without DAITA"
-msgstr "显示没有 DAITA 的 VPN 流量的插图"
+msgstr "示意图：未启用 DAITA 时的 VPN 流量"
 
 #. This is used by screenreaders to communicate the login button.
 msgctxt "accessibility"
@@ -463,6 +589,11 @@ msgstr "使用帐号 %(accountNumber)s 登录"
 msgctxt "accessibility"
 msgid "More information"
 msgstr "更多信息"
+
+#. Accessibility label for a carousel that explains the multihop feature to the user.
+msgctxt "accessibility"
+msgid "Multihop information carousel"
+msgstr "多跳信息轮播"
 
 #. Accessibility label for link to go to download page.
 msgctxt "accessibility"
@@ -511,6 +642,10 @@ msgctxt "accessibility"
 msgid "Previous slide"
 msgstr "上一张幻灯片"
 
+msgctxt "accessibility"
+msgid "Read more about the automatic entry location"
+msgstr "详细了解自动入口位置"
+
 #. Accessibility label for button to remove a location from a custom list.
 #. The first placeholder is replaced with the name of the location.
 #. The second placeholder is replaced with the name of the custom list.
@@ -530,6 +665,28 @@ msgctxt "accessibility"
 msgid "Remove item"
 msgstr "移除条目"
 
+#. Accessibility description for button removing the ownership filter.
+msgctxt "accessibility"
+msgid "Remove ownership filter"
+msgstr "移除所有权筛选器"
+
+#. Accessibility description for button to remove the ownership filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove ownership filter (inactive)"
+msgstr "移除所有权筛选器（停用）"
+
+#. Accessibility description for button removing the providers filter.
+msgctxt "accessibility"
+msgid "Remove providers filter"
+msgstr "移除提供商筛选器"
+
+#. Accessibility description for button to remove the providers filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove providers filter (inactive)"
+msgstr "移除提供商筛选器（停用）"
+
 msgctxt "accessibility"
 msgid "Select location. Current location is %(location)s"
 msgstr "选择位置。当前位置为 %(location)s"
@@ -547,6 +704,17 @@ msgstr "显示帐号"
 msgctxt "accessibility"
 msgid "UDP-over-TCP settings"
 msgstr "UDP-over-TCP 设置"
+
+#. Accessibility label for button that sets an entry location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Use %(location)s as entry"
+msgstr "使用%(location)s作为入口"
+
+msgctxt "accessibility"
+msgid "Use automatic entry location"
+msgstr "使用自动入口位置"
 
 msgctxt "accessibility"
 msgid "Use the right arrow key to focus the settings button."
@@ -831,6 +999,11 @@ msgctxt "app-info-view"
 msgid "Enable to get notified when new beta versions of the app are released."
 msgstr "启用以在新的测试版应用发布时获得通知。"
 
+#. Label for migrated settings list item.
+msgctxt "app-info-view"
+msgid "Migrated settings"
+msgstr "迁移的设置"
+
 msgctxt "app-info-view"
 msgid "This option is unavailable while using a beta version."
 msgstr "使用测试版本时此选项不可用。"
@@ -1062,12 +1235,6 @@ msgstr "%(city)s (%(hostname)s)"
 msgctxt "connect-view"
 msgid "Active features"
 msgstr "有效功能"
-
-#. This is used as a feature indicator to show that multihop is used
-#. to enable the connection.
-msgctxt "connect-view"
-msgid "Automatic multihop"
-msgstr "自动多跳"
 
 msgctxt "connect-view"
 msgid "Congrats!"
@@ -1375,14 +1542,24 @@ msgctxt "error-boundary-view"
 msgid "Something went wrong. Please contact us at %(email)s"
 msgstr "出错了。请发送电子邮件到 %(email)s，与我们联系"
 
-#. Title label in navigation bar
+#. Title label in navigation bar for entry location filters
 msgctxt "filter-nav"
-msgid "Filter"
-msgstr "筛选"
+msgid "Entry filter"
+msgstr "入口筛选器"
+
+#. Title label in navigation bar for exit location filters
+msgctxt "filter-nav"
+msgid "Exit filter"
+msgstr "出口筛选器"
 
 msgctxt "filter-view"
 msgid "All providers"
 msgstr "所有提供商"
+
+#. Info text describing that filters are not applied when an automatic location is used.
+msgctxt "filter-view"
+msgid "Filters are overridden when using an automatic location"
+msgstr "使用自动位置时，筛选器会被覆盖"
 
 msgctxt "filter-view"
 msgid "Mullvad owned only"
@@ -1419,9 +1596,12 @@ msgctxt "in-app-notifications"
 msgid "%(suggestedUpgradeVersion)s is ready to be installed."
 msgstr "%(suggestedUpgradeVersion)s 已准备好安装。"
 
+#. Message shown in the in-app notification when Lockdown mode is enabled and the internet is blocked.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "in-app-notifications"
-msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Please click “Connect“ or disable “%(lockdownModeSettingName)s“ to unblock internet."
-msgstr "<a>%(lockdownModeSettingName)s</a>已启用。请点击“连接”或停用“%(lockdownModeSettingName)s“以解除阻止互联网。"
+msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Connect to a location or disable %(lockdownModeSettingName)s to unblock the internet. Apps excluded with split tunneling might not work properly in this mode."
+msgstr "<a>%(lockdownModeSettingName)s</a>已启用。请连接到某个位置或禁用%(lockdownModeSettingName)s，以解除阻止互联网连接。在此模式下，通过分割隧道排除的应用可能无法正常工作。"
 
 msgctxt "in-app-notifications"
 msgid "ACCOUNT CREDIT EXPIRES SOON"
@@ -1443,6 +1623,10 @@ msgstr "正在阻止网络"
 msgctxt "in-app-notifications"
 msgid "Click here to install update."
 msgstr "点击此处安装更新。"
+
+msgctxt "in-app-notifications"
+msgid "Click here to read more"
+msgstr "点击此处了解详情"
 
 #. Notification subtitle when the installer failed.
 msgctxt "in-app-notifications"
@@ -1527,6 +1711,10 @@ msgctxt "in-app-notifications"
 msgid "READY TO INSTALL UPDATE"
 msgstr "已准备好安装更新"
 
+msgctxt "in-app-notifications"
+msgid "RESOLVE CONNECTION ISSUES"
+msgstr "解决连接问题"
+
 #. Accessibility label for the button to retry download of the installer.
 msgctxt "in-app-notifications"
 msgid "Retry download of the installer"
@@ -1541,6 +1729,18 @@ msgstr "重试安装"
 msgctxt "in-app-notifications"
 msgid "Send problem report"
 msgstr "发送问题报告"
+
+msgctxt "in-app-notifications"
+msgid "SETTINGS MIGRATED"
+msgstr "设置已迁移"
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
+msgstr "您的部分设置已迁移，请检查更改内容并解决任何问题。"
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes."
+msgstr "您的部分设置已迁移，请检查更改内容。"
 
 #. Notification subtitle when the installer verification failed.
 msgctxt "in-app-notifications"
@@ -1606,6 +1806,28 @@ msgstr "验证完成！正在启动安装程序…"
 msgctxt "in-app-notifications"
 msgid "VERIFICATION FAILED"
 msgstr "验证失败"
+
+#. Third paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s doesn’t protect you if you manually disconnect or quit the app. If that’s something you want, you can enable %(lockdownModeSettingName)s."
+msgstr "如果您手动断开连接或退出应用，%(killSwitchSettingName)s将无法提供保护。如果您需要保护，可以启用%(lockdownModeSettingName)s。"
+
+#. Second paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is a core part of the app’s leak prevention, and can’t be disabled."
+msgstr "%(killSwitchSettingName)s是应用防止泄漏的核心组件，无法禁用。"
+
+#. First paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is active while you’re connected to the VPN. It automatically blocks all network traffic if your network, internet connection or the VPN tunnel stops working. Once your connection is restored, the app will unblock your traffic."
+msgstr "在您连接到 VPN 期间，%(killSwitchSettingName)s处于激活状态。如果您的网络、互联网连接或 VPN 隧道停止工作，它会自动阻止所有网络流量。连接恢复后，应用将解除阻止您的流量。"
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
@@ -1702,6 +1924,10 @@ msgstr "入口"
 msgctxt "locations-feature"
 msgid "Exit"
 msgstr "出口"
+
+msgctxt "locations-feature"
+msgid "You currently have entry filters applied. Switching to “When needed”, the app will ignore filter settings for the entry server that is being automatically selected."
+msgstr "您当前已应用入口筛选器。切换为“按需”后，应用将忽略自动选择的入口服务器的筛选器设置。"
 
 #. This is a warning message shown when the app is blocking the users
 #. internet connection while logged out.
@@ -1854,6 +2080,156 @@ msgstr "自定义端口可以是有效范围内的任何值：%(portRanges)s。"
 msgctxt "lwo-settings-view"
 msgid "Valid ranges: %(portRanges)s"
 msgstr "有效范围：%(portRanges)s"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "\"Direct only\" removed"
+msgstr "“仅直连”已移除"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: In this mode, filters are ignored for the additional server."
+msgstr "注意：在此模式下，附加服务器将忽略筛选器。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: With the \"Automatic\" location, filters are ignored for the entry server."
+msgstr "注意：使用“自动”位置时，入口服务器将忽略筛选器。"
+
+#. Label for button that changes the multihop mode to "when needed" in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Change to \"When needed\""
+msgstr "改为“按需\""
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Filters can now be set separately for entry and exit locations"
+msgstr "现在可以为入口和出口位置分别设置筛选器"
+
+#. Title for the migrated settings view
+msgctxt "migrated-settings-view"
+msgid "Migrated settings"
+msgstr "迁移的设置"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop entry set to \"Automatic\""
+msgstr "多跳入口已设为“自动\""
+
+#. Description of the new multihop mode "Never".
+msgctxt "migrated-settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "多跳已禁用。您的所选位置必须支持所有有效设置才能建立连接。"
+
+#. Description of the new multihop mode "Always".
+msgctxt "migrated-settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "多跳已启用。您的连接会先经过入口服务器，再通过所选位置传出。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop is now split into three modes: When needed, Always, and Never. This gives you more flexibility with your connection preferences."
+msgstr "多跳现已拆分为三种模式：“按需”、“始终”和“从不”。这为您的连接偏好提供了更大的灵活性。"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "New multihop modes"
+msgstr "新多跳模式"
+
+#. Description shown in migration wizard when there are no migrations available.
+msgctxt "migrated-settings-view"
+msgid "No settings migrations are available."
+msgstr "没有可用的设置迁移。"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Separate filters"
+msgstr "独立筛选器"
+
+#. Label for button that changes the multihop entry server to automatic in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Set entry to \"Automatic\""
+msgstr "将入口设为“自动\""
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop entry"
+msgstr "建议的多跳入口"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop mode"
+msgstr "建议的多跳模式"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The DAITA sub-setting \"Direct only\" has been removed and simplified to avoid blocking connections. Instead with DAITA enabled, you make this option with the multihop setting."
+msgstr "DAITA 子设置“仅直连”已被移除并简化，以避免阻止连接。现在，在启用 DAITA 的情况下，您可以通过多跳设置来配置此选项。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The multihop mode \"Always\" now features an \"Automatic\" location for the entry server selection."
+msgstr "多跳模式“始终”现在为入口服务器选择提供“自动”位置选项。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
+msgstr "此模式允许 App 在需要时自动通过附加服务器进行多跳，以确保您当前的设置与所选位置兼容。"
+
+msgctxt "migrated-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "这将以 <img></img> 符号表示。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid getting blocked, we recommend that you set your multihop mode to \"When needed\"."
+msgstr "为避免被阻止，建议您将多跳模式设为“按需”。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to \"Automatic\"."
+msgstr "为避免需要手动更改入口服务器，建议您将多跳入口服务器设为“自动”。"
+
+#. Description of the new multihop mode "When needed".
+msgctxt "migrated-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically enable multihop via a different entry server."
+msgstr "为了确保您当前的设置适用于您选择的位置，并避免阻止您的连接，该应用可能会自动启用通过不同的入口服务器进行多跳。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"Always\" or \"Never\" you must manually select a DAITA server."
+msgstr "当多跳设为“始终”或“从不”时，您必须手动选择 DAITA 服务器。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"When needed\" the app might use an additional server to make sure you connect to your selected location using DAITA."
+msgstr "当多跳设为“按需”时，应用可能会使用附加服务器，以确保您能使用 DAITA 连接到所选位置。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
+msgstr "选中后，应用会自动挑选一个随机服务器，优先选择距离出口位置较近的服务器以获得更佳性能。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Your current filters were applied to both entry and exit locations."
+msgstr "您当前的筛选器已同时应用到入口和出口位置。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Always”."
+msgstr "您的多跳设置已从“关”改为“始终”。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Never”."
+msgstr "您的多跳设置已从“关”改为“从不”。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “When needed”."
+msgstr "您的多跳设置已从“关”改为“按需”。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “On” to “Always”."
+msgstr "您的多跳设置已从“开”改为“始终”。"
 
 #. Title label in navigation bar
 msgctxt "navigation-bar"
@@ -2008,6 +2384,10 @@ msgid "Unable to start tunnel connection. This could be because of conflicts wit
 msgstr "无法启动隧道连接。这可能是因为与 VMware 冲突，请排查故障。"
 
 msgctxt "notifications"
+msgid "Unable to start tunnel connection. This is because device installation is disabled on this system, please troubleshoot."
+msgstr ""
+
+msgctxt "notifications"
 msgid "Update available. Install the latest app version to stay up to date"
 msgstr "有可用更新。请安装最新的应用版本以保持最新状态"
 
@@ -2099,6 +2479,15 @@ msgctxt "select-location-view"
 msgid "Always"
 msgstr "始终"
 
+#. Text in dialog warning that any enabled filters are ignored for the entry server when the “Automatic” location is selected
+msgctxt "select-location-view"
+msgid "Attention: With the “Automatic” location, any enabled filters are ignored for the entry server."
+msgstr "注意：使用“自动”位置时，入口服务器会忽略所有已启用的筛选器。"
+
+msgctxt "select-location-view"
+msgid "Clear search"
+msgstr "清除搜索"
+
 #. Message shown in the custom list section when the user has at least one custom list.
 #. Instructs the user how to add locations to the custom list.
 msgctxt "select-location-view"
@@ -2122,17 +2511,17 @@ msgctxt "select-location-view"
 msgid "Enable recents"
 msgstr "启用最近使用"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an entry location
 msgctxt "select-location-view"
 msgid "Entry"
 msgstr "入口"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an exit location
 msgctxt "select-location-view"
 msgid "Exit"
 msgstr "出口"
-
-msgctxt "select-location-view"
-msgid "Filtered:"
-msgstr "已筛选："
 
 #. Title for a menu with items for the Multihop mode setting options.
 msgctxt "select-location-view"
@@ -2145,17 +2534,24 @@ msgctxt "select-location-view"
 msgid "Never"
 msgstr "从不"
 
+#. Text describing that the user has applied filters which does not match any servers
+msgctxt "select-location-view"
+msgid "No matching servers found"
+msgstr "找不到匹配的服务器"
+
 #. Message shown when the user has no recent locations.
 msgctxt "select-location-view"
 msgid "No recent selection history"
 msgstr "无最近选择历史记录"
 
-#. Label for indicator that shows that obfuscation is being used as a filter.
-#. Available placeholders:
-#. %(obfuscation)s - type of obfuscation in use
 msgctxt "select-location-view"
-msgid "Obfuscation: %(obfuscation)s"
-msgstr "混淆：%(obfuscation)s"
+msgid "No result for: “%(searchTerm)s“"
+msgstr "“%(searchTerm)s”没有任何结果"
+
+#. Text describing that the user should try to update their filters
+msgctxt "select-location-view"
+msgid "Please try changing your filters."
+msgstr "请更改您的筛选器。"
 
 msgctxt "select-location-view"
 msgid "Providers: %(numberOfProviders)d"
@@ -2166,9 +2562,22 @@ msgctxt "select-location-view"
 msgid "Recents"
 msgstr "最近使用"
 
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
 msgctxt "select-location-view"
-msgid "Setting: %(settingName)s"
-msgstr "设置：%(settingName)s"
+msgid "Selection does not match filter settings"
+msgstr "选项与筛选器设置不匹配"
+
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
+msgctxt "select-location-view"
+msgid "Selection is unavailable"
+msgstr "选项不可用"
+
+#. Text for a button that sets multihop mode to "Always".
+msgctxt "select-location-view"
+msgid "Set multihop to \"Always\""
+msgstr "将多跳设为“始终”"
 
 #. Text showing how many locations are currently shown out of the total number of locations, e.g. "Showing 5 of 250"
 #. Available placeholders:
@@ -2178,11 +2587,32 @@ msgctxt "select-location-view"
 msgid "Showing %(visibleRelays)s of %(totalRelays)s"
 msgstr "正在显示 %(visibleRelays)s 个，共 %(totalRelays)s 个"
 
+#. Text explaining that the entry server is automatically selected based on the chosen location.
+msgctxt "select-location-view"
+msgid "The entry server is currently selected to automatically work with your selected location."
+msgstr "当前已选择入口服务器，以自动与您所选位置搭配使用。"
+
+#. Text explaning that if the user want to manually select a server, they need to switch multihop mode.
+msgctxt "select-location-view"
+msgid "To manually select an entry server please switch multihop mode to \"Always\"."
+msgstr "要手动选择入口服务器，请将多跳模式切换为“始终”。"
+
 #. Label for a menu option to change the Multihop mode setting
 #. option to "When needed".
 msgctxt "select-location-view"
 msgid "When needed"
 msgstr "按需"
+
+#. Text in dialog explaining the behavior of the “Automatic” location option
+msgctxt "select-location-view"
+msgid "When the “Automatic” location is selected, the app automatically picks a random entry server, prioritizing those closer to the exit location for better performance."
+msgstr "选择“自动”位置时，应用会自动挑选一个随机入口服务器，优先选择距离出口位置较近的服务器以获得更佳性能。"
+
+#. Text in dialog explaining that selecting the “Automatic” location option
+#. will override the entry filters the user has selected.
+msgctxt "select-location-view"
+msgid "You currently have entry filters applied. Selecting the “Automatic” location, the app will ignore filter settings for the entry server."
+msgstr "您当前已应用入口筛选器。选择“自动”位置时，应用将忽略入口服务器的筛选器设置。"
 
 msgctxt "settings-import"
 msgid "Clear all overrides"
@@ -2275,11 +2705,32 @@ msgctxt "settings-view"
 msgid "Multihop"
 msgstr "多跳"
 
+#. Information to the user about multihop "Never" mode.
+msgctxt "settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "多跳已禁用。您的所选位置必须支持所有有效设置才能建立连接。"
+
+#. Information to the user about multihop "Always" mode.
+msgctxt "settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "多跳已启用。您的连接会先经过入口服务器，再通过所选位置传出。"
+
+#. Information to the user about multihop in general.
+#. %(wireGuard)s - Will be replaced by "WireGuard"
+#. <br></br> - Will be replaced by a line break.
+msgctxt "settings-view"
+msgid "Multihop routes your traffic into one %(wireGuard)s server and out another, making it harder to trace. This increases anonymity online at the cost of increased latency. Multihop has three different modes to choose between: <br></br> When needed, Always, and Never."
+msgstr "多跳技术会将您的流量传输到一个 %(wireGuard)s 服务器并从另一个服务器传出，从而提高追踪难度。这会导致延迟增加，但会提高在线匿名性。多跳提供三种不同模式供您选择：<br></br>“按需”、“始终”和“从不”。"
+
 #. Display name of the currently selected option for the Multihop mode setting
 #. when the "Never" option is selected.
 msgctxt "settings-view"
 msgid "Never"
 msgstr "从不"
+
+msgctxt "settings-view"
+msgid "Not all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
+msgstr "并非我们的所有位置/服务器都支持应用中的每项功能。如果您的所选位置/服务器不支持您已启用的功能，应用将自动通过兼容的服务器进行多跳。"
 
 #. Title label in navigation bar
 msgctxt "settings-view"
@@ -2290,6 +2741,16 @@ msgstr "设置"
 msgctxt "settings-view"
 msgid "Support"
 msgstr "支持"
+
+msgctxt "settings-view"
+msgid "This ensures your connection does not get blocked due to incompatible settings."
+msgstr "这可以确保您的连接不会因不兼容的设置而被阻止。"
+
+#. Information to the user about multihop "When needed" mode.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "settings-view"
+msgid "This will be indicated by the <img></img> symbol"
+msgstr "这将以 <img></img> 符号表示"
 
 #. Label for the app info list item indicating that an update is available and can be downloaded
 msgctxt "settings-view"
@@ -2527,6 +2988,10 @@ msgid "Connecting. %(location)s"
 msgstr "正在连接。%(location)s"
 
 msgctxt "troubleshoot"
+msgid "Check if security software or a system policy on your device disables device installation."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Disable split tunneling"
 msgstr "停用分割隧道"
 
@@ -2547,12 +3012,20 @@ msgid "If you have installed another VPN then try to uninstall that."
 msgstr "如果您安装了其他 VPN，请尝试将其卸载。"
 
 msgctxt "troubleshoot"
+msgid "In the registry editor, go to HKEY_LOCAL_MACHINE > SYSTEM > CurrentControlSet > Services > DeviceInstall > Parameters."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Make sure you have NF tables support."
 msgstr "确保您具有 nftables 支持。"
 
 msgctxt "troubleshoot"
 msgid "Open system settings"
 msgstr "打开系统设置"
+
+msgctxt "troubleshoot"
+msgid "Set the registry value “DeviceInstallDisabled” to 0, or delete it."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "This error can happen when something other than Mullvad is actively updating the DNS."
@@ -2581,6 +3054,10 @@ msgstr "尝试卸载 VMware。"
 msgctxt "troubleshoot"
 msgid "Unable to communicate with the split tunnel driver."
 msgstr "无法与拆分隧道驱动程序通信。"
+
+msgctxt "troubleshoot"
+msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is caused by device installation being disabled on this system."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is often caused by conflicts with the VMware Bridge Protocol."
@@ -2696,10 +3173,6 @@ msgid "Anti-censorship"
 msgstr "反审查"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "注意：启用此选项后，将始终需要 Mullvad VPN 才能连接到网络。"
-
-msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
 msgstr "注意：此设置不能与<b>%(customDnsFeatureName)s</b>结合使用"
 
@@ -2773,10 +3246,6 @@ msgid "It does this by allowing network communication outside the tunnel to loca
 msgstr "此功能通过允许隧道以外到本地组播和广播范围以及与以下私有 IP 范围的网络通信来实现访问。"
 
 msgctxt "vpn-settings-view"
-msgid "Kill switch"
-msgstr "终止开关"
-
-msgctxt "vpn-settings-view"
 msgid "Launch app on start-up"
 msgstr "设备启动时启动应用"
 
@@ -2803,24 +3272,8 @@ msgid "Social media"
 msgstr "社交媒体"
 
 msgctxt "vpn-settings-view"
-msgid "The app’s built-in kill switch is always on. This setting will additionally block the internet if clicking Disconnect or Quit."
-msgstr "应用的内置终止开关始终处于开启状态。如果点击“断开连接”或“退出”，此设置还将阻止您的网络连接。"
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents."
-msgstr "终止开关与锁定模式之间的区别在于，终止开关将防止在自动隧道重新连接、软件崩溃和类似事故期间发生任何泄漏。"
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "终止开关与锁定模式之间的区别在于，终止开关将防止在自动隧道重新连接、软件崩溃和类似事故期间发生任何泄漏。启用锁定模式后，您必须连接到 Mullvad VPN 服务器才能访问网络。手动断开或退出应用程序将阻止您的连接。"
-
-msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
 msgstr "您要添加的 DNS 服务器是私有 IP。您必须确保将网络接口配置为使用它。"
-
-msgctxt "vpn-settings-view"
-msgid "This built-in feature prevents your traffic from leaking outside of the VPN tunnel if your network suddenly stops working or if the tunnel fails, it does this by blocking your traffic until your connection is reestablished."
-msgstr "如果您的网络突然停止工作或隧道出现故障，此内置功能可防止您的流量泄漏到 VPN 隧道之外，它会阻止您的流量，直到连接重新建立。"
 
 msgctxt "vpn-settings-view"
 msgid "This feature allows access to other devices on the local network, such as for sharing, printing, streaming, etc."
@@ -2854,6 +3307,11 @@ msgctxt "vpn-settings-view"
 msgid "Warning: The malware blocker is not an anti-virus and should not be treated as such, this is just an extra layer of protection."
 msgstr "警告：恶意软件阻止程序不是防病毒软件，也不应被视为防病毒软件，这只是提供了一层额外的保护。"
 
+#. Warning message shown in dialog when enabling lockdown mode.
+msgctxt "vpn-settings-view"
+msgid "Warning: this will block the internet if you aren’t connected through the Mullvad app."
+msgstr "警告：如果您未通过 Mullvad 应用连接，此操作将阻止互联网连接。"
+
 msgctxt "vpn-settings-view"
 msgid "When this feature is enabled it stops the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
 msgstr "启用此功能后，它将阻止设备与已知的分发广告、恶意软件、跟踪器等内容的特定域或网站联系。"
@@ -2862,9 +3320,12 @@ msgctxt "vpn-settings-view"
 msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN tunnel to communicate with internet services."
 msgstr "启用此功能后，IPv6 可以在 VPN 隧道中与 IPv4 一起使用来通过互联网服务通信。"
 
+#. Explanation shown in the info dialog for Lockdown mode.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "启用锁定模式后，您必须连接到 Mullvad VPN 服务器才能访问网络。手动断开或退出应用将阻止您的连接。"
+msgid "With %(lockdownModeSettingName)s enabled, you can only reach the internet if you’re connected through the Mullvad app. Your network traffic will be blocked if you manually disconnect or quit the app."
+msgstr "启用%(lockdownModeSettingName)s后，仅当您通过 Mullvad 应用连接时，才能访问互联网。如果您手动断开连接或退出应用，您的网络流量将被阻止。"
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -2900,8 +3361,17 @@ msgid "Always"
 msgstr "始终"
 
 msgctxt "wireguard-settings-view"
+msgid "An additional server is used to match your settings for your selected location"
+msgstr "系统将使用附加服务器来匹配您所选位置的设置"
+
+msgctxt "wireguard-settings-view"
 msgid "Attention: This increases network traffic and will also negatively affect speed, latency, and battery usage. Use with caution on limited plans."
 msgstr "注意：这会增加网络流量，还会对速度、延迟和电池使用产生负面影响。如果套餐流量有限，请谨慎使用。"
+
+#. Warning about ignoring filter settings for the automatically selected entry server.
+msgctxt "wireguard-settings-view"
+msgid "Attention: This will ignore filter settings for the entry server that is being automatically selected."
+msgstr "注意：这将忽略正在自动选择的入口服务器的筛选器设置。"
 
 msgctxt "wireguard-settings-view"
 msgid "By using sophisticated AI it’s possible to analyze the traffic of data packets going in and out of your device (even if the traffic is encrypted)."
@@ -2935,10 +3405,6 @@ msgstr "MTU"
 msgctxt "wireguard-settings-view"
 msgid "Multihop"
 msgstr "多跳"
-
-msgctxt "wireguard-settings-view"
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online."
-msgstr "多跳技术会将您的流量传输到一个 WireGuard 服务器并从另一个服务器传出，从而提高追踪的难度。这会导致延迟增加，但会提高在线匿名性。"
 
 #. Label for the Multihop mode setting's option to never use the multihop
 #. feature.
@@ -2994,6 +3460,17 @@ msgctxt "wireguard-settings-view"
 msgid "This feature makes the WireGuard tunnel resistant to potential attacks from quantum computers."
 msgstr "借助此功能，WireGuard 隧道能够抵抗可能通过量子计算机发起的攻击。"
 
+#. Explanation for the symbol indicating automatic multihop.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "wireguard-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "这将以 <img></img> 符号表示。"
+
+#. Explanation for the "When needed" option in the Multihop mode setting.
+msgctxt "wireguard-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server."
+msgstr "为了确保您当前的设置适用于您选择的位置，并避免阻止您的连接，该应用可能会自动通过不同的入口服务器进行多跳。"
+
 msgctxt "wireguard-settings-view"
 msgid "UDP-over-TCP"
 msgstr "UDP-over-TCP"
@@ -3019,1134 +3496,4 @@ msgstr "按需"
 msgctxt "wireguard-settings-view"
 msgid "Which TCP port the UDP-over-TCP obfuscation protocol should connect to on the VPN server."
 msgstr "UDP-over-TCP 混淆协议应连接到 VPN 服务器上的哪个 TCP 端口。"
-
-msgid "%1$d out of %2$d"
-msgstr "%1$d / %2$d"
-
-msgid "%1$s Back"
-msgstr "%1$s 返回"
-
-msgid "%1$s more..."
-msgstr "其他 %1$s 个…"
-
-msgid "%1$s was added to \"%2$s\""
-msgstr "%1$s已添加到“%2$s”中"
-
-msgid "%1$s was removed from \"%2$s\""
-msgstr "%1$s已从“%2$s”中移除"
-
-msgid "%1$s, %2$s, %3$s"
-msgstr "%1$s，%2$s，%3$s"
-
-msgid "%s (Entry)"
-msgstr "%s（入口）"
-
-msgid "%s (Exit)"
-msgstr "%s（出口）"
-
-msgid "%s (added)"
-msgstr "%s（已添加）"
-
-msgid "%s (removed)"
-msgstr "%s（已移除）"
-
-msgid "%s is already selected as entry relay"
-msgstr "%s 已被选为入口中继"
-
-msgid "%s is already selected as exit relay"
-msgstr "%s 已被选为出口中继"
-
-msgid "%s is unavailable"
-msgstr "%s 不可用"
-
-msgid "%s settings."
-msgstr "%s 设置."
-
-msgid "%s was added to your account."
-msgstr "%s已添加到您的帐户中。"
-
-msgid "(%d)"
-msgstr "(%d)"
-
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. 点击下方的“前往 VPN 设置”按钮后，点击“Mullvad VPN”名称旁边的齿轮。"
-
-msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
-msgstr "2. 要启用自动连接，请点击“始终开启 VPN”旁边的开关。"
-
-msgid "3. To enable Lockdown mode, click on the toggle next to \"Block connections without VPN\".<br /><br /><b>Warning: This setting blocks split apps and the Local Network Sharing feature.</b>"
-msgstr "3. 要启用锁定模式，请点击“屏蔽未使用 VPN 的所有连接”旁边的开关。<br /><br /><b>警告：此设置会屏蔽分割应用和“本地网络共享”功能。</b>"
-
-msgid "30 days was added to your account."
-msgstr "已向您的帐户增加 30 天。"
-
-msgid "90 days was added to your account."
-msgstr "90 天已添加到您的帐户中。"
-
-msgid "<b>Account recovery will not be possible.</b>"
-msgstr "<b>帐户将无法恢复</b>。"
-
-msgid "<b>Always</b>\\nMultihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "<b>始终</b>\\n多跳已启用。您的连接会先经过入口服务器，再通过所选位置传出。"
-
-msgid "<b>Attention: DNS settings might not go into effect immediately.</b>"
-msgstr "<b>注意：DNS 设置可能不会立即生效</b>。"
-
-msgid "<b>Attention:</b> Local network sharing is not compatible with “Block connections without VPN”."
-msgstr "<b>注意</b>：“本地网络共享”与“屏蔽未使用 VPN 的所有连接”不兼容。"
-
-msgid "<b>Attention:</b> Only some servers support the full port range."
-msgstr "<b>注意</b>：只有部分服务器支持完整的端口范围。"
-
-msgid "<b>Attention:</b> The app will close automatically and needs to be manually opened again after selecting a new icon and title. This will not impact your VPN connection."
-msgstr "<b>注意</b>：应用将自动关闭，在选择新的图标和标题后，需要手动再次打开。这不会影响您的 VPN 连接。"
-
-msgid "<b>DNS content blockers</b>"
-msgstr "<b>DNS 内容阻止程序</b>"
-
-msgid "<b>Never</b>\\nMultihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "<b>从不</b>\\n多跳已禁用。您的所选位置必须支持所有有效设置才能建立连接。"
-
-msgid "<b>Please note that these methods do not improve performance, and may increase system utilization and battery consumption.</b>"
-msgstr "<b>请注意，这些方法并不能提高性能，反而可能会增加系统资源占用率和电量消耗。</b>"
-
-msgid "<b>Private IP ranges</b>"
-msgstr "<b>私有 IP 范围</b>"
-
-msgid "<b>This action cannot be undone.</b>"
-msgstr "<b>此操作无法撤消</b>。"
-
-msgid "<b>This can impact your anonymity.</b> Avoid enabling this on public or untrusted networks, as your device may become visible to others."
-msgstr "<b>这可能会影响您的匿名性</b>。请避免在公共或不可信的网络上使用此功能，否则您的设备可能会对他人可见。"
-
-msgid "<b>Warning:</b>"
-msgstr "<b>警告</b>："
-
-msgid "<b>When needed</b>\\nNot all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
-msgstr "<b>按需</b>\\n并非我们的所有位置/服务器都支持应用中的每项功能。如果您的所选位置/服务器不支持已启用的功能，应用将自动通过兼容的服务器进行多跳。"
-
-msgid "<b>You will lose access to this account on all devices.</b>"
-msgstr "<b>您将在所有设备上失去此帐户的访问权限</b>。"
-
-msgid "API reachable, adding method..."
-msgstr "可通过 API 访问，正在添加方法…"
-
-msgid "API unreachable, save method anyway?"
-msgstr "无法通过 API 访问，是否仍然保存方法？"
-
-msgid "Account credit expires in a few minutes"
-msgstr "帐户额度将在几分钟后到期"
-
-msgid "Account deleted"
-msgstr "帐户已删除"
-
-msgid "Account number must match"
-msgstr "帐号必须匹配"
-
-msgid "Account recovery will not be possible."
-msgstr "帐户将无法恢复。"
-
-msgid "Account time reminders"
-msgstr "帐户时间提醒"
-
-msgid "Add 30 days time (%s)"
-msgstr "增加 30 天 (%s)"
-
-msgid "Add 90 days time (%s)"
-msgstr "添加 90 天 (%s)"
-
-msgid "Add DNS server"
-msgstr "添加 DNS 服务器"
-
-msgid "Add locations"
-msgstr "添加位置"
-
-msgid "Add time"
-msgstr "添加时间"
-
-msgid "Add to list"
-msgstr "添加到列表"
-
-msgid "Adding method..."
-msgstr "正在添加方法…"
-
-msgid "After updating a VPN app on Android 16, devices might end up in a state where VPN apps are no longer able to reach the internet."
-msgstr "在 Android 16 上更新 VPN 应用后，设备可能会出现 VPN 应用无法连接互联网的情况。"
-
-msgid "All"
-msgstr "所有"
-
-msgid "All applications"
-msgstr "所有应用程序"
-
-msgid "All overrides will be reset and servers IP addresses, in the Select location view, will go back to default."
-msgstr "所有覆盖设置都会被重置，并且在“选择位置”视图中，服务器 IP 地址将恢复为默认设置。"
-
-msgid "Always-on VPN assigned to %s"
-msgstr "“始终开启 VPN”已分配给 %s"
-
-msgid "Always-on VPN assigned to other VPN"
-msgstr "“始终开启 VPN”已分配给其他 VPN"
-
-msgid "An additional server is used to match your settings for your selected location"
-msgstr "系统将使用附加服务器来匹配您所选位置的设置"
-
-msgid "An entry server is currently selected automatically when needed to ensure a working connection. To manually select an entry server, please switch multihop mode to “Always”."
-msgstr "为确保连接正常工作，系统目前会按需自动选择入口服务器。要手动选择入口服务器，请将多跳模式切换为“始终”。"
-
-msgid "Android 16 has a known issue. Please restart your device and try again. To learn more,"
-msgstr "Android 16 存在已知问题。请重启您的设备并重试。如需了解详情，"
-
-msgid "Any remaining time will be null and void."
-msgstr "任何剩余时间都将清零并作废。"
-
-msgid "App icon"
-msgstr "应用图标"
-
-msgid "Appearance"
-msgstr "外观"
-
-msgid "Applying changes..."
-msgstr "正在应用更改…"
-
-msgid "Are you sure you want to log <b>%s</b> out?"
-msgstr "确定要退出 <b>%s</b> 吗？"
-
-msgid "At least one method needs to be enabled"
-msgstr "至少需要启用一个方法"
-
-msgid "Attention: If \"Block connections without VPN\" is enabled, split apps will not have Internet. Always keep in mind that split tunneling is a privacy risk."
-msgstr "注意：如果启用了“屏蔽未使用 VPN 的所有连接”，分割应用将无法连接互联网。请牢记，分割隧道存在隐私风险。"
-
-msgid "Attention: In this mode, filters are ignored for the additional server."
-msgstr "注意：在此模式下，附加服务器将忽略筛选器。"
-
-msgid "Attention: This will ignore filter settings for the server that is being used as an entry point."
-msgstr "注意：这将忽略正在用作入口点服务器的筛选器设置。"
-
-msgid "Attention: With the “Automatic” location, filters are ignored for the entry server."
-msgstr "注意：使用“自动”位置时，入口服务器将忽略筛选器。"
-
-msgid "Auto-connect & Lockdown mode"
-msgstr "自动连接和锁定模式"
-
-msgid "Auto-connect is called Always-on VPN in the Android system settings and it makes sure you are constantly connected to the VPN tunnel and auto connects after restart."
-msgstr "自动连接在 Android 系统设置中称为“始终开启 VPN”，此功能可确保您始终连接到 VPN 隧道并在重新启动后自动连接。"
-
-msgid "Automatic (%s)"
-msgstr "自动（%s）"
-
-msgid "Automatically connect on device start-up."
-msgstr "设备启动时自动连接。"
-
-msgid "Blocking internet (device offline)"
-msgstr "正在阻止网络（设备离线）"
-
-msgid "Blocking..."
-msgstr "正在屏蔽…"
-
-msgid "Browser"
-msgstr "浏览器"
-
-msgid "By attaching your account token it links this report to your account, which helps us resolve your issue quicker. All reports are automatically deleted after a period of time."
-msgstr "通过附加您的帐户令牌，此报告将与您的帐户关联，这有助于我们更快地解决您的问题。所有报告会在一段时间后自动删除。"
-
-msgid "By checking this box I agree to the risks involved with deleting my account"
-msgstr "选中此框，即表示我同意承担删除我的帐户带来的风险"
-
-msgid "Can’t connect?"
-msgstr "无法连接？"
-
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "更改 Android 设备上 Mullvad VPN 应用的标题和图标。这不会更改任何 Mullvad VPN 相关通知的图标。"
-
-msgid "Change to “When needed”"
-msgstr "改为“按需”"
-
-msgid "Clear input"
-msgstr "清除输入"
-
-msgid "Click here to read more"
-msgstr "点击此处了解详情"
-
-msgid "Collapse"
-msgstr "收起"
-
-msgid "Connect on device start-up"
-msgstr "设备启动时连接"
-
-msgid "Connect to a different network"
-msgstr "连接到其他网络"
-
-msgid "Connecting..."
-msgstr "正在连接…"
-
-msgid "Contact support"
-msgstr "联系支持团队"
-
-msgid "Continue"
-msgstr "继续"
-
-msgid "Copied Mullvad account number to clipboard"
-msgstr "已将 Mullvad 帐号复制到剪贴板"
-
-msgid "Copied logs to clipboard"
-msgstr "已将日志复制到剪贴板"
-
-msgid "Copy"
-msgstr "复制"
-
-msgid "Could not display remaining days."
-msgstr "无法显示剩余天数。"
-
-msgid "Create new list"
-msgstr "创建新列表"
-
-msgid "Critical error (your attention is required)"
-msgstr "严重错误（需要注意）"
-
-msgid "Current: %s"
-msgstr "当前：%s"
-
-msgid "Custom DNS server addresses %1$s are invalid"
-msgstr "自定义 DNS 服务器地址 %1$s 无效"
-
-msgid "DNS settings"
-msgstr "DNS 设置"
-
-msgid "DNS settings might not go into effect immediately."
-msgstr "DNS 设置可能不会立即生效."
-
-msgid "Delete \"%s\"?"
-msgstr "删除“%s”？"
-
-msgid "Delete account"
-msgstr "删除帐户"
-
-msgid "Delete method"
-msgstr "删除方法"
-
-msgid "Delete method?"
-msgstr "是否删除方法？"
-
-msgid "Deleting your account cannot be undone."
-msgstr "删除帐户的操作无法撤消。"
-
-msgid "Deleting your account:"
-msgstr "删除您的帐户："
-
-msgid "Direct"
-msgstr "直接"
-
-msgid "Disable all \"%s\" above to activate this setting."
-msgstr "停用上方的所有“%s”以激活此设置。"
-
-msgid "Disable multihop"
-msgstr "停用多跳"
-
-msgid "Discard"
-msgstr "舍弃"
-
-msgid "Discard changes?"
-msgstr "舍弃更改？"
-
-msgid "Disconnected (No VPN permission)"
-msgstr "已断开连接（无 VPN 权限）"
-
-msgid "Disconnecting..."
-msgstr "正在断开连接…"
-
-msgid "Dismiss"
-msgstr "关闭"
-
-msgid "Edit custom lists"
-msgstr "编辑自定义列表"
-
-msgid "Edit list"
-msgstr "编辑列表"
-
-msgid "Edit lists"
-msgstr "编辑列表"
-
-msgid "Edit locations"
-msgstr "编辑位置"
-
-msgid "Enable all & retry"
-msgstr "全部启用并重试"
-
-msgid "Enable all access methods in the app"
-msgstr "启用应用中的所有访问方法"
-
-msgid "Enable method"
-msgstr "启用方法"
-
-msgid "Enable this for services such as file sharing, printing, media streaming, and device discovery to work while connected to the VPN."
-msgstr "启用此功能后，在连接 VPN 时，仍可正常使用文件共享、打印、媒体流式传输以及设备发现等服务。"
-
-msgid "Enter MTU"
-msgstr "输入 MTU"
-
-msgid "Enter account number digits"
-msgstr "输入帐号数字"
-
-msgid "Enter an account number"
-msgstr "输入帐号"
-
-msgid "Entry filter"
-msgstr "入口筛选器"
-
-msgid "Entry relay is the same as exit relay"
-msgstr "入口中继与出口中继相同"
-
-msgid "Excluded applications"
-msgstr "排除的应用程序"
-
-msgid "Exit filter"
-msgstr "出口筛选器"
-
-msgid "Expand"
-msgstr "展开"
-
-msgid "External link"
-msgstr "外部链接"
-
-msgid "FAILED TO CONNECT"
-msgstr "无法连接"
-
-msgid "Failed to apply patch"
-msgstr "无法应用补丁"
-
-msgid "Failed to delete account, please contact support"
-msgstr "无法删除帐户，请联系支持团队"
-
-msgid "Failed to load products, please try again"
-msgstr "无法加载产品，请重试"
-
-msgid "Failed to set to current - API not reachable"
-msgstr "无法设置为当前方法 – 无法通过 API 访问"
-
-msgid "Failed to set to current - Unknown reason"
-msgstr "无法设置为当前方法 – 未知原因"
-
-msgid "File"
-msgstr "文件"
-
-msgid "Filters are overridden when using an automatic location"
-msgstr "使用自动位置时，筛选器会被覆盖"
-
-msgid "Filters can now be set separately for entry and exit locations."
-msgstr "现在可以为入口和出口位置分别设置筛选器。"
-
-msgid "For details, please see our %s."
-msgstr "有关详情，请参阅我们的%s。"
-
-msgid "For the VPN to connect automatically on device startup, the app must have VPN permissions. You can grant these by clicking “Connect” in the map view and selecting “OK” if prompted. Additionally, ensure the app is installed on the internal storage by checking the storage information in the app details in system settings."
-msgstr "为了让 VPN 在设备启动时自动连接，应用必须拥有 VPN 权限。您可以通过点击地图视图中的“连接”并在弹出提示时选择“确定”来授予这些权限。此外，请通过检查系统设置中应用详细信息内的存储信息，确保该应用已安装在内部存储空间中。"
-
-msgid "Generating..."
-msgstr "正在生成…"
-
-msgid "Go to VPN settings"
-msgstr "前往“VPN 设置”"
-
-msgid "Going to login will unblock the internet on this device."
-msgstr "前往登录将在此设备上解除阻止互联网。"
-
-msgid "Google Play payment pending"
-msgstr "Google Play 付款待处理"
-
-msgid "Google Play payment pending, this might take some time"
-msgstr "Google Play 付款待处理，这可能需要一些时间"
-
-msgid "Google Play payment verification failed"
-msgstr "Google Play 付款验证失败"
-
-msgid "Google Play unavailable"
-msgstr "Google Play 不可用"
-
-msgid "How it works"
-msgstr "运作方式"
-
-msgid "IPv4 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv4 不可用，请尝试更改“设备 IP 版本”设置。"
-
-msgid "IPv6 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv6 不可用，请尝试更改“设备 IP 版本”设置。"
-
-msgid "Icon and title"
-msgstr "图标和标题"
-
-msgid "If the icon and title is still not changed after the app has closed, please try restarting the device."
-msgstr "如果 App 关闭后图标和标题仍未更改，请尝试重新启动设备。"
-
-msgid "If these steps don’t work, please send an email to support using the button below. It will automatically attach the logs which have been anonymized."
-msgstr "如果上述步骤无效，请使用下方的按钮发送邮件给支持团队。电子邮件将自动附加经过匿名化处理的日志。"
-
-msgid "If you have any issues"
-msgstr "如果您有任何问题"
-
-msgid "Import new overrides by"
-msgstr "导入新覆盖设置的方式"
-
-msgid "Import successful, overrides active"
-msgstr "导入成功，覆盖设置已激活"
-
-msgid "Importing new overrides might replace some previously imported overrides."
-msgstr "导入新覆盖设置可能会替换一些先前导入的覆盖设置。"
-
-msgid "In-app products unavailable, please make sure you have the latest version of Google Play."
-msgstr "应用内商品不可用，请确保您的 Google Play 是最新版本。"
-
-msgid "Include my account token for faster help with payment or account related issues"
-msgstr "包含我的帐户令牌，以便在处理付款或帐户相关问题时获得更快的帮助"
-
-msgid "Info"
-msgstr "信息"
-
-msgid "Internet"
-msgstr "互联网"
-
-msgid "Invalid IP address"
-msgstr "IP 地址无效"
-
-msgid "Invalid IPv6 config, please try to change the VPN settings."
-msgstr "IPv6 配置无效，请尝试更改 VPN 设置。"
-
-msgid "Invalid MTU value"
-msgstr "MTU 值无效"
-
-msgid "Invalid or missing value \"%1$s\""
-msgstr "值“%1$s”无效或者缺失"
-
-msgid "It does this by performing an extra key exchange using a quantum safe algorithm and mixing the result into WireGuard’s regular encryption. This extra step uses approximately 500 kiB of traffic every time a new tunnel is established."
-msgstr "实现方法是使用量子安全算法执行额外的密钥交换，并将结果混合到 WireGuard 的常规加密中。每次建立新隧道时，这一额外步骤都会使用约 500 kiB 的流量。"
-
-msgid "Less than a day left on this account"
-msgstr "此帐户还剩不到 1 天"
-
-msgid "Lets you select apps that should access the Internet directly without going through the VPN tunnel."
-msgstr "允许您选择不经过 VPN 隧道而直接访问互联网的应用。"
-
-msgid "List name"
-msgstr "列表名称"
-
-msgid "Loading products"
-msgstr "正在加载商品"
-
-msgid "Locations"
-msgstr "位置"
-
-msgid "Locations were changed for \"%s\""
-msgstr "已更改“%s”的位置"
-
-msgid "Log in"
-msgstr "登录"
-
-msgid "Makes sure the device is always on the VPN tunnel."
-msgstr "确保设备始终位于 VPN 隧道上。"
-
-msgid "Migrated settings"
-msgstr "已迁移的设置"
-
-msgid "More actions"
-msgstr "更多操作"
-
-msgid "Mullvad services unavailable"
-msgstr "Mullvad 服务不可用"
-
-msgid "Multihop entry set to “Automatic”"
-msgstr "多跳入口已被设为“自动”"
-
-msgid "Multihop is disabled"
-msgstr "多跳已停用"
-
-msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "多跳已禁用。您的所选位置必须支持所有有效设置才能建立连接。"
-
-msgid "Multihop is enabled"
-msgstr "多跳已启用"
-
-msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "多跳已启用。您的连接会先经过入口服务器，再通过所选位置传出。"
-
-msgid "Multihop is now split into three modes: When needed, Always, and Never.\\nThis gives you more flexibility with your connection preferences."
-msgstr "多跳现在分为三种模式：按需、始终、从不。\\n这为您的连接偏好设置提供了更大的灵活性。"
-
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online. Multihop has three different modes to choose between:\\nWhen needed, Always, and Never."
-msgstr "多跳技术会将您的流量传输到一个 WireGuard 服务器并从另一个服务器传出，从而增加追踪难度。这会导致延迟增加，但会提高在线匿名性。多跳提供三种不同模式供您选择：\\n“按需”、“始终”和“从不”。"
-
-msgid "Multihop when needed"
-msgstr "按需多跳"
-
-msgid "Name is already taken."
-msgstr "名称已被占用。"
-
-msgid "Name was changed to %s"
-msgstr "名称已更改为“%s”"
-
-msgid "Navigate"
-msgstr "导航"
-
-msgid "New multihop modes"
-msgstr "新多跳模式"
-
-msgid "Next %1$s"
-msgstr "下一步 %1$s"
-
-msgid "No Android app store installed, could not open link"
-msgstr "未安装 Android 应用商店，无法打开链接"
-
-msgid "No browser app installed, could not open link"
-msgstr "未安装浏览器应用，无法打开链接"
-
-msgid "No changelog was added for this version"
-msgstr "没有为此版本添加更新日志"
-
-msgid "No custom lists available"
-msgstr "有可用的自定义列表"
-
-msgid "No email app available on the device"
-msgstr "设备上没有可用的电子邮件应用"
-
-msgid "No entry server match your settings, try changing server or other settings."
-msgstr "没有与您的设置匹配的入口服务器，请尝试更改服务器或其他设置。"
-
-msgid "No exit server match your settings, try changing server or other settings."
-msgstr "没有与您的设置匹配的出口服务器，请尝试更改服务器或其他设置。"
-
-msgid "No internet connection"
-msgstr "没有互联网连接"
-
-msgid "No matching servers found."
-msgstr "找不到匹配的服务器。"
-
-msgid "No result for \"%s\", please try a different search"
-msgstr "“%s”无结果，请尝试其他搜索"
-
-msgid "Not found"
-msgstr "找不到"
-
-msgid "Notes"
-msgstr "备注"
-
-msgid "Notification settings"
-msgstr "通知设置"
-
-msgid "Open app details"
-msgstr "打开应用详细信息"
-
-msgid "Overrides active"
-msgstr "覆盖设置已激活"
-
-msgid "Overrides cleared"
-msgstr "覆盖设置已清除"
-
-msgid "Overrides inactive"
-msgstr "覆盖设置未激活"
-
-msgid "Password (optional)"
-msgstr "密码（可选）"
-
-msgid "Paste or write overrides to be imported"
-msgstr "粘贴或编写要导入的覆盖设置"
-
-msgid "Patch not matching specification"
-msgstr "补丁与规范不匹配"
-
-msgid "Picks a suitable location based on your exit location, this is based on a number of different factors such as distance, provider, and server load."
-msgstr "根据您的出口位置选择合适的位置，这取决于距离、提供商和服务器负载等多种不同因素。"
-
-msgid "Please enter a message"
-msgstr "请输入消息"
-
-msgid "Please enter a name"
-msgstr "请输入名称"
-
-msgid "Please enter a port"
-msgstr "请输入端口"
-
-msgid "Please enter a valid IPv4 or IPv6 address"
-msgstr "请输入有效的 IPv4 或 IPv6 地址"
-
-msgid "Please enter a valid remote server port"
-msgstr "请输入有效的远程服务器端口"
-
-msgid "Please enter a value"
-msgstr "请输入值"
-
-msgid "Please enter an IP address"
-msgstr "请输入 IP 地址"
-
-msgid "Please enter an IP override text"
-msgstr "请输入 IP 覆盖文本"
-
-msgid "Please press connect to request VPN permission"
-msgstr "请按“连接”以请求 VPN 权限"
-
-msgid "Please remove a device before continuing logging in"
-msgstr "请先移除一个设备，然后继续登录"
-
-msgid "Please restart your device and try connecting again. If this does not work, please write an email to %s in Swedish or English."
-msgstr "请重新启动您的设备，然后再次尝试连接。如果仍然无法连接，请用瑞典语或英语发送电子邮件至 %s。"
-
-msgid "Please try changing your filters."
-msgstr "请更改您的筛选器。"
-
-msgid "Port is out of range"
-msgstr "端口超出范围"
-
-msgid "Prevents the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
-msgstr "阻止设备与已知的分发广告、恶意软件、跟踪器等内容的特定域或网站联系。"
-
-msgid "Privacy policy"
-msgstr "隐私政策"
-
-msgid "Read more"
-msgstr "阅读更多内容"
-
-msgid "Recents disabled and history cleared"
-msgstr "最近使用已停用，历史记录已清除"
-
-msgid "Recursion limit"
-msgstr "递归限制"
-
-msgid "Refunds will not be possible."
-msgstr "无法退款。"
-
-msgid "Remove %s?"
-msgstr "是否移除“%s”？"
-
-msgid "Remove custom port"
-msgstr "移除自定义端口"
-
-msgid "Reset"
-msgstr "重置"
-
-msgid "Reset all overrides"
-msgstr "重置所有覆盖设置"
-
-msgid "Reset overrides"
-msgstr "重置覆盖设置"
-
-msgid "Reset to default"
-msgstr "重置为默认值"
-
-msgid "Resolve connection issues"
-msgstr "解决连接问题"
-
-msgid "Restart your device"
-msgstr "重启您的设备"
-
-msgid "Search"
-msgstr "搜索"
-
-msgid "Send email"
-msgstr "发送电子邮件"
-
-msgid "Separate filters"
-msgstr "独立筛选器"
-
-msgid "Set WireGuard MTU value. Valid range: %1$d - %2$d."
-msgstr "设置 WireGuard MTU 值。有效范围：%1$d - %2$d。"
-
-msgid "Set as multihop entry"
-msgstr "设置为多跳入口"
-
-msgid "Set as multihop entry (incompatible)"
-msgstr "设置为多跳入口（不兼容）"
-
-msgid "Set as multihop exit"
-msgstr "设置为多跳出口"
-
-msgid "Set as multihop exit (incompatible)"
-msgstr "设置为多跳出口（不兼容）"
-
-msgid "Set entry to “Automatic”"
-msgstr "将入口设为“自动”"
-
-msgid "Set multihop to “Always”"
-msgstr "将多跳设为“始终”"
-
-msgid "Set port"
-msgstr "设置端口"
-
-msgid "Settings Migrated"
-msgstr "设置已迁移"
-
-msgid "Share…"
-msgstr "共享…"
-
-msgid "Show location in notification"
-msgstr "在通知中显示位置"
-
-msgid "Show system apps"
-msgstr "显示系统应用"
-
-msgid "Shows current VPN tunnel status"
-msgstr "显示当前的 VPN 隧道状态"
-
-msgid "Shows reminders when the account time is about to expire"
-msgstr "在帐户时间即将到期时显示提醒"
-
-msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
-msgstr "您的部分设置已迁移，请检查更改内容并解决所有问题。"
-
-msgid "Some of your settings have been migrated, please review the changes."
-msgstr "您的部分设置已迁移，请检查更改内容。"
-
-msgid "Something went wrong while verifying your purchase. Please contact support."
-msgstr "验证您的购买时出错。请联系支持团队。"
-
-msgid "Submit"
-msgstr "提交"
-
-msgid "Suggested action"
-msgstr "建议的操作"
-
-msgid "Suggested multihop entry"
-msgstr "建议的多跳入口"
-
-msgid "System network settings"
-msgstr "系统网络设置"
-
-msgid "TCP"
-msgstr "TCP"
-
-msgid "Test method"
-msgstr "测试方法"
-
-msgid "Testing %s..."
-msgstr "正在测试 %s…"
-
-msgid "Text"
-msgstr "文本"
-
-msgid "Thanks for being part of our community.\\nPrivacy is for the people!"
-msgstr "感谢您加入我们的社区。\\n每个人都有隐私权！"
-
-msgid "The Auto-connect and Lockdown mode settings can be found in the Android system settings, follow this guide to enable one or both."
-msgstr "自动连接和锁定模式设置可以在 Android 系统设置中找到，请按照本指南启用其中一项或两项。"
-
-msgid "The DAITA sub-setting “Direct only” has been removed and simplified to avoid blocking connections. Instead, with DAITA enabled, you make this option with the multihop setting."
-msgstr "DAITA 子设置“仅直连”已被移除并简化，以避免阻止连接。现在，在启用 DAITA 的情况下，您可以通过多跳设置来配置此选项。"
-
-msgid "The IPv6 DNS server will not work unless you enable \"IPv6\" under VPN settings."
-msgstr "除非您在 VPN 设置中启用“IPv6”，否则 IPv6 DNS 服务器将不会运行。"
-
-msgid "The Lockdown mode is called \"Block connections without VPN\" in the Android system settings. It helps minimize leaks, however it has some known limitations which you can read more about"
-msgstr "在 Android 系统设置中，锁定模式被称为“屏蔽未使用 VPN 的所有连接”。该模式可以最大限度地减少泄露，但是也有一些已知的限制，要了解详情，请点击"
-
-msgid "The \"Current\" method represent which method the app is using to reach the API."
-msgstr "“当前”方法表示应用用来访问 API 的方法。"
-
-msgid "The app allows local multicast and broadcast network traffic, as well as traffic to and from private IP ranges, to bypass the VPN tunnel."
-msgstr "该应用允许本地组播、广播网络流量以及往返于私有 IP 范围的流量绕过 VPN 隧道。"
-
-msgid "The app is blocking internet, please disconnect first"
-msgstr "应用正在阻止互联网，请先断开连接"
-
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "由于无法访问 Mullvad API，应用无法创建帐户。"
-
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "由于无法访问 Mullvad API，应用无法登录。"
-
-msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
-msgstr "应用只有在无法连接到您的所选位置时才会进行多跳。如果所选位置的服务器不支持已启用的功能，就可能发生这种情况。此时，应用会先自动将流量路由至支持这些功能的服务器，再连接到您所选的位置。"
-
-msgid "The local DNS server will not work unless you enable \"Local Network Sharing\" under VPN settings."
-msgstr "除非您在 VPN 设置下启用“本地网络共享”，否则本地 DNS 服务器将不会运行。"
-
-msgid "The multihop mode “Always” now features an “Automatic” location for the entry server selection."
-msgstr "多跳的“始终”模式现在为入口服务器选择新增了“自动”位置选项。"
-
-msgid "The selected %s port is not supported, please change it under"
-msgstr "所选 %s 端口不受支持，请在以下位置更改："
-
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "这些方法在您无法连接到 Mullvad 时可能会有所帮助。选择“自动”时，应用将尝试所有方法，直到其中一种方法生效。"
-
-msgid "This address has already been entered."
-msgstr "此地址已输入过。"
-
-msgid "This ensures your connection does not get blocked due to incompatible settings."
-msgstr "这可以确保您的连接不会因不兼容的设置而被阻止。"
-
-msgid "This field is required"
-msgstr "此字段为必填项"
-
-msgid "This impacts your anonymity"
-msgstr "这会影响您的匿名性"
-
-msgid "This is already set as current"
-msgstr "它已被设置为当前方法"
-
-msgid "This might be due to censorship or network issues. Please try to:"
-msgstr "这可能由审查或网络问题造成。请尝试："
-
-msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
-msgstr "此模式允许应用在需要时自动通过其他服务器进行多跳，以确保您当前的设置与所选位置兼容。"
-
-msgid "This will be indicated by the %1$s symbol."
-msgstr "这将通过 %1$s 符号进行指示。"
-
-msgid "Time added"
-msgstr "时间已添加"
-
-msgid "To add locations to a list, press the pen or long press on a country, city, or server."
-msgstr "要将位置添加到列表中，请按笔形图标或长按国家/地区、城市或服务器。"
-
-msgid "To avoid getting blocked, we recommend that you set your multihop mode to “When needed”."
-msgstr "为避免被阻止，我们建议您将多跳模式设为“按需”。"
-
-msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to “Automatic”."
-msgstr "为避免需要手动更改入口服务器，我们建议您将多跳入口服务器设为“自动”。"
-
-msgid "To create a custom list press the \"+\""
-msgstr "要创建自定义列表，请按“+”"
-
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "要删除 Mullvad VPN 帐户，请在下方输入您的帐号。"
-
-msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
-msgstr "为了确保您当前的设置适用于您选择的位置，并避免阻止您的连接，该应用可能会自动通过不同的入口服务器进行多跳。\\n这将用 %1$s 符号表示。"
-
-msgid "Toggle VPN"
-msgstr "切换 VPN"
-
-msgid "Too many attempts, please try again later"
-msgstr "尝试次数过多，请稍后再试"
-
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "关闭“%s”中的私有 DNS，因为它可能会干扰 Mullvad 的 DNS 设置。"
-
-msgid "UDP"
-msgstr "UDP"
-
-msgid "Unable to apply firewall rules. Please troubleshoot or send a problem report."
-msgstr "无法应用防火墙规则。请排查问题或发送问题报告。"
-
-msgid "Unable to open the VPN permission dialog, please check your OS configuration"
-msgstr "无法打开 VPN 权限对话框，请检查您的操作系统配置"
-
-msgid "Unable to parse patch"
-msgstr "无法解析补丁"
-
-msgid "Unable to reach API"
-msgstr "无法访问 API"
-
-msgid "Unable to reach API, %s"
-msgstr "无法访问 API，%s"
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "无法启动隧道连接。在使用 Mullvad VPN 之前，请停用“始终开启 VPN”。"
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "无法启动隧道连接。在使用 Mullvad VPN 之前，请为 <b>%s</b> 停用“始终开启 VPN”。"
-
-msgid "Unable to verify account number, please contact support"
-msgstr "无法验证帐号，请联系支持团队"
-
-msgid "Unable to verify purchase"
-msgstr "无法验证购买"
-
-msgid "Unavailable"
-msgstr "不可用"
-
-msgid "Undo"
-msgstr "撤消"
-
-msgid "Unknown or prohibited key \"%1$s\""
-msgstr "未知或禁止的密钥“%1$s”"
-
-msgid "Update DNS server"
-msgstr "更新 DNS 服务器"
-
-msgid "Update list name"
-msgstr "更新列表名称"
-
-msgid "Update server list"
-msgstr "更新服务器列表"
-
-msgid "Updating server list in the background..."
-msgstr "正在后台更新服务器列表…"
-
-msgid "Use method"
-msgstr "使用方法"
-
-msgid "VPN Settings not available on device"
-msgstr "设备上 VPN 设置不可用"
-
-msgid "VPN permission error"
-msgstr "VPN 权限错误"
-
-msgid "VPN permission was denied"
-msgstr "VPN 权限被拒绝"
-
-msgid "VPN permission was denied or another app has \"Always-on VPN\" enabled"
-msgstr "VPN 权限被拒绝，或其他应用已启用“始终开启 VPN”"
-
-msgid "VPN tunnel status"
-msgstr "VPN 隧道状态"
-
-msgid "Valid range for all servers: %s"
-msgstr "所有服务器的有效范围：%s"
-
-msgid "Value: %s"
-msgstr "值：%s"
-
-msgid "Verifying API method..."
-msgstr "正在验证 API 方法…"
-
-msgid "Verifying purchase"
-msgstr "正在验证购买"
-
-msgid "Verifying purchase..."
-msgstr "正在验证购买…"
-
-msgid "Verifying voucher…"
-msgstr "正在验证优惠券…"
-
-msgid "Voucher code is too short"
-msgstr "代金券代码过短"
-
-msgid "Warning"
-msgstr "警告"
-
-msgid "We are still verifying your purchase, this might take some time. Your time will be added if the verification is successful."
-msgstr "我们目前仍在验证您的购买，这可能需要一些时间。如果验证成功，您的时间将被添加。"
-
-msgid "We couldn’t verify your latest purchase. Please check your internet connection and try again. If the issue persists, please contact support."
-msgstr "我们无法验证您最近的购买。请检查您的网络连接并重试。如果问题一直存在，请联系支持团队。"
-
-msgid "We couldn’t verify your purchase. Please check your internet connection and try again."
-msgstr "我们无法验证您的购买。请检查您的网络连接并重试。"
-
-msgid "We were unable to start the payment process, please make sure you have the latest version of Google Play."
-msgstr "我们无法启动付款流程，请确保拥有最新版本的 Google Play。"
-
-msgid "We were unable to start the payment process, please try again later."
-msgstr "我们无法启动付款流程，请稍后再试。"
-
-msgid "Weather"
-msgstr "天气"
-
-msgid "Welcome, this device is now called <b>%s</b>."
-msgstr "欢迎，此设备现已命名为 <b>%s</b>。"
-
-msgid "When multihop is set to “Always” or “Never” you must manually select a DAITA server."
-msgstr "当多跳设为“始终”或“从不”时，您必须手动选择 DAITA 服务器。"
-
-msgid "When multihop is set to “When needed” the app might use an additional server to make sure you connect to your selected location using DAITA."
-msgstr "当多跳设为“按需”时，应用可能会使用附加服务器，以确保您能使用 DAITA 连接到所选位置。"
-
-msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
-msgstr "选中后，应用会自动挑选一个随机服务器，优先选择距离出口位置较近的服务器以获得更佳性能。"
-
-msgid "WireGuard port"
-msgstr "WireGuard 端口"
-
-msgid "Yes, log out device"
-msgstr "是，退出登录设备"
-
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "您即将删除 Mullvad VPN 帐户。"
-
-msgid "You can add more time via the account view or website to continue using the VPN."
-msgstr "您可以通过帐户视图或网站添加更多时间，以继续使用 VPN。"
-
-msgid "You can add more time via the account view to continue using the VPN."
-msgstr "您可以通过帐户视图添加更多时间，以继续使用 VPN。"
-
-msgid "You can either use our built-in content blockers or use a custom DNS server. This might cause issues on certain websites, services, and apps."
-msgstr "您可以使用我们内置的内容阻止程序，也可以使用自定义 DNS 服务器。这可能会导致某些网站、服务和应用出现问题。"
-
-msgid "You will lose access to this account on all devices."
-msgstr "您将在所有设备上失去此帐户的访问权限。"
-
-msgid "You will lose your remaining"
-msgstr "您会失去剩余的"
-
-msgid "Your current filters were applied to both entry and exit locations."
-msgstr "您当前的筛选器已同时应用到入口和出口位置。"
-
-msgid "Your device"
-msgstr "您的设备"
-
-msgid "Your device (%s)"
-msgstr "您的设备 (%s)"
-
-msgid "Your latest purchase is still being verified. Logging in to another account will cause the verification to fail. Do you still want to log out?"
-msgstr "您最近的购买仍在验证中。此时登录其他帐户将导致验证失败。是否仍要退出登录？"
-
-msgid "Your multihop setting was migrated from “Off” to “Always”"
-msgstr "您的多跳设置已从“关”改为“始终”"
-
-msgid "Your multihop setting was migrated from “Off” to “Never”"
-msgstr "您的多跳设置已从“关”改为“从不”"
-
-msgid "Your multihop setting was migrated from “Off” to “When needed”"
-msgstr "您的多跳设置已从“关”改为“按需”"
-
-msgid "Your multihop setting was migrated from “On” to “Always”"
-msgstr "您的多跳设置已从“开”改为“始终”"
-
-msgid "\"%s\" was created"
-msgstr "“%s”已创建"
-
-msgid "\"%s\" was deleted"
-msgstr "“%s”已被删除"
-
-msgid "click here"
-msgstr "点击此处"
-
-msgid "here"
-msgstr "（点击此处）"
-
-msgid "less than one day"
-msgstr "不足 1 天"
-
-msgid "privacy policy"
-msgstr "隐私政策"
-
-msgid "read more here"
-msgstr "点击此处了解详情"
-
-msgid "via %1$s, %2$s"
-msgstr "通过%1$s，%2$s"
-
-msgid "“Direct Only” removed"
-msgstr "“仅直连”已移除"
-
-msgid "%d day"
-msgid_plural "%d days"
-msgstr[0] "%d 天"
-
-msgid "%d location"
-msgid_plural "%d locations"
-msgstr[0] "%d 个位置"
-
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] "%d 个月"
-
-msgid "1 day left on this account"
-msgid_plural "%d days left on this account"
-msgstr[0] "此帐户还剩 %d 天"
-
-msgid "1 year left on this account"
-msgid_plural "%d years left on this account"
-msgstr[0] "此帐户还剩 %d 年"
-
-msgid "Account credit expires in a day"
-msgid_plural "Account credit expires in %d days"
-msgstr[0] "帐户额度将在 %d 天后到期"
-
-msgid "Account credit expires in an hour"
-msgid_plural "Account credit expires in %d hours"
-msgstr[0] "帐户额度将在 %d 小时后到期"
-
-msgid "You will lose your remaining day."
-msgid_plural "You will lose your remaining %d days."
-msgstr[0] "您会失去剩余的 %d 天。"
 

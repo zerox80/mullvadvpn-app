@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.mullvad.android.library)
     alias(libs.plugins.mullvad.android.library.feature.impl)
-    alias(libs.plugins.mullvad.android.library.compose)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.kotlin.ksp)
 }
@@ -23,6 +22,7 @@ dependencies {
     implementation(projects.lib.feature.multihop.api)
     implementation(projects.lib.feature.multihopmigration.api)
     implementation(projects.lib.feature.customvpn.api)
+    implementation(projects.lib.feature.onboarding.api)
     implementation(projects.lib.feature.redeemvoucher.api)
     implementation(projects.lib.feature.serveripoverride.api)
     implementation(projects.lib.feature.settings.api)
@@ -40,7 +40,7 @@ dependencies {
 
     implementation(libs.androidx.animation)
     implementation(libs.androidx.navigation3.ui)
-    implementation(libs.koin.compose)
+    implementation(libs.androidx.tv)
     implementation(libs.arrow)
     implementation(libs.accompanist.permissions)
     implementation(libs.compose.constrainlayout)

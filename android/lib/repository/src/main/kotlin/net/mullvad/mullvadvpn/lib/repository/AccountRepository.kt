@@ -1,6 +1,9 @@
 package net.mullvad.mullvadvpn.lib.repository
 
 import arrow.core.Either
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.time.ZonedDateTime
 import kotlin.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,10 +21,15 @@ import net.mullvad.mullvadvpn.lib.model.DeleteAccountError
 import net.mullvad.mullvadvpn.lib.model.DeviceState
 import net.mullvad.mullvadvpn.lib.model.LoginAccountError
 import net.mullvad.mullvadvpn.lib.model.WebsiteAuthToken
+import net.mullvad.mullvadvpn.lib.userpreferences.OnboardingCheckpoint
+import net.mullvad.mullvadvpn.lib.userpreferences.UserPreferencesRepository
 
+@Inject
+@SingleIn(AppScope::class)
 class AccountRepository(
     private val managementService: ManagementService,
     private val deviceRepository: DeviceRepository,
+    private val preferencesRepository: UserPreferencesRepository,
 ) {
 
     private val _isNewAccount: MutableStateFlow<Boolean> = MutableStateFlow(false)
@@ -36,7 +44,10 @@ class AccountRepository(
     private var lastSuccessfulAccountDataFetch: ZonedDateTime? = null
 
     suspend fun createAccount(): Either<CreateAccountError, AccountNumber> =
-        managementService.createAccount().onRight { _isNewAccount.update { true } }
+        managementService.createAccount().onRight {
+            _isNewAccount.update { true }
+            preferencesRepository.setOnboardingCheckpoint(OnboardingCheckpoint.WELCOME)
+        }
 
     suspend fun login(accountNumber: AccountNumber): Either<LoginAccountError, Unit> =
         managementService.loginAccount(accountNumber)

@@ -19,12 +19,6 @@ class MultihopPage: Page {
         waitForPageToBeShown()
     }
 
-    @discardableResult func tapBackButton() -> Self {
-        // Workaround for setting accessibility identifier on navigation bar button being non-trivial
-        app.buttons.matching(identifier: "Settings").allElementsBoundByIndex.last?.tap()
-        return self
-    }
-
     @discardableResult func verifyFourPages() -> Self {
         XCTAssertEqual(app.pageIndicators.firstMatch.value as? String, "page 1 of 4")
         return self

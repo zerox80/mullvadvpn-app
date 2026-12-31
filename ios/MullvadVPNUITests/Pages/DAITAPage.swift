@@ -18,12 +18,6 @@ class DAITAPage: Page {
         waitForPageToBeShown()
     }
 
-    @discardableResult func tapBackButton() -> Self {
-        // Workaround for setting accessibility identifier on navigation bar button being non-trivial
-        app.buttons.matching(identifier: "Settings").allElementsBoundByIndex.last?.tap()
-        return self
-    }
-
     @discardableResult func tapEnableDialogButtonIfPresent() -> Self {
         let buttonElement = app.buttons[.daitaConfirmAlertEnableButton]
         if buttonElement.exists {

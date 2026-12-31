@@ -8,12 +8,7 @@ plugins {
 
 android {
     namespace = "net.mullvad.mullvadvpn.test.mockapi"
-    compileSdk = libs.versions.compile.sdk.major.get().toInt()
-    compileSdkMinor = libs.versions.compile.sdk.minor.get().toInt()
-    buildToolsVersion = libs.versions.build.tools.get()
-
     defaultConfig {
-        minSdk = libs.versions.min.sdk.get().toInt()
         testApplicationId = "net.mullvad.mullvadvpn.test.mockapi"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Required to run mock api tests locally
@@ -37,12 +32,6 @@ android {
     testOptions { execution = "ANDROIDX_TEST_ORCHESTRATOR" }
 
     kotlin { compilerOptions { allWarningsAsErrors = true } }
-
-    lint {
-        lintConfig = file("${rootProject.projectDir}/config/lint.xml")
-        abortOnError = true
-        warningsAsErrors = true
-    }
 
     packaging {
         resources {
@@ -85,6 +74,7 @@ dependencies {
     androidTestUtil(libs.androidx.test.orchestrator)
 
     // Needed or else the app crashes when launched
+    implementation(platform(libs.compose.bom))
     implementation(libs.junit5.android.test.compose)
     implementation(libs.compose.material3)
 

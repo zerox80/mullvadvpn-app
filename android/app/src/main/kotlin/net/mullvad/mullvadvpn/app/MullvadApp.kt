@@ -6,7 +6,6 @@ import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -17,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -29,7 +27,7 @@ import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import co.touchlab.kermit.Logger
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import net.mullvad.mullvadvpn.core.LocalResultStore
 import net.mullvad.mullvadvpn.core.NavKey2
 import net.mullvad.mullvadvpn.core.Navigator
@@ -64,6 +62,8 @@ import net.mullvad.mullvadvpn.feature.managedevices.impl.navigation.manageDevice
 import net.mullvad.mullvadvpn.feature.multihop.impl.navigation.multihopEntry
 import net.mullvad.mullvadvpn.feature.multihopmigration.impl.navigation.multihopMigrationEntry
 import net.mullvad.mullvadvpn.feature.notification.impl.navigation.notificationEntry
+import net.mullvad.mullvadvpn.feature.onboarding.impl.part1.navigation.onboardingPart1Entry
+import net.mullvad.mullvadvpn.feature.onboarding.impl.part2.navigation.onboardingPart2Entry
 import net.mullvad.mullvadvpn.feature.problemreport.impl.navigation.problemReportEntry
 import net.mullvad.mullvadvpn.feature.redeemvoucher.impl.navigation.redeemVoucherEntry
 import net.mullvad.mullvadvpn.feature.serveripoverride.impl.navigation.serverIpOverrideEntry
@@ -77,14 +77,7 @@ import net.mullvad.mullvadvpn.screen.navigation.NoDaemonNavKey
 import net.mullvad.mullvadvpn.screen.navigation.SplashNavKey
 import net.mullvad.mullvadvpn.screen.navigation.noDaemonEntry
 import net.mullvad.mullvadvpn.screen.navigation.splashEntry
-import org.koin.androidx.compose.koinViewModel
-import org.koin.core.parameter.parametersOf
 
-@OptIn(
-    ExperimentalComposeUiApi::class,
-    ExperimentalSharedTransitionApi::class,
-    ExperimentalPermissionsApi::class,
-)
 @Composable
 @Suppress("LongMethod")
 fun MullvadApp() {
@@ -105,8 +98,10 @@ fun MullvadApp() {
     }
 
     val activity = LocalActivity.current as ComponentActivity
-    val mullvadAppViewModel =
-        koinViewModel<MullvadAppViewModel> { parametersOf(activity.lifecycle) }
+    val mullvadAppViewModel: MullvadAppViewModel =
+        assistedMetroViewModel<MullvadAppViewModel, MullvadAppViewModel.Factory> {
+            create(activity.lifecycle)
+        }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner) {
@@ -143,6 +138,8 @@ fun MullvadApp() {
         noDaemonEntry(nav3)
         notificationEntry(nav3)
         customVpnEntry(nav3)
+        onboardingPart1Entry(nav3)
+        onboardingPart2Entry(nav3)
         problemReportEntry(nav3)
         redeemVoucherEntry(nav3)
         removeDeviceConfirmationDialogEntry(nav3)

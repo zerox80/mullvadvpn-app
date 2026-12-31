@@ -4,13 +4,45 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+
+    // Common workaround since settings plugins can't use the version catalog.
+    val versions = file("gradle/libs.versions.toml").readLines()
+    fun version(name: String) =
+        versions.first { it.startsWith("$name = ") }.substringAfter('"').substringBefore('"')
+
+    plugins { id("com.android.settings") version version("android-gradle-plugin") }
 }
+
+plugins { id("com.android.settings") }
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+// nix/android-gradle-settings-versions.nix reads the versions below, so keep each on one line.
+android {
+    // Updating the sdk version requires updating the version used in the build container.
+    // See Bump SDK or container image template in Linear for more details.
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+    buildToolsVersion = "37.0.0"
+    // Updating the min sdk version also requires updating docker/Dockerfile,
+    // ../ci/android/build-server/sign.sh and docs/BuildInstructions.md.
+    minSdk = 28
+    targetSdk = 37
+    // Updating the ndk version also requires updating docker/Dockerfile, config/fdroid-test.yml and
+    // docs/BuildInstructions.md. We also need to update the F-Droid fdroiddata repository once we
+    // release next stable version.
+    ndkVersion = "30.0.16248370"
+
+    lint {
+        lintConfig = settingsDir.resolve("config/lint.xml")
+        abortOnError = true
+        checkAllWarnings = true
+        warningsAsErrors = true
     }
 }
 
@@ -27,6 +59,7 @@ include(
     ":lib:common",
     ":lib:common-compose",
     ":lib:common-test",
+    ":lib:di",
     ":lib:grpc",
     ":lib:endpoint",
     ":lib:feature:account:impl",
@@ -77,6 +110,8 @@ include(
     ":lib:feature:notification:api",
     ":lib:feature:customvpn:api",
     ":lib:feature:customvpn:impl",
+    ":lib:feature:onboarding:impl",
+    ":lib:feature:onboarding:api",
     ":lib:feature:problemreport:impl",
     ":lib:feature:problemreport:api",
     ":lib:feature:redeemvoucher:impl",
@@ -133,5 +168,13 @@ gradle.lifecycle.beforeProject {
     // Ensure clean tasks run first.
     tasks.configureEach {
         if (!name.contains("clean", ignoreCase = true)) mustRunAfter("clean", ":cleanAll")
+    }
+
+    // Ensure the release preflight checks run first in release builds.
+    if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }) {
+        tasks.configureEach {
+            if (name != "releasePreflight" && !name.contains("clean", ignoreCase = true))
+                dependsOn(":releasePreflight")
+        }
     }
 }

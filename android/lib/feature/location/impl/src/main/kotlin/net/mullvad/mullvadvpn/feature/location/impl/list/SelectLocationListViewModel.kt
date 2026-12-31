@@ -2,6 +2,12 @@ package net.mullvad.mullvadvpn.feature.location.impl.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,6 +32,7 @@ import net.mullvad.mullvadvpn.lib.common.constant.VIEW_MODEL_STOP_TIMEOUT
 import net.mullvad.mullvadvpn.lib.common.util.combine
 import net.mullvad.mullvadvpn.lib.common.util.ignoreEntrySelection
 import net.mullvad.mullvadvpn.lib.common.util.isEntryAndBlocked
+import net.mullvad.mullvadvpn.lib.di.UiScope
 import net.mullvad.mullvadvpn.lib.model.CustomListId
 import net.mullvad.mullvadvpn.lib.model.GeoLocationId
 import net.mullvad.mullvadvpn.lib.model.Recents
@@ -44,8 +51,9 @@ import net.mullvad.mullvadvpn.lib.usecase.SelectedLocationUseCase
 import net.mullvad.mullvadvpn.lib.usecase.customlists.FilterCustomListsRelayItemUseCase
 
 @Suppress("LongParameterList")
+@AssistedInject
 class SelectLocationListViewModel(
-    private val relayListType: RelayListType,
+    @Assisted private val relayListType: RelayListType,
     private val filteredRelayListUseCase: FilteredRelayListUseCase,
     private val filteredCustomListRelayItemsUseCase: FilterCustomListsRelayItemUseCase,
     private val selectedLocationUseCase: SelectedLocationUseCase,
@@ -104,6 +112,7 @@ class SelectLocationListViewModel(
                 emptyLocationsRelayListItems(
                     relayListType = relayListType,
                     relayMetadata = filteredCountries.relayMetadata,
+                    relayListMetaData = filteredCountries.relayListMetaData,
                     customLists = customLists,
                     selectedByThisEntryExitList =
                         selectedItem.selectedByThisEntryExitList(relayListType),
@@ -115,6 +124,7 @@ class SelectLocationListViewModel(
                 val settings = settingsRepository.settingsUpdates.value
                 relayListItems(
                     relayCountries = filteredCountries.countries,
+                    relayListMetaData = filteredCountries.relayListMetaData,
                     relayMetadata =
                         filteredCountries.relayMetadata.withConnectedRelay(
                             connectedRelay =
@@ -164,6 +174,15 @@ class SelectLocationListViewModel(
                     RelayHopType.EXIT -> relayListRepository.selectedLocation.value
                 }
         }?.getOrNull()
+
+    @AssistedFactory
+    @ManualViewModelAssistedFactoryKey
+    @ContributesIntoMap(UiScope::class)
+    fun interface Factory : ManualViewModelAssistedFactory {
+        fun create(
+            relayListType: RelayListType,
+        ): SelectLocationListViewModel
+    }
 }
 
 data class ScrollSideEffect(val relayItem: RelayItem)

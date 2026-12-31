@@ -1,1 +1,1 @@
-ghcr.io/mullvad/mullvadvpn-app-build-android@sha256:4ab5fbdbca3f5ff07bb177fa30346a1aa0765ecd26693bdf810c1aa10998fb7a
+ghcr.io/mullvad/mullvadvpn-app-build-android@sha256:a774bfb30e50e449d3cf5edb14962cb805c503aa3e3b617d8db6a3dd0c25d827

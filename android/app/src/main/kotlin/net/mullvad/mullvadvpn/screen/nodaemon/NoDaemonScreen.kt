@@ -48,7 +48,7 @@ fun NoDaemonScreen(onNavigateToSettings: () -> Unit) {
     val backgroundColor = MaterialTheme.colorScheme.primary
 
     val context = LocalContext.current
-    BackHandler { finishAffinity(context.getActivity()!!) }
+    BackHandler { finishAffinity(requireNotNull(context.getActivity())) }
 
     ScaffoldWithTopBar(
         topBarColor = backgroundColor,
@@ -70,12 +70,12 @@ fun NoDaemonScreen(onNavigateToSettings: () -> Unit) {
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.launch_logo),
-                        contentDescription = "",
+                        contentDescription = null,
                         modifier = Modifier.size(Dimens.splashLogoSize),
                     )
                     Image(
                         painter = painterResource(id = R.drawable.logo_text),
-                        contentDescription = "",
+                        contentDescription = null,
                         alpha = 0.6f,
                         colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onPrimary),
                         modifier =

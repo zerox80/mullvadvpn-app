@@ -3,9 +3,11 @@ package net.mullvad.mullvadvpn.lib.repository
 import arrow.optics.Every
 import arrow.optics.copy
 import arrow.optics.dsl.every
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +17,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import net.mullvad.mullvadvpn.lib.common.util.relaylist.findByGeoLocationId
 import net.mullvad.mullvadvpn.lib.common.util.relaylist.sortedByName
+import net.mullvad.mullvadvpn.lib.di.IoDispatcher
+import net.mullvad.mullvadvpn.lib.di.UiScope
 import net.mullvad.mullvadvpn.lib.grpc.ManagementService
 import net.mullvad.mullvadvpn.lib.model.Constraint
 import net.mullvad.mullvadvpn.lib.model.GeoLocationId
@@ -29,23 +33,26 @@ import net.mullvad.mullvadvpn.lib.model.countryName
 import net.mullvad.mullvadvpn.lib.model.name
 import net.mullvad.mullvadvpn.lib.model.relays
 
+@Inject
+@SingleIn(UiScope::class)
 class RelayListRepository(
     private val managementService: ManagementService,
+    private val languageRepository: LanguageRepository,
     translationRepository: RelayLocationTranslationRepository,
-    dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    @IoDispatcher ioDispatcher: CoroutineDispatcher,
 ) {
     val relayList: StateFlow<List<RelayItem.Location.Country>> =
         combine(managementService.relayCountries, translationRepository.translations) {
                 countries,
                 translations ->
-                countries.translateRelays(translations).sortLocations()
+                countries.translateRelays(translations).sortLocations(translations.target)
             }
-            .stateIn(CoroutineScope(dispatcher), SharingStarted.WhileSubscribed(), emptyList())
+            .stateIn(CoroutineScope(ioDispatcher), SharingStarted.WhileSubscribed(), emptyList())
 
     private fun List<RelayItem.Location.Country>.translateRelays(
-        translations: Translations,
+        translations: LocationTranslations,
     ): List<RelayItem.Location.Country> {
-        if (translations.isEmpty()) {
+        if (translations.translations.isEmpty()) {
             return this
         }
 
@@ -66,15 +73,21 @@ class RelayListRepository(
         }
     }
 
-    private fun List<RelayItem.Location.Country>.sortLocations(): List<RelayItem.Location.Country> {
-        return this.sortedByName().map { country ->
-            country.copy { RelayItem.Location.Country.cities set country.cities.sortedByName() }
+    private fun List<RelayItem.Location.Country>.sortLocations(
+        locale: Locale,
+    ): List<RelayItem.Location.Country> =
+        sortedByName(languageRepository.getSupportedLocaleOrEnglish(locale)).map { country ->
+            country.copy {
+                RelayItem.Location.Country.cities set
+                    country.cities.sortedByName(
+                        languageRepository.getSupportedLocaleOrEnglish(locale),
+                    )
+            }
         }
-    }
 
     val wireguardEndpointData: StateFlow<WireguardEndpointData> =
         managementService.wireguardEndpointData.stateIn(
-            CoroutineScope(dispatcher),
+            CoroutineScope(ioDispatcher),
             SharingStarted.WhileSubscribed(),
             defaultWireguardEndpointData(),
         )
@@ -82,7 +95,7 @@ class RelayListRepository(
     val selectedLocation: StateFlow<Constraint<RelayItemId>> =
         managementService.settings
             .map { it.relaySettings.relayConstraints.location }
-            .stateIn(CoroutineScope(dispatcher), SharingStarted.WhileSubscribed(), Constraint.Any)
+            .stateIn(CoroutineScope(ioDispatcher), SharingStarted.WhileSubscribed(), Constraint.Any)
 
     val portRanges: Flow<List<PortRange>> =
         wireguardEndpointData.map { it.portRanges }.distinctUntilChanged()

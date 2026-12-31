@@ -24,12 +24,17 @@ extension UINavigationBar {
         var directionalMargins = directionalLayoutMargins
         directionalMargins.leading = UIMetrics.largeNavigationTitlePadding.leading
         directionalMargins.trailing = UIMetrics.largeNavigationTitlePadding.trailing
-
         directionalLayoutMargins = directionalMargins
-        tintColor = UIColor.NavigationBar.titleColor
 
-        standardAppearance = makeNavigationBarAppearance(isTransparent: false)
-        scrollEdgeAppearance = makeNavigationBarAppearance(isTransparent: true)
+        tintColor = UIColor.NavigationBar.buttonColor
+
+        let standard = makeNavigationBarAppearance(isTransparent: false)
+        let scrollEdge = makeNavigationBarAppearance(isTransparent: true)
+
+        standardAppearance = standard
+        scrollEdgeAppearance = scrollEdge
+        compactAppearance = standard
+        compactScrollEdgeAppearance = scrollEdge
     }
 
     private func makeNavigationBarAppearance(isTransparent: Bool) -> UINavigationBarAppearance {
@@ -37,7 +42,6 @@ extension UINavigationBar {
             UIColor.NavigationBar.buttonColor,
             renderingMode: .alwaysOriginal
         )
-        let backIndicatorTransitionMask = UIImage.backTransitionMask
 
         let titleTextAttributes: [NSAttributedString.Key: Any] = [
             .foregroundColor: UIColor.NavigationBar.titleColor
@@ -71,12 +75,6 @@ extension UINavigationBar {
 
         navigationBarAppearance.buttonAppearance = plainBarButtonAppearance
         navigationBarAppearance.doneButtonAppearance = doneBarButtonAppearance
-        navigationBarAppearance.backButtonAppearance = backButtonAppearance
-
-        navigationBarAppearance.setBackIndicatorImage(
-            backIndicatorImage,
-            transitionMaskImage: backIndicatorTransitionMask
-        )
 
         return navigationBarAppearance
     }
@@ -93,6 +91,23 @@ extension UIBarButtonItem {
     static func mullvadCancelButton(primaryAction: UIAction) -> UIBarButtonItem {
         mullvadTextButton(
             title: NSLocalizedString("Cancel", comment: ""), textStyle: .body, primaryAction: primaryAction)
+    }
+
+    /// "Back" button showing a flat Mullvad Back icon without the iOS 26+ glass capsule
+    static func mullvadBackButton(navigationController: UINavigationController) -> UIBarButtonItem {
+        let backAction = UIAction(handler: { _ in
+            navigationController.popViewController(animated: true)
+        })
+        let image = UIImage.Buttons.back.withTintColor(
+            UIColor.NavigationBar.buttonColor,
+            renderingMode: .alwaysOriginal
+        )
+        let item = UIImageView(image: image)
+        item.contentMode = .scaleAspectFill
+        let barButtonItem = UIBarButtonItem(image: image, primaryAction: backAction)
+        barButtonItem.setAccessibilityIdentifier(.navigationBackButton)
+        barButtonItem.hidesSharedBackgroundIfAvailable()
+        return barButtonItem
     }
 
     static func mullvadTextButton(

@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.mullvad.android.library)
     alias(libs.plugins.mullvad.android.library.feature.impl)
-    alias(libs.plugins.mullvad.android.library.compose)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.kotlin.ksp)
 }
@@ -14,7 +13,6 @@ dependencies {
     implementation(projects.lib.usecase)
     implementation(projects.lib.ui.util)
 
-    implementation(libs.koin.compose)
     implementation(libs.arrow)
     // This dependency can be replaced when minimum SDK is 29 or higher.
     // It can then be replaced with InetAddress.isNumericAddress

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: mullvad-app\n"
 "Language-Team: Swedish\n"
 "Language: sv_SE\n"
-"PO-Revision-Date: 2026-10-19 11:16\n"
+"PO-Revision-Date: 2026-12-16 15:34\n"
 
 msgid "%(amount)d more..."
 msgstr "%(amount)d till ..."
@@ -63,6 +63,9 @@ msgstr "Kontoinställningar"
 msgid "Add"
 msgstr "Lägg till"
 
+msgid "Always"
+msgstr "Alltid"
+
 msgid "Any"
 msgstr "Valfri"
 
@@ -71,6 +74,9 @@ msgstr "Använd"
 
 msgid "Automatic"
 msgstr "Automatisk"
+
+msgid "Automatic (%(location)s)"
+msgstr "Automatisk (%(location)s)"
 
 msgid "Back"
 msgstr "Tillbaka"
@@ -113,6 +119,9 @@ msgstr "Ansluter"
 
 msgid "CONNECTING..."
 msgstr "ANSLUTER ..."
+
+msgid "Continue"
+msgstr "Fortsätt"
 
 msgid "Create"
 msgstr "Skapa"
@@ -168,9 +177,6 @@ msgstr "Redigera"
 msgid "Enable"
 msgstr "Aktivera"
 
-msgid "Enable anyway"
-msgstr "Aktivera ändå"
-
 #. Error message shown trying to login but the app fails
 #. to fetch the list of registered devices.
 msgid "Failed to fetch list of devices"
@@ -179,8 +185,8 @@ msgstr "Det gick inte att hämta lista med enheter"
 msgid "FAILED TO SECURE CONNECTION"
 msgstr "DET GICK INTE ATT SÄKRA ANSLUTNINGEN"
 
-msgid "Filters"
-msgstr "Filter"
+msgid "Go back"
+msgstr "Gå tillbaka"
 
 #. Button label for system settings.
 msgid "Go to System Settings"
@@ -195,11 +201,17 @@ msgstr "Guide"
 msgid "Import"
 msgstr "Importera"
 
+msgid "Internet"
+msgstr "Internet"
+
 msgid "IPv4"
 msgstr "IPv4"
 
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "Kill switch"
+msgstr "Kill Switch"
 
 msgid "Learn more"
 msgstr "Läs mer"
@@ -210,6 +222,9 @@ msgstr "mindre än en dag"
 msgid "less than a day left"
 msgstr "mindre än en dag kvar"
 
+msgid "Lockdown mode"
+msgstr "Låsningsläge"
+
 #. This refers to the multihop setting in the VPN settings view. This is
 #. displayed when the feature is on.
 msgid "Multihop"
@@ -217,6 +232,9 @@ msgstr "Multihopp"
 
 msgid "Name"
 msgstr "Namn"
+
+msgid "Never"
+msgstr "Aldrig"
 
 msgid "New list"
 msgstr "Ny lista"
@@ -251,8 +269,6 @@ msgstr "Lösenord"
 msgid "Port"
 msgstr "Port"
 
-#. This refers to the quantum resistance setting in the WireGuard settings view.
-#. This is displayed when the feature is on.
 msgid "Quantum resistance"
 msgstr "Kvantresistens"
 
@@ -279,15 +295,20 @@ msgstr "Obligatoriskt"
 msgid "Save"
 msgstr "Spara"
 
+msgid "Search entry location or server"
+msgstr "Sök efter ingångsplats eller ingångsserver"
+
+msgid "Search exit location or server"
+msgstr "Sök efter utgångsplats eller utgångsserver"
+
 msgid "Search for..."
 msgstr "Sök efter …"
 
-#. Placeholder text for search field in select location view
-msgid "Search locations or servers"
-msgstr "Sök efter platser eller servrar"
-
 msgid "SECURE CONNECTION"
 msgstr "SÄKER ANSLUTNING"
+
+msgid "Selected"
+msgstr "Vald"
 
 #. Text for button that sets a location as entry relay.
 msgid "Set as entry"
@@ -305,6 +326,11 @@ msgstr "Systemstandard"
 
 msgid "Test"
 msgstr "Testa"
+
+#. Error message informing the user that they have too many failed login
+#. attempts and must wait for a while until they can try to login again.
+msgid "Too many login attempts, please try again later"
+msgstr ""
 
 msgid "Troubleshoot"
 msgstr "Felsök"
@@ -327,6 +353,20 @@ msgstr "Använd"
 msgid "Username"
 msgstr "Användarnamn"
 
+msgid "When needed"
+msgstr "Vid behov"
+
+msgid "Your device"
+msgstr "Din enhet"
+
+#. Accessibility label for carousel slides.
+#. Available placeholders:
+#. %(index)s - Will be replaced with the active slide number.
+#. %(total)s - Will be replaced with the total number of slides.
+msgctxt "accessibility"
+msgid "%(index)s of %(total)s"
+msgstr "%(index)s av %(total)s"
+
 #. Text for screen readers to describe the LWO settings navigation button.
 #. Available placeholders:
 #. %(lwo)s - will be replaced with LWO
@@ -344,6 +384,11 @@ msgstr "%(title)s, visa laddad"
 msgctxt "accessibility"
 msgid "%(wireguard)s port settings"
 msgstr "%(wireguard)s-portinställningar"
+
+#. Accessibility description for the list of active filters.
+msgctxt "accessibility"
+msgid "Active filters"
+msgstr "Aktiva filter"
 
 #. This is an accessibility label for a button that adds a location to a custom list.
 #. Available placeholders:
@@ -364,10 +409,24 @@ msgctxt "accessibility"
 msgid "Add a new custom list"
 msgstr "Lägg till en ny anpassad lista"
 
-#. Accessibility description for button clearing the ownership filter.
+#. Accessibility label for link to anti-censorship settings.
 msgctxt "accessibility"
-msgid "Clear ownership filter"
-msgstr "Rensa ägarskapsfilter"
+msgid "Anti-censorship settings"
+msgstr "Inställningar för anti-censur"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic"
+msgstr "Automatisk"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic multihop"
+msgstr "Automatiskt multihopp"
+
+msgctxt "accessibility"
+msgid "Clear search"
+msgstr "Rensa sökning"
 
 msgctxt "accessibility"
 msgid "Close notification"
@@ -377,12 +436,38 @@ msgctxt "accessibility"
 msgid "Collapse %(location)s"
 msgstr "Dölj %(location)s"
 
-#. Accessibility label for a button that connects to a location.
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the entry location.
+msgctxt "accessibility"
+msgid "Configure filters for entry location"
+msgstr "Konfigurera filter för ingångsplats"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the exit location.
+msgctxt "accessibility"
+msgid "Configure filters for exit location"
+msgstr "Konfigurera filter för utgångsplats"
+
+#. Accessibility label for button that connects and sets an exit location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect and use %(location)s as exit"
+msgstr "Anslut och använd %(location)s som utgång"
+
+#. Accessibility label for button that connects to a location.
 #. Available placeholders:
 #. %(location)s - The name of the location that will be connected to when the button is clicked.
 msgctxt "accessibility"
 msgid "Connect to %(location)s"
 msgstr "Anslut till %(location)s"
+
+#. Accessibility label for button that connects to a location and uses an automatic entry.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect to %(location)s, will connect via an automatic entry"
+msgstr "Om du ansluter till %(location)s ansluts du via en automatisk ingång"
 
 #. Provided to accessibility tools such as screenreaders to describe a button
 #. which copies the account number to the clipboard.
@@ -395,6 +480,11 @@ msgctxt "accessibility"
 msgid "DAITA information carousel"
 msgstr "Informationskarusell för DAITA"
 
+#. Accessibility label for link to DAITA settings.
+msgctxt "accessibility"
+msgid "DAITA settings"
+msgstr "DAITA-inställningar"
+
 #. Accessibility label for button to delete a custom list.
 #. The placeholder is replaced with the name of the custom list.
 msgctxt "accessibility"
@@ -406,6 +496,12 @@ msgstr "Ta bort den anpassade listan %(listName)s"
 msgctxt "accessibility"
 msgid "Edit custom list %(listName)s"
 msgstr "Redigera den anpassade listan %(listName)s"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that entry location filters are disabled due to the use of the Automatic entry location.
+msgctxt "accessibility"
+msgid "Entry location filters are overridden due to use of Automatic entry location"
+msgstr "Filter för ingångsplats åsidosätts eftersom automatisk ingångsplats används"
 
 msgctxt "accessibility"
 msgid "Expand %(location)s"
@@ -444,6 +540,36 @@ msgctxt "accessibility"
 msgid "Hide account number"
 msgstr "Dölj kontonummer"
 
+#. Accessibility label for illustration of multihop entry set to automatic.
+msgctxt "accessibility"
+msgid "Illustration showing multihop entry set to automatic"
+msgstr "Bild som visar hur multihopp-ingång ställts in på automatisk"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "accessibility"
+msgid "Illustration showing separate filters for entry and exit locations"
+msgstr "Bild som visar separata filter för ingångs- och utgångsplatser"
+
+#. Alt text for an illustration showing traffic when using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop"
+msgstr "Bild som visar trafik när multihopp används"
+
+#. Alt text for an illustration showing traffic when using multihop with the "Always" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"Always\" mode enabled"
+msgstr "Bild som visar trafik när multihopp används i läget \"Alltid\""
+
+#. Alt text for an illustration showing traffic when using multihop with the "When needed" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"When needed\" mode enabled"
+msgstr "Bild som visar trafik när multihopp används i läget \"Vid behov\""
+
+#. Alt text for an illustration showing traffic without using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic without using multihop"
+msgstr "Bild som visar trafik utan att multihopp används"
+
 #. Alt text for an illustration showing VPN traffic with DAITA.
 msgctxt "accessibility"
 msgid "Illustration showing VPN traffic with DAITA enabled"
@@ -469,6 +595,11 @@ msgstr "Logga in med kontonumret %(accountNumber)s"
 msgctxt "accessibility"
 msgid "More information"
 msgstr "Mer information"
+
+#. Accessibility label for a carousel that explains the multihop feature to the user.
+msgctxt "accessibility"
+msgid "Multihop information carousel"
+msgstr "Informationskarusell för multihopp"
 
 #. Accessibility label for link to go to download page.
 msgctxt "accessibility"
@@ -517,6 +648,10 @@ msgctxt "accessibility"
 msgid "Previous slide"
 msgstr "Föregående bild"
 
+msgctxt "accessibility"
+msgid "Read more about the automatic entry location"
+msgstr "Läs mer om automatisk ingångsplats"
+
 #. Accessibility label for button to remove a location from a custom list.
 #. The first placeholder is replaced with the name of the location.
 #. The second placeholder is replaced with the name of the custom list.
@@ -536,6 +671,28 @@ msgctxt "accessibility"
 msgid "Remove item"
 msgstr "Ta bort föremål"
 
+#. Accessibility description for button removing the ownership filter.
+msgctxt "accessibility"
+msgid "Remove ownership filter"
+msgstr "Ta bort ägarskapsfilter"
+
+#. Accessibility description for button to remove the ownership filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove ownership filter (inactive)"
+msgstr "Ta bort ägarskapsfilter (inaktivt)"
+
+#. Accessibility description for button removing the providers filter.
+msgctxt "accessibility"
+msgid "Remove providers filter"
+msgstr "Ta bort leverantörsfilter"
+
+#. Accessibility description for button to remove the providers filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove providers filter (inactive)"
+msgstr "Ta bort leverantörsfilter (inaktivt)"
+
 msgctxt "accessibility"
 msgid "Select location. Current location is %(location)s"
 msgstr "Välj plats. Nuvarande plats är %(location)s"
@@ -553,6 +710,17 @@ msgstr "Visa kontonummer"
 msgctxt "accessibility"
 msgid "UDP-over-TCP settings"
 msgstr "UDP över TCP-inställningar"
+
+#. Accessibility label for button that sets an entry location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Use %(location)s as entry"
+msgstr "Använd %(location)s som ingång"
+
+msgctxt "accessibility"
+msgid "Use automatic entry location"
+msgstr "Använd automatisk ingångsplats"
 
 msgctxt "accessibility"
 msgid "Use the right arrow key to focus the settings button."
@@ -837,6 +1005,11 @@ msgctxt "app-info-view"
 msgid "Enable to get notified when new beta versions of the app are released."
 msgstr "Aktivera för att få en avisering när nya betaversioner av appen släpps."
 
+#. Label for migrated settings list item.
+msgctxt "app-info-view"
+msgid "Migrated settings"
+msgstr "Migrerade inställningar"
+
 msgctxt "app-info-view"
 msgid "This option is unavailable while using a beta version."
 msgstr "Det här alternativet är inte tillgängligt när du använder en betaversion."
@@ -1068,12 +1241,6 @@ msgstr "%(city)s (%(hostname)s)"
 msgctxt "connect-view"
 msgid "Active features"
 msgstr "Aktiva funktioner"
-
-#. This is used as a feature indicator to show that multihop is used
-#. to enable the connection.
-msgctxt "connect-view"
-msgid "Automatic multihop"
-msgstr "Automatiskt multihopp"
 
 msgctxt "connect-view"
 msgid "Congrats!"
@@ -1381,14 +1548,24 @@ msgctxt "error-boundary-view"
 msgid "Something went wrong. Please contact us at %(email)s"
 msgstr "Ett fel har inträffat. Kontakta oss på %(email)s"
 
-#. Title label in navigation bar
+#. Title label in navigation bar for entry location filters
 msgctxt "filter-nav"
-msgid "Filter"
-msgstr "Filtrera"
+msgid "Entry filter"
+msgstr "Ingångsfilter"
+
+#. Title label in navigation bar for exit location filters
+msgctxt "filter-nav"
+msgid "Exit filter"
+msgstr "Utgångsfilter"
 
 msgctxt "filter-view"
 msgid "All providers"
 msgstr "Alla leverantörer"
+
+#. Info text describing that filters are not applied when an automatic location is used.
+msgctxt "filter-view"
+msgid "Filters are overridden when using an automatic location"
+msgstr "Filtren åsidosätts när du använder en automatisk plats"
 
 msgctxt "filter-view"
 msgid "Mullvad owned only"
@@ -1425,9 +1602,12 @@ msgctxt "in-app-notifications"
 msgid "%(suggestedUpgradeVersion)s is ready to be installed."
 msgstr "%(suggestedUpgradeVersion)s är klar att installeras."
 
+#. Message shown in the in-app notification when Lockdown mode is enabled and the internet is blocked.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "in-app-notifications"
-msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Please click “Connect“ or disable “%(lockdownModeSettingName)s“ to unblock internet."
-msgstr "<a>%(lockdownModeSettingName)s</a> är aktiverat. Klicka på \"Anslut\" eller inaktivera \"%(lockdownModeSettingName)s\" för att avblockera internet."
+msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Connect to a location or disable %(lockdownModeSettingName)s to unblock the internet. Apps excluded with split tunneling might not work properly in this mode."
+msgstr "<a>%(lockdownModeSettingName)s</a> är aktiverat. Anslut till en plats eller inaktivera %(lockdownModeSettingName)s för att avblockera internet. Appar som exkluderas med split tunneling kanske inte fungerar korrekt i det här läget."
 
 msgctxt "in-app-notifications"
 msgid "ACCOUNT CREDIT EXPIRES SOON"
@@ -1449,6 +1629,10 @@ msgstr "BLOCKERAR INTERNET"
 msgctxt "in-app-notifications"
 msgid "Click here to install update."
 msgstr "Klicka här för att installera uppdateringen."
+
+msgctxt "in-app-notifications"
+msgid "Click here to read more"
+msgstr "Klicka här för att läsa mer"
 
 #. Notification subtitle when the installer failed.
 msgctxt "in-app-notifications"
@@ -1533,6 +1717,10 @@ msgctxt "in-app-notifications"
 msgid "READY TO INSTALL UPDATE"
 msgstr "KLAR ATT INSTALLERA UPPDATERING"
 
+msgctxt "in-app-notifications"
+msgid "RESOLVE CONNECTION ISSUES"
+msgstr "LÖS ANSLUTNINGSPROBLEMEN"
+
 #. Accessibility label for the button to retry download of the installer.
 msgctxt "in-app-notifications"
 msgid "Retry download of the installer"
@@ -1547,6 +1735,18 @@ msgstr "Prova att installera igen"
 msgctxt "in-app-notifications"
 msgid "Send problem report"
 msgstr "Skicka problemrapport"
+
+msgctxt "in-app-notifications"
+msgid "SETTINGS MIGRATED"
+msgstr "INSTÄLLNINGARNA HAR MIGRERATS"
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
+msgstr "Vissa av inställningarna har migrerats. Gå igenom ändringarna och lös eventuella problem."
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes."
+msgstr "Vissa av inställningarna har migrerats. Gå igenom ändringarna."
 
 #. Notification subtitle when the installer verification failed.
 msgctxt "in-app-notifications"
@@ -1612,6 +1812,28 @@ msgstr "VERIFIERINGEN HAR SLUTFÖRTS! STARTAR INSTALLATIONSPROGRAMMET ..."
 msgctxt "in-app-notifications"
 msgid "VERIFICATION FAILED"
 msgstr "DET GICK INTE ATT VERIFIERA"
+
+#. Third paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s doesn’t protect you if you manually disconnect or quit the app. If that’s something you want, you can enable %(lockdownModeSettingName)s."
+msgstr "%(killSwitchSettingName)s skyddar dig inte om du kopplar från eller avslutar appen manuellt. Om du vill göra det kan du aktivera %(lockdownModeSettingName)s."
+
+#. Second paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is a core part of the app’s leak prevention, and can’t be disabled."
+msgstr "%(killSwitchSettingName)s är en viktig del av appens läckageskydd och kan inte inaktiveras."
+
+#. First paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is active while you’re connected to the VPN. It automatically blocks all network traffic if your network, internet connection or the VPN tunnel stops working. Once your connection is restored, the app will unblock your traffic."
+msgstr "%(killSwitchSettingName)s är aktiv medan du är ansluten till VPN-tjänsten. All nätverkstrafik blockeras automatiskt om nätverket, internetanslutningen eller VPN-tunneln slutar fungera. När anslutningen återställs avblockerar appen trafiken."
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
@@ -1708,6 +1930,10 @@ msgstr "Ingång"
 msgctxt "locations-feature"
 msgid "Exit"
 msgstr "Utgång"
+
+msgctxt "locations-feature"
+msgid "You currently have entry filters applied. Switching to “When needed”, the app will ignore filter settings for the entry server that is being automatically selected."
+msgstr "Du tillämpar för närvarande ingångsfilter. Om du växlar till \"Vid behov\" kommer appen att ignorera filterinställningarna för den automatiskt valda ingångsservern."
 
 #. This is a warning message shown when the app is blocking the users
 #. internet connection while logged out.
@@ -1860,6 +2086,156 @@ msgstr "Den anpassade porten kan vara ett värde inom de giltiga intervallen: %(
 msgctxt "lwo-settings-view"
 msgid "Valid ranges: %(portRanges)s"
 msgstr "Giltiga intervall: %(portRanges)s"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "\"Direct only\" removed"
+msgstr "\"Endast direkt\" har tagits bort"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: In this mode, filters are ignored for the additional server."
+msgstr "Obs! I det här läget ignoreras filtren för extra server."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: With the \"Automatic\" location, filters are ignored for the entry server."
+msgstr "Obs! Med \"Automatisk\" plats ignoreras filtren för ingångsservern."
+
+#. Label for button that changes the multihop mode to "when needed" in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Change to \"When needed\""
+msgstr "Ändra till \"Vid behov\""
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Filters can now be set separately for entry and exit locations"
+msgstr "Det går nu att ange separata filter för ingångs- och utgångsplatserna"
+
+#. Title for the migrated settings view
+msgctxt "migrated-settings-view"
+msgid "Migrated settings"
+msgstr "Migrerade inställningar"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop entry set to \"Automatic\""
+msgstr "Multihoppingång inställd på \"Automatisk\""
+
+#. Description of the new multihop mode "Never".
+msgctxt "migrated-settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "Multihopp är inaktiverat. Din valda plats måste ha stöd för alla aktiva inställningar för att kunna upprätta en anslutning."
+
+#. Description of the new multihop mode "Always".
+msgctxt "migrated-settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "Multihopp är aktiverat. Din anslutning dirigeras via en ingångsserver innan den går ut via den valda platsen."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop is now split into three modes: When needed, Always, and Never. This gives you more flexibility with your connection preferences."
+msgstr "Multihopp är nu uppdelat i tre lägen: Vid behov, Alltid och Aldrig. Detta ger dig mer flexibilitet i anslutningsinställningarna."
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "New multihop modes"
+msgstr "Nya multihopplägen"
+
+#. Description shown in migration wizard when there are no migrations available.
+msgctxt "migrated-settings-view"
+msgid "No settings migrations are available."
+msgstr "Inga inställningsmigreringar är tillgängliga."
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Separate filters"
+msgstr "Separata filter"
+
+#. Label for button that changes the multihop entry server to automatic in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Set entry to \"Automatic\""
+msgstr "Ange ingång som \"Automatisk\""
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop entry"
+msgstr "Föreslagen multihoppingång"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop mode"
+msgstr "Föreslaget multihoppläge"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The DAITA sub-setting \"Direct only\" has been removed and simplified to avoid blocking connections. Instead with DAITA enabled, you make this option with the multihop setting."
+msgstr "Det underställda DAITA-alternativet \"Endast direkt\" har tagits bort och förenklats för att undvika att anslutningarna blockeras. När DAITA är aktiverat kan du istället välja det här alternativet med multihoppinställningen."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The multihop mode \"Always\" now features an \"Automatic\" location for the entry server selection."
+msgstr "Multihoppläget \"Alltid\" har nu en \"Automatisk\" plats för val av ingångsserver."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
+msgstr "Det här läget ger appen möjlighet att vid behov automatiskt multihoppa via en extra server för att säkerställa att dina nuvarande inställningar fungerar med din valda plats."
+
+msgctxt "migrated-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "Detta anges med <img></img>-symbolen."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid getting blocked, we recommend that you set your multihop mode to \"When needed\"."
+msgstr "För att undvika att blockeras rekommenderar vi att du ställer in multihoppläget \"Vid behov\"."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to \"Automatic\"."
+msgstr "För att undvika att ändra ingångsservern manuellt rekommenderar vi att du ställer in ingångsservern för multihopp som \"Automatisk\"."
+
+#. Description of the new multihop mode "When needed".
+msgctxt "migrated-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically enable multihop via a different entry server."
+msgstr "Appen kanske aktiverar multihopp automatiskt via en annan ingångsserver så att dina nuvarande inställningar ska fungera samt för att undvika att anslutningen blockeras."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"Always\" or \"Never\" you must manually select a DAITA server."
+msgstr "När multihopp är inställt på \"Alltid\" eller \"Aldrig\" måste du välja DAITA-server manuellt."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"When needed\" the app might use an additional server to make sure you connect to your selected location using DAITA."
+msgstr "När multihopp är inställt på \"Vid behov\" kan appen använda en extra server för att se till att du ansluter till din valda plats via DAITA."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
+msgstr "När det är valt väljer appen automatiskt en slumpmässig server och prioriterar dem som är närmare utgångsplatsen för bättre prestanda."
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Your current filters were applied to both entry and exit locations."
+msgstr "Dina nuvarande filter har använts på både ingångs- och utgångsplatserna."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Always”."
+msgstr "Din multihoppinställning har migrerats från \"Av\" till \"Alltid\"."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Never”."
+msgstr "Din multihoppinställning har migrerats från \"Av\" till \"Aldrig\"."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “When needed”."
+msgstr "Din multihoppinställning har migrerats från \"Av\" till \"Vid behov\"."
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “On” to “Always”."
+msgstr "Din multihoppinställning har migrerats från \"På\" till \"Alltid\"."
 
 #. Title label in navigation bar
 msgctxt "navigation-bar"
@@ -2014,6 +2390,10 @@ msgid "Unable to start tunnel connection. This could be because of conflicts wit
 msgstr "Det går inte att starta tunnelanslutning. Det kan bero på konflikt med VMware. Felsök."
 
 msgctxt "notifications"
+msgid "Unable to start tunnel connection. This is because device installation is disabled on this system, please troubleshoot."
+msgstr ""
+
+msgctxt "notifications"
 msgid "Update available. Install the latest app version to stay up to date"
 msgstr "Uppdatering tillgänglig. Installera den senaste appversionen för att hålla dig uppdaterad"
 
@@ -2105,6 +2485,15 @@ msgctxt "select-location-view"
 msgid "Always"
 msgstr "Alltid"
 
+#. Text in dialog warning that any enabled filters are ignored for the entry server when the “Automatic” location is selected
+msgctxt "select-location-view"
+msgid "Attention: With the “Automatic” location, any enabled filters are ignored for the entry server."
+msgstr "Obs! Med platsen \"automatisk\" ignoreras alla aktiverade filter för ingångsservern."
+
+msgctxt "select-location-view"
+msgid "Clear search"
+msgstr "Rensa sökning"
+
 #. Message shown in the custom list section when the user has at least one custom list.
 #. Instructs the user how to add locations to the custom list.
 msgctxt "select-location-view"
@@ -2128,17 +2517,17 @@ msgctxt "select-location-view"
 msgid "Enable recents"
 msgstr "Aktivera senaste"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an entry location
 msgctxt "select-location-view"
 msgid "Entry"
 msgstr "Ingång"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an exit location
 msgctxt "select-location-view"
 msgid "Exit"
 msgstr "Utgång"
-
-msgctxt "select-location-view"
-msgid "Filtered:"
-msgstr "Filtrerat:"
 
 #. Title for a menu with items for the Multihop mode setting options.
 msgctxt "select-location-view"
@@ -2151,17 +2540,24 @@ msgctxt "select-location-view"
 msgid "Never"
 msgstr "Aldrig"
 
+#. Text describing that the user has applied filters which does not match any servers
+msgctxt "select-location-view"
+msgid "No matching servers found"
+msgstr "Inga överensstämmande servrar hittades"
+
 #. Message shown when the user has no recent locations.
 msgctxt "select-location-view"
 msgid "No recent selection history"
 msgstr "Ingen historik av senaste val"
 
-#. Label for indicator that shows that obfuscation is being used as a filter.
-#. Available placeholders:
-#. %(obfuscation)s - type of obfuscation in use
 msgctxt "select-location-view"
-msgid "Obfuscation: %(obfuscation)s"
-msgstr "Obfuskering: %(obfuscation)s"
+msgid "No result for: “%(searchTerm)s“"
+msgstr "Inga resultat för: \"%(searchTerm)s\""
+
+#. Text describing that the user should try to update their filters
+msgctxt "select-location-view"
+msgid "Please try changing your filters."
+msgstr "Prova att ändra dina filter."
 
 msgctxt "select-location-view"
 msgid "Providers: %(numberOfProviders)d"
@@ -2172,9 +2568,22 @@ msgctxt "select-location-view"
 msgid "Recents"
 msgstr "Senaste"
 
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
 msgctxt "select-location-view"
-msgid "Setting: %(settingName)s"
-msgstr "Inställning: %(settingName)s"
+msgid "Selection does not match filter settings"
+msgstr "Valet matchar inte filterinställningarna"
+
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
+msgctxt "select-location-view"
+msgid "Selection is unavailable"
+msgstr "Valet är inte tillgängligt"
+
+#. Text for a button that sets multihop mode to "Always".
+msgctxt "select-location-view"
+msgid "Set multihop to \"Always\""
+msgstr "Ställ in multihopp som \"Alltid\""
 
 #. Text showing how many locations are currently shown out of the total number of locations, e.g. "Showing 5 of 250"
 #. Available placeholders:
@@ -2184,11 +2593,32 @@ msgctxt "select-location-view"
 msgid "Showing %(visibleRelays)s of %(totalRelays)s"
 msgstr "Visar %(visibleRelays)s av %(totalRelays)s"
 
+#. Text explaining that the entry server is automatically selected based on the chosen location.
+msgctxt "select-location-view"
+msgid "The entry server is currently selected to automatically work with your selected location."
+msgstr "Ingångsservern väljs för närvarande så att den fungerar automatiskt med din valda plats."
+
+#. Text explaning that if the user want to manually select a server, they need to switch multihop mode.
+msgctxt "select-location-view"
+msgid "To manually select an entry server please switch multihop mode to \"Always\"."
+msgstr "Om du vill välja ingångsserver manuellt växlar du multihoppläget till \"Alltid\"."
+
 #. Label for a menu option to change the Multihop mode setting
 #. option to "When needed".
 msgctxt "select-location-view"
 msgid "When needed"
 msgstr "Vid behov"
+
+#. Text in dialog explaining the behavior of the “Automatic” location option
+msgctxt "select-location-view"
+msgid "When the “Automatic” location is selected, the app automatically picks a random entry server, prioritizing those closer to the exit location for better performance."
+msgstr "När \"Automatisk\" plats är vald väljer appen automatiskt en slumpmässig ingångsserver och prioriterar dem som är närmare utgångsplatsen för bättre prestanda."
+
+#. Text in dialog explaining that selecting the “Automatic” location option
+#. will override the entry filters the user has selected.
+msgctxt "select-location-view"
+msgid "You currently have entry filters applied. Selecting the “Automatic” location, the app will ignore filter settings for the entry server."
+msgstr "Du tillämpar för närvarande ingångsfilter. Om du väljer platsen \"Automatisk\" kommer appen att ignorera filterinställningarna för ingångsservern."
 
 msgctxt "settings-import"
 msgid "Clear all overrides"
@@ -2281,11 +2711,32 @@ msgctxt "settings-view"
 msgid "Multihop"
 msgstr "Multihopp"
 
+#. Information to the user about multihop "Never" mode.
+msgctxt "settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "Multihopp är inaktiverat. Din valda plats måste ha stöd för alla aktiva inställningar för att kunna upprätta en anslutning."
+
+#. Information to the user about multihop "Always" mode.
+msgctxt "settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "Multihopp är aktiverat. Din anslutning dirigeras via en ingångsserver innan den går ut via den valda platsen."
+
+#. Information to the user about multihop in general.
+#. %(wireGuard)s - Will be replaced by "WireGuard"
+#. <br></br> - Will be replaced by a line break.
+msgctxt "settings-view"
+msgid "Multihop routes your traffic into one %(wireGuard)s server and out another, making it harder to trace. This increases anonymity online at the cost of increased latency. Multihop has three different modes to choose between: <br></br> When needed, Always, and Never."
+msgstr "Multihopp dirigerar in din trafik till en %(wireGuard)s-server och ut ur en annan, vilket gör den svårare att spåra. Detta förbättrar anonymiteten på internet på bekostnad av längre fördröjning. Multihopp har tre olika lägen att välja mellan: <br></br>Vid behov, Alltid och Aldrig."
+
 #. Display name of the currently selected option for the Multihop mode setting
 #. when the "Never" option is selected.
 msgctxt "settings-view"
 msgid "Never"
 msgstr "Aldrig"
+
+msgctxt "settings-view"
+msgid "Not all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
+msgstr "Det är inte alla våra platser/servrar som har stöd för alla funktioner i appen. Om din valda plats/server inte har stöd för funktionerna du har aktiverat kommer appen automatiskt att multihoppa via en kompatibel server."
 
 #. Title label in navigation bar
 msgctxt "settings-view"
@@ -2296,6 +2747,16 @@ msgstr "Inställningar"
 msgctxt "settings-view"
 msgid "Support"
 msgstr "Support"
+
+msgctxt "settings-view"
+msgid "This ensures your connection does not get blocked due to incompatible settings."
+msgstr "Det säkerställer att din anslutning inte blockeras på grund av inkompatibla inställningar."
+
+#. Information to the user about multihop "When needed" mode.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "settings-view"
+msgid "This will be indicated by the <img></img> symbol"
+msgstr "Detta anges med <img></img>-symbolen"
 
 #. Label for the app info list item indicating that an update is available and can be downloaded
 msgctxt "settings-view"
@@ -2533,6 +2994,10 @@ msgid "Connecting. %(location)s"
 msgstr "Ansluter. %(location)s"
 
 msgctxt "troubleshoot"
+msgid "Check if security software or a system policy on your device disables device installation."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Disable split tunneling"
 msgstr "Inaktivera split tunneling"
 
@@ -2553,12 +3018,20 @@ msgid "If you have installed another VPN then try to uninstall that."
 msgstr "Om du har installerat en annan VPN kan du prova att avinstallera den."
 
 msgctxt "troubleshoot"
+msgid "In the registry editor, go to HKEY_LOCAL_MACHINE > SYSTEM > CurrentControlSet > Services > DeviceInstall > Parameters."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Make sure you have NF tables support."
 msgstr "Se till att du har stöd för Nftables."
 
 msgctxt "troubleshoot"
 msgid "Open system settings"
 msgstr "Öppna systeminställningarna"
+
+msgctxt "troubleshoot"
+msgid "Set the registry value “DeviceInstallDisabled” to 0, or delete it."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "This error can happen when something other than Mullvad is actively updating the DNS."
@@ -2587,6 +3060,10 @@ msgstr "Försök att avinstallera VMware."
 msgctxt "troubleshoot"
 msgid "Unable to communicate with the split tunnel driver."
 msgstr "Det går inte att kommunicera med split tunnel-drivrutinen."
+
+msgctxt "troubleshoot"
+msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is caused by device installation being disabled on this system."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is often caused by conflicts with the VMware Bridge Protocol."
@@ -2702,10 +3179,6 @@ msgid "Anti-censorship"
 msgstr "Anti-censur"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "Obs! Om du aktiverar detta behöver du alltid en Mullvad VPN-anslutning för att nå internet."
-
-msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
 msgstr "Obs! Den här inställningen kan inte användas tillsammans med <b>%(customDnsFeatureName)s</b>"
 
@@ -2779,10 +3252,6 @@ msgid "It does this by allowing network communication outside the tunnel to loca
 msgstr "Den gör det genom att tillåta nätverkskommunikation utanför tunneln till lokala multicast- och sändningsintervall, samt till och från dessa privata IP-intervall:"
 
 msgctxt "vpn-settings-view"
-msgid "Kill switch"
-msgstr "Kill Switch"
-
-msgctxt "vpn-settings-view"
 msgid "Launch app on start-up"
 msgstr "Starta appen vid uppstart"
 
@@ -2809,24 +3278,8 @@ msgid "Social media"
 msgstr "Sociala medier"
 
 msgctxt "vpn-settings-view"
-msgid "The app’s built-in kill switch is always on. This setting will additionally block the internet if clicking Disconnect or Quit."
-msgstr "Appens inbyggda Kill Switch är alltid på. Den här inställningen kommer dessutom att blockera internet när du klickar på Koppla från eller Avsluta."
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents."
-msgstr "Skillnaden mellan Kill Switch och Låsningsläge är att Kill Switch förhindrar att läckor inträffar vid automatisk återanslutning av tunnlar, programkraschar och liknande olyckor."
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "Skillnaden mellan Kill Switch och Låsningsläge är att Kill Switch förhindrar att läckor inträffar vid automatisk återanslutning av tunnlar, programkraschar och liknande olyckor. När Låsningsläge är aktiverat måste du vara ansluten till en Mullvad VPN-server för att kunna nå internet. Om du kopplar från automatiskt eller avslutar appen blockeras din anslutning."
-
-msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
 msgstr "DNS-servern du vill lägga till är en privat IP. Se till att dina nätverksgränssnitt är konfigurerade för att använda den."
-
-msgctxt "vpn-settings-view"
-msgid "This built-in feature prevents your traffic from leaking outside of the VPN tunnel if your network suddenly stops working or if the tunnel fails, it does this by blocking your traffic until your connection is reestablished."
-msgstr "Den här inbyggda funktionen hindrar din trafik från att läcka utanför VPN-tunneln om ditt nätverk plötsligt slutar fungera eller om tunneln misslyckas. Den gör detta genom att blockera din trafik tills anslutningen återupprättats."
 
 msgctxt "vpn-settings-view"
 msgid "This feature allows access to other devices on the local network, such as for sharing, printing, streaming, etc."
@@ -2860,6 +3313,11 @@ msgctxt "vpn-settings-view"
 msgid "Warning: The malware blocker is not an anti-virus and should not be treated as such, this is just an extra layer of protection."
 msgstr "Varning! Blockering av skadlig kod är inte ett antivirusprogram och bör inte behandlas som ett. Det här är bara ett extra skyddslager."
 
+#. Warning message shown in dialog when enabling lockdown mode.
+msgctxt "vpn-settings-view"
+msgid "Warning: this will block the internet if you aren’t connected through the Mullvad app."
+msgstr "Varning! Detta blockerar internet om du inte är ansluten via Mullvad-appen."
+
 msgctxt "vpn-settings-view"
 msgid "When this feature is enabled it stops the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
 msgstr "När den här funktionen är aktiverad stoppas enheten från att kontakta vissa domäner eller webbplatser som är kända för att sprida annonser, skadlig kod, spårare med mera."
@@ -2868,9 +3326,12 @@ msgctxt "vpn-settings-view"
 msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN tunnel to communicate with internet services."
 msgstr "När funktionen är aktiverad kan IPv6 användas tillsammans med IPv4 i VPN-tunneln för att kommunicera med internettjänster."
 
+#. Explanation shown in the info dialog for Lockdown mode.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "När Låsningsläge är aktiverat måste du vara ansluten till en Mullvad VPN-server för att kunna nå internet. Om du kopplar från automatiskt eller avslutar appen blockeras din anslutning."
+msgid "With %(lockdownModeSettingName)s enabled, you can only reach the internet if you’re connected through the Mullvad app. Your network traffic will be blocked if you manually disconnect or quit the app."
+msgstr "När %(lockdownModeSettingName)s är aktiverat kan du bara öppna internet om du är ansluten via Mullvad-appen. Din nätverkstrafik blockeras om du kopplar från eller avslutar appen manuellt."
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -2906,8 +3367,17 @@ msgid "Always"
 msgstr "Alltid"
 
 msgctxt "wireguard-settings-view"
+msgid "An additional server is used to match your settings for your selected location"
+msgstr "En extra server används för att anpassa inställningarna till din valda plats"
+
+msgctxt "wireguard-settings-view"
 msgid "Attention: This increases network traffic and will also negatively affect speed, latency, and battery usage. Use with caution on limited plans."
 msgstr "Obs! Detta ökar nätverkstrafiken men påverkar också hastighet, fördröjning och batterianvändning negativt. Var försiktig om du har ett abonnemang med begränsad datamängd."
+
+#. Warning about ignoring filter settings for the automatically selected entry server.
+msgctxt "wireguard-settings-view"
+msgid "Attention: This will ignore filter settings for the entry server that is being automatically selected."
+msgstr "Obs! Det här kommer att ignorera filterinställningarna för ingångsservern som väljs automatiskt."
 
 msgctxt "wireguard-settings-view"
 msgid "By using sophisticated AI it’s possible to analyze the traffic of data packets going in and out of your device (even if the traffic is encrypted)."
@@ -2941,10 +3411,6 @@ msgstr "MTU"
 msgctxt "wireguard-settings-view"
 msgid "Multihop"
 msgstr "Multihopp"
-
-msgctxt "wireguard-settings-view"
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online."
-msgstr "Multihopp dirigerar din trafik till en WireGuard-server och ut genom en annan, vilket gör det svårare att spåra. Detta leder till ökad fördröjning men bättre anonymitet online."
 
 #. Label for the Multihop mode setting's option to never use the multihop
 #. feature.
@@ -3000,6 +3466,17 @@ msgctxt "wireguard-settings-view"
 msgid "This feature makes the WireGuard tunnel resistant to potential attacks from quantum computers."
 msgstr "Den här funktionen gör WireGuard-tunneln resistent mot potentiella attacker från kvantdatorer."
 
+#. Explanation for the symbol indicating automatic multihop.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "wireguard-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "Detta anges med <img></img>-symbolen."
+
+#. Explanation for the "When needed" option in the Multihop mode setting.
+msgctxt "wireguard-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server."
+msgstr "Appen kanske multihoppar automatiskt via en annan ingångsserver så att dina nuvarande inställningar fungerar samt för att undvika att anslutningen blockeras."
+
 msgctxt "wireguard-settings-view"
 msgid "UDP-over-TCP"
 msgstr "UDP över TCP"
@@ -3025,1142 +3502,4 @@ msgstr "Vid behov"
 msgctxt "wireguard-settings-view"
 msgid "Which TCP port the UDP-over-TCP obfuscation protocol should connect to on the VPN server."
 msgstr "Vilken TCP-port som UDP-över-TCP-obfuskeringsprotokoll bör ansluta till på VPN-servern."
-
-msgid "%1$d out of %2$d"
-msgstr "%1$d av %2$d"
-
-msgid "%1$s Back"
-msgstr "%1$s Tillbaka"
-
-msgid "%1$s more..."
-msgstr "%1$s till ..."
-
-msgid "%1$s was added to \"%2$s\""
-msgstr "%1$s har lagts till i \"%2$s\""
-
-msgid "%1$s was removed from \"%2$s\""
-msgstr "%1$s har tagits bort från \"%2$s\""
-
-msgid "%1$s, %2$s, %3$s"
-msgstr "%1$s, %2$s, %3$s"
-
-msgid "%s (Entry)"
-msgstr "%s (start)"
-
-msgid "%s (Exit)"
-msgstr "%s (slut)"
-
-msgid "%s (added)"
-msgstr "%s (har lagts till)"
-
-msgid "%s (removed)"
-msgstr "%s (har tagits bort)"
-
-msgid "%s is already selected as entry relay"
-msgstr "%s har redan valts som ingångsrelä"
-
-msgid "%s is already selected as exit relay"
-msgstr "%s har redan valts som utgångsrelä"
-
-msgid "%s is unavailable"
-msgstr "%s är inte tillgänglig"
-
-msgid "%s settings."
-msgstr "%s-inställningar."
-
-msgid "%s was added to your account."
-msgstr "%s har lagts till i ditt konto."
-
-msgid "(%d)"
-msgstr "(%d)"
-
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. Efter att du har klickat på \"Gå till VPN-inställningar\" nedan klickar du på kugghjulet bredvid namnet \"Mullvad VPN\"."
-
-msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
-msgstr "2. Om du vill aktivera Anslut automatiskt klickar du på växlingsknappen bredvid \"Alltid på-VPN\"."
-
-msgid "3. To enable Lockdown mode, click on the toggle next to \"Block connections without VPN\".<br /><br /><b>Warning: This setting blocks split apps and the Local Network Sharing feature.</b>"
-msgstr "3. Om du vill aktivera Låsningsläge klickar du på växlingsknappen bredvid \"Blockera anslutningar utan VPN\".<br /><br /><b>Varning! Den här inställningen blockerar delade appar och funktionen Lokal nätverksdelning.</b>"
-
-msgid "30 days was added to your account."
-msgstr "30 dagar har lagts till i ditt konto."
-
-msgid "90 days was added to your account."
-msgstr "90 dagar har lagts till i ditt konto."
-
-msgid "<b>Account recovery will not be possible.</b>"
-msgstr "<b>Det går inte att återställa kontot.</b>"
-
-msgid "<b>Always</b>\\nMultihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "<b>Alltid</b>\\nMultihopp är aktiverat. Din anslutning leds via en ingångsserver innan den går ut via den valda platsen."
-
-msgid "<b>Attention: DNS settings might not go into effect immediately.</b>"
-msgstr "<b>Obs! DNS-inställningarna kanske inte börjar gälla direkt.</b>"
-
-msgid "<b>Attention:</b> Local network sharing is not compatible with “Block connections without VPN”."
-msgstr "<b>Obs!</b> Lokal nätverksdelning är inte kompatibel med \"Blockera anslutningar utan VPN\"."
-
-msgid "<b>Attention:</b> Only some servers support the full port range."
-msgstr "<b>Obs!</b> Enbart några servrar har stöd för hela portintervallet."
-
-msgid "<b>Attention:</b> The app will close automatically and needs to be manually opened again after selecting a new icon and title. This will not impact your VPN connection."
-msgstr "<b>Obs!</b> Appen stängs automatiskt och måste öppnas igen manuellt efter att du väljer en ny ikon och titel. Detta påverkar inte din VPN-anslutning."
-
-msgid "<b>DNS content blockers</b>"
-msgstr "<b>DNS-innehållsblockerare</b>"
-
-msgid "<b>Never</b>\\nMultihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "<b>Aldrig</b>\\nMultihopp är inaktiverat. Din valda plats måste ha stöd för alla aktiva inställningar för att kunna upprätta en anslutning."
-
-msgid "<b>Please note that these methods do not improve performance, and may increase system utilization and battery consumption.</b>"
-msgstr "<b>Observera att dessa metoder inte förbättrar prestandan och kan komma att öka systemanvändningen och batteriförbrukningen.</b>"
-
-msgid "<b>Private IP ranges</b>"
-msgstr "<b>Privata IP-intervall</b>"
-
-msgid "<b>This action cannot be undone.</b>"
-msgstr "<b>Det går inte att ångra åtgärden.</b>"
-
-msgid "<b>This can impact your anonymity.</b> Avoid enabling this on public or untrusted networks, as your device may become visible to others."
-msgstr "<b>Det här kan påverka din anonymitet.</b> Undvik att aktivera det här på offentliga eller opålitliga nätverk eftersom din enhet kan bli synlig för andra."
-
-msgid "<b>Warning:</b>"
-msgstr "<b>Varning:</b>"
-
-msgid "<b>When needed</b>\\nNot all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
-msgstr "<b>Vid behov</b>\\nDet är inte alla våra platser/servrar som har stöd för varje funktion i appen. Om din valda plats/server inte har stöd för funktionerna du har aktiverat kommer appen automatiskt att multihoppa via en kompatibel server."
-
-msgid "<b>You will lose access to this account on all devices.</b>"
-msgstr "<b>Du förlorar åtkomsten till kontot på alla enheter.</b>"
-
-msgid "API reachable, adding method..."
-msgstr "API kan nås, lägger till metod ..."
-
-msgid "API unreachable, save method anyway?"
-msgstr "API kan inte nås, spara metod ändå?"
-
-msgid "Account credit expires in a few minutes"
-msgstr "Kontokrediten slutar gälla om några minuter"
-
-msgid "Account deleted"
-msgstr "Kontot har tagits bort"
-
-msgid "Account number must match"
-msgstr "Kontonumret måste stämma överens"
-
-msgid "Account recovery will not be possible."
-msgstr "Det går inte att återställa kontot."
-
-msgid "Account time reminders"
-msgstr "Påminnelser om kontotid"
-
-msgid "Add 30 days time (%s)"
-msgstr "Lägg till 30 dagar (%s)"
-
-msgid "Add 90 days time (%s)"
-msgstr "Lägg till 90 dagar (%s)"
-
-msgid "Add DNS server"
-msgstr "Lägg till DNS-server"
-
-msgid "Add locations"
-msgstr "Lägg till platser"
-
-msgid "Add time"
-msgstr "Lägg till tid"
-
-msgid "Add to list"
-msgstr "Lägg till i listan"
-
-msgid "Adding method..."
-msgstr "Lägger till metod ..."
-
-msgid "After updating a VPN app on Android 16, devices might end up in a state where VPN apps are no longer able to reach the internet."
-msgstr "När en VPN-app har uppdaterats på Android 16 kan enheterna hamna i ett tillstånd där VPN-apparna inte längre har åtkomst till internet."
-
-msgid "All"
-msgstr "Alla"
-
-msgid "All applications"
-msgstr "Alla applikationer"
-
-msgid "All overrides will be reset and servers IP addresses, in the Select location view, will go back to default."
-msgstr "Alla åsidosättningar återställs och servrarnas IP-adresser i vyn Välj plats återgår till standard."
-
-msgid "Always-on VPN assigned to %s"
-msgstr "Alltid på-VPN har tilldelats %s"
-
-msgid "Always-on VPN assigned to other VPN"
-msgstr "Alltid på-VPN har tilldelats en annan VPN"
-
-msgid "An additional server is used to match your settings for your selected location"
-msgstr "En extra server används för att anpassa inställningarna till din valda plats"
-
-msgid "An entry server is currently selected automatically when needed to ensure a working connection. To manually select an entry server, please switch multihop mode to “Always”."
-msgstr "En ingångsserver väljs för närvarande automatiskt om det behövs för att säkerställa en fungerande anslutning. Byt multihoppläget till \"Alltid\" om du vill välja en ingångsserver manuellt."
-
-msgid "Android 16 has a known issue. Please restart your device and try again. To learn more,"
-msgstr "Android 16 har ett känt fel. Starta om din enhet och försök igen. Om du vill veta mer"
-
-msgid "Any remaining time will be null and void."
-msgstr "All återstående tid blir ogiltig."
-
-msgid "App icon"
-msgstr "Appikon"
-
-msgid "Appearance"
-msgstr "Utseende"
-
-msgid "Applying changes..."
-msgstr "Tillämpar ändringar …"
-
-msgid "Are you sure you want to log <b>%s</b> out?"
-msgstr "Vill du verkligen logga ut <b>%s</b>?"
-
-msgid "At least one method needs to be enabled"
-msgstr "Minst en metod måste vara aktiverad"
-
-msgid "Attention: If \"Block connections without VPN\" is enabled, split apps will not have Internet. Always keep in mind that split tunneling is a privacy risk."
-msgstr "Obs! Om \"Blockera anslutningar utan VPN\" är aktiverat kommer inte delade appar att ha internet. Kom ihåg att det alltid finns en säkerhetsrisk med delade tunnlar."
-
-msgid "Attention: In this mode, filters are ignored for the additional server."
-msgstr "Obs! I det här läget ignoreras filtren för den extra servern."
-
-msgid "Attention: This will ignore filter settings for the server that is being used as an entry point."
-msgstr "Obs! Detta ignorerar filterinställningarna för servern som används som startpunkt."
-
-msgid "Attention: With the “Automatic” location, filters are ignored for the entry server."
-msgstr "Obs! Med platsen \"Automatisk\" ignoreras filtren för ingångsservern."
-
-msgid "Auto-connect & Lockdown mode"
-msgstr "Anslut automatiskt och Låsningsläge"
-
-msgid "Auto-connect is called Always-on VPN in the Android system settings and it makes sure you are constantly connected to the VPN tunnel and auto connects after restart."
-msgstr "Anslut automatiskt kallas Alltid på-VPN i Androids systeminställningar och ser till att du är ansluten till VPN-tunneln oavbrutet och ansluter automatiskt efter omstart."
-
-msgid "Automatic (%s)"
-msgstr "Automatisk (%s)"
-
-msgid "Automatically connect on device start-up."
-msgstr "Anslut automatiskt när enheten startas."
-
-msgid "Blocking internet (device offline)"
-msgstr "Blockerar internet (enheten är offline)"
-
-msgid "Blocking..."
-msgstr "Blockerar ..."
-
-msgid "Browser"
-msgstr "Webbläsare"
-
-msgid "By attaching your account token it links this report to your account, which helps us resolve your issue quicker. All reports are automatically deleted after a period of time."
-msgstr "Om du bifogar din kontotoken länkas den här rapporten till ditt konto, vilket hjälper oss att lösa problemet snabbare. Alla rapporter tas bort automatiskt efter ett tag."
-
-msgid "By checking this box I agree to the risks involved with deleting my account"
-msgstr "Genom att markera rutan godkänner jag riskerna med att ta bort mitt konto"
-
-msgid "Can’t connect?"
-msgstr "Kan du inte ansluta?"
-
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "Ändra titeln och ikonen för Mullvad VPN-appen på Android-enheten. Detta ändrar inte ikonen för Mullvad VPN-relaterade aviseringar."
-
-msgid "Change to “When needed”"
-msgstr "Ändra till \"Vid behov\""
-
-msgid "Clear input"
-msgstr "Rensa inmatning"
-
-msgid "Click here to read more"
-msgstr "Klicka här för att läsa mer"
-
-msgid "Collapse"
-msgstr "Dölj"
-
-msgid "Connect on device start-up"
-msgstr "Anslut när enheten startas"
-
-msgid "Connect to a different network"
-msgstr "Anslut till ett annat nätverk"
-
-msgid "Connecting..."
-msgstr "Ansluter ..."
-
-msgid "Contact support"
-msgstr "Kontakta supporten"
-
-msgid "Continue"
-msgstr "Fortsätt"
-
-msgid "Copied Mullvad account number to clipboard"
-msgstr "Kopierade Mullvad-kontonummer till urklipp"
-
-msgid "Copied logs to clipboard"
-msgstr "Loggarna har kopierats till urklipp"
-
-msgid "Copy"
-msgstr "Kopiera"
-
-msgid "Could not display remaining days."
-msgstr "Det gick inte att visa återstående dagar."
-
-msgid "Create new list"
-msgstr "Skapa ny lista"
-
-msgid "Critical error (your attention is required)"
-msgstr "Kritiskt fel (kräver din uppmärksamhet)"
-
-msgid "Current: %s"
-msgstr "Aktuell: %s"
-
-msgid "Custom DNS server addresses %1$s are invalid"
-msgstr "De anpassade DNS-serveradresserna %1$s är ogiltiga"
-
-msgid "DNS settings"
-msgstr "DNS-inställningar"
-
-msgid "DNS settings might not go into effect immediately."
-msgstr "DNS-inställningarna kanske inte börjar gälla direkt."
-
-msgid "Delete \"%s\"?"
-msgstr "Ta bort \"%s\"?"
-
-msgid "Delete account"
-msgstr "Ta bort konto"
-
-msgid "Delete method"
-msgstr "Radera metod"
-
-msgid "Delete method?"
-msgstr "Radera metod?"
-
-msgid "Deleting your account cannot be undone."
-msgstr "Det går inte att ångra borttagningen av kontot."
-
-msgid "Deleting your account:"
-msgstr "Om du tar bort kontot inträffar följande:"
-
-msgid "Direct"
-msgstr "Direkt"
-
-msgid "Disable all \"%s\" above to activate this setting."
-msgstr "Inaktivera alla \"%s\" ovan för att aktivera inställningen."
-
-msgid "Disable multihop"
-msgstr "Inaktivera multihopp"
-
-msgid "Discard"
-msgstr "Ignorera"
-
-msgid "Discard changes?"
-msgstr "Ignorera ändringarna?"
-
-msgid "Disconnected (No VPN permission)"
-msgstr "Frånkopplad (VPN-behörighet saknas)"
-
-msgid "Disconnecting..."
-msgstr "Kopplar från ..."
-
-msgid "Dismiss"
-msgstr "Ignorera"
-
-msgid "Edit custom lists"
-msgstr "Redigera anpassade listor"
-
-msgid "Edit list"
-msgstr "Redigera lista"
-
-msgid "Edit lists"
-msgstr "Redigera listor"
-
-msgid "Edit locations"
-msgstr "Redigera platser"
-
-msgid "Enable all & retry"
-msgstr "Aktivera alla och försök igen"
-
-msgid "Enable all access methods in the app"
-msgstr "Aktivera alla åtkomstmetoder i appen"
-
-msgid "Enable method"
-msgstr "Aktivera metod"
-
-msgid "Enable this for services such as file sharing, printing, media streaming, and device discovery to work while connected to the VPN."
-msgstr "Aktivera detta för att tjänster som fildelning, utskrifter, medieströmning och enhetsupptäckt ska fungera när du är ansluten till en VPN."
-
-msgid "Enter MTU"
-msgstr "Ange MTU"
-
-msgid "Enter account number digits"
-msgstr "Ange siffrorna i kontonumret"
-
-msgid "Enter an account number"
-msgstr "Ange ett kontonummer"
-
-msgid "Entry filter"
-msgstr "Ingångsfilter"
-
-msgid "Entry relay is the same as exit relay"
-msgstr "Ingångsrelä är samma som utgångsrelä"
-
-msgid "Excluded applications"
-msgstr "Exkluderade applikationer"
-
-msgid "Exit filter"
-msgstr "Utgångsfilter"
-
-msgid "Expand"
-msgstr "Visa"
-
-msgid "External link"
-msgstr "Extern länk"
-
-msgid "FAILED TO CONNECT"
-msgstr "DET GICK INTE ATT ANSLUTA"
-
-msgid "Failed to apply patch"
-msgstr "Konfigurationsfilen kunde inte tillämpas"
-
-msgid "Failed to delete account, please contact support"
-msgstr "Det går inte att ta bort kontot, kontakta supporten"
-
-msgid "Failed to load products, please try again"
-msgstr "Det gick inte att läsa in produkterna, försök igen"
-
-msgid "Failed to set to current - API not reachable"
-msgstr "Kan inte ställas in som aktuell – API kan inte nås"
-
-msgid "Failed to set to current - Unknown reason"
-msgstr "Kan inte ställas in som aktuell – Okänd anledning"
-
-msgid "File"
-msgstr "Fil"
-
-msgid "Filters are overridden when using an automatic location"
-msgstr "Filtren åsidosätts när du använder en automatisk plats"
-
-msgid "Filters can now be set separately for entry and exit locations."
-msgstr "Det går nu att ange separata filter för ingångs- och utgångsplatserna."
-
-msgid "For details, please see our %s."
-msgstr "Du hittar mer information i vår %s."
-
-msgid "For the VPN to connect automatically on device startup, the app must have VPN permissions. You can grant these by clicking “Connect” in the map view and selecting “OK” if prompted. Additionally, ensure the app is installed on the internal storage by checking the storage information in the app details in system settings."
-msgstr "För att VPN ska anslutas automatiskt när enheten startas måste appen ha VPN-behörighet. Du kan bevilja dessa genom att klicka på \"Anslut\" i kartvisningen och välja \"OK\" om du uppmanas till det. Dessutom ska du säkerställa att appen har installerats på det interna lagringsutrymmet genom att kontrollera lagringsinformationen i appinformationen i systeminställningarna."
-
-msgid "Generating..."
-msgstr "Genererar ..."
-
-msgid "Go to VPN settings"
-msgstr "Gå till VPN-inställningar"
-
-msgid "Going to login will unblock the internet on this device."
-msgstr "Om du loggar in tas blockering av internet bort på den här enheten."
-
-msgid "Google Play payment pending"
-msgstr "Google Play-betalning väntar"
-
-msgid "Google Play payment pending, this might take some time"
-msgstr "Det gick inte att behandla Google Play-betalningen, det kan ta en stund"
-
-msgid "Google Play payment verification failed"
-msgstr "Det gick inte att bekräfta Google Pay-betalningen"
-
-msgid "Google Play unavailable"
-msgstr "Google Play är inte tillgängligt"
-
-msgid "How it works"
-msgstr "Så fungerar det"
-
-msgid "IPv4 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv4 är inte tillgängligt, prova att ändra inställningen \"Enhetens IP-version\"."
-
-msgid "IPv6 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv6 är inte tillgängligt, prova att ändra inställningen \"Enhetens IP-version\"."
-
-msgid "Icon and title"
-msgstr "Ikon och titel"
-
-msgid "If the icon and title is still not changed after the app has closed, please try restarting the device."
-msgstr "Om ikonen och titeln fortfarande inte ändras efter att appen har stängts, kan du prova att starta om enheten."
-
-msgid "If these steps don’t work, please send an email to support using the button below. It will automatically attach the logs which have been anonymized."
-msgstr "Om dessa steg inte fungerar kan du skicka ett e-postmeddelande till supporten via knappen nedan. Detta bifogar automatisk loggarna som har anonymiserats."
-
-msgid "If you have any issues"
-msgstr "Om du har några problem"
-
-msgid "Import new overrides by"
-msgstr "Importera nya åsidosättningar med"
-
-msgid "Import successful, overrides active"
-msgstr "Har importerats, åsidosättningar aktiva"
-
-msgid "Importing new overrides might replace some previously imported overrides."
-msgstr "Om du importerar nya åsidosättningar kan tidigare importerade åsidosättningar ersättas."
-
-msgid "In-app products unavailable, please make sure you have the latest version of Google Play."
-msgstr "Produkterna i appen är inte tillgängliga. Se till att du har den senaste versionen av Google Play."
-
-msgid "Include my account token for faster help with payment or account related issues"
-msgstr "Inkludera min kontotoken för snabbare hjälp med betalnings- eller kontoproblem"
-
-msgid "Info"
-msgstr "Info"
-
-msgid "Internet"
-msgstr "Internet"
-
-msgid "Invalid IP address"
-msgstr "Ogiltig IP-adress"
-
-msgid "Invalid IPv6 config, please try to change the VPN settings."
-msgstr "Ogiltig IPv6-konfiguration. Prova att ändra VPN-inställningarna."
-
-msgid "Invalid MTU value"
-msgstr "Ogiltigt MTU-värde"
-
-msgid "Invalid or missing value \"%1$s\""
-msgstr "Värdet \"%1$s\" är ogiltigt eller saknas"
-
-msgid "It does this by performing an extra key exchange using a quantum safe algorithm and mixing the result into WireGuard’s regular encryption. This extra step uses approximately 500 kiB of traffic every time a new tunnel is established."
-msgstr "Den gör det genom att göra ett extra nyckelutbyte med en kvantsäker algoritm och kombinera resultatet med WireGuards vanliga kryptering. Det här extra steget använder ungefär 500 KiB i trafik varje gång en ny tunnel upprättas."
-
-msgid "Less than a day left on this account"
-msgstr "Mindre än en dag kvar på kontot"
-
-msgid "Lets you select apps that should access the Internet directly without going through the VPN tunnel."
-msgstr "Låter dig välja appar som ska ge dig direktåtkomst till internet utan att gå igenom VPN-tunneln."
-
-msgid "List name"
-msgstr "Listnamn"
-
-msgid "Loading products"
-msgstr "Läser in produkter"
-
-msgid "Locations"
-msgstr "Platser"
-
-msgid "Locations were changed for \"%s\""
-msgstr "Platserna har ändrats för \"%s\""
-
-msgid "Log in"
-msgstr "Logga in"
-
-msgid "Makes sure the device is always on the VPN tunnel."
-msgstr "Ser till att enheten alltid är i VPN-tunneln."
-
-msgid "Migrated settings"
-msgstr "Migrerade inställningar"
-
-msgid "More actions"
-msgstr "Fler åtgärder"
-
-msgid "Mullvad services unavailable"
-msgstr "Mullvad-tjänster är inte tillgängliga"
-
-msgid "Multihop entry set to “Automatic”"
-msgstr "Inställningen för multihopp är \"Automatisk\""
-
-msgid "Multihop is disabled"
-msgstr "Multihopp är inaktiverat"
-
-msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "Multihopp är inaktiverat. Din valda plats måste ha stöd för alla aktiva inställningar för att kunna upprätta en anslutning."
-
-msgid "Multihop is enabled"
-msgstr "Multihopp är aktiverat"
-
-msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "Multihopp är aktiverat. Din anslutning leds via en ingångsserver innan den går ut via den valda platsen."
-
-msgid "Multihop is now split into three modes: When needed, Always, and Never.\\nThis gives you more flexibility with your connection preferences."
-msgstr "Multihopp är nu uppdelat i tre lägen: Vid behov, Alltid och Aldrig.\\nDetta ger dig mer flexibilitet i anslutningsinställningarna."
-
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online. Multihop has three different modes to choose between:\\nWhen needed, Always, and Never."
-msgstr "Multihopp leder din trafik in till en WireGuard-server och ut ur en annan, vilket gör det svårare att spåra den. Det leder till längre fördröjning men förbättrar anonymiteten på internet. Multihopp har tre olika valbara lägen:\\nVid behov, Alltid och Aldrig."
-
-msgid "Multihop when needed"
-msgstr "Multihopp vid behov"
-
-msgid "Name is already taken."
-msgstr "Namnet används redan."
-
-msgid "Name was changed to %s"
-msgstr "Namnet har ändrats till %s"
-
-msgid "Navigate"
-msgstr "Navigera"
-
-msgid "New multihop modes"
-msgstr "Nya multihopplägen"
-
-msgid "Next %1$s"
-msgstr "Nästa %1$s"
-
-msgid "No Android app store installed, could not open link"
-msgstr "Ingen Android-appbutik är installerad, det gick inte att öppna länken"
-
-msgid "No browser app installed, could not open link"
-msgstr "Ingen webbläsarapp är installerad, det gick inte att öppna länken"
-
-msgid "No changelog was added for this version"
-msgstr "Ingen ändringslogg har lagts till för versionen"
-
-msgid "No custom lists available"
-msgstr "Inga anpassade listor är tillgängliga"
-
-msgid "No email app available on the device"
-msgstr "Ingen e-postapp finns tillgänglig på enheten"
-
-msgid "No entry server match your settings, try changing server or other settings."
-msgstr "Ingen startserver matchar dina inställningar. Försök att byta server eller med andra inställningar."
-
-msgid "No exit server match your settings, try changing server or other settings."
-msgstr "Ingen slutserver matchar dina inställningar. Försök att byta server eller med andra inställningar."
-
-msgid "No internet connection"
-msgstr "Ingen internetanslutning"
-
-msgid "No matching servers found."
-msgstr "Inga överensstämmande servrar hittades."
-
-msgid "No result for \"%s\", please try a different search"
-msgstr "Inga resultat hittades för \"%s\", försök med en annan sökning"
-
-msgid "Not found"
-msgstr "Hittades inte"
-
-msgid "Notes"
-msgstr "Anteckningar"
-
-msgid "Notification settings"
-msgstr "Aviseringsinställningar"
-
-msgid "Open app details"
-msgstr "Öppna appinformation"
-
-msgid "Overrides active"
-msgstr "Åsidosättningar aktiva"
-
-msgid "Overrides cleared"
-msgstr "Åsidosättningar rensade"
-
-msgid "Overrides inactive"
-msgstr "Åsidosättningar inaktiva"
-
-msgid "Password (optional)"
-msgstr "Lösenord (valfritt)"
-
-msgid "Paste or write overrides to be imported"
-msgstr "Klistra in eller skriv åsidosättningar som ska importeras"
-
-msgid "Patch not matching specification"
-msgstr "Korrigering överensstämmer inte med specifikationen"
-
-msgid "Picks a suitable location based on your exit location, this is based on a number of different factors such as distance, provider, and server load."
-msgstr "Väljer en lämplig plats baserat på din utgångsplats. Detta baseras på olika faktorer som avstånd, leverantör och serverbelastning."
-
-msgid "Please enter a message"
-msgstr "Ange ett meddelande"
-
-msgid "Please enter a name"
-msgstr "Ange ett namn"
-
-msgid "Please enter a port"
-msgstr "Ange en port"
-
-msgid "Please enter a valid IPv4 or IPv6 address"
-msgstr "Ange en giltig IPv4- eller IPv6-adress"
-
-msgid "Please enter a valid remote server port"
-msgstr "Ange en giltig fjärrserverport"
-
-msgid "Please enter a value"
-msgstr "Ange ett värde"
-
-msgid "Please enter an IP address"
-msgstr "Ange en IP-adress"
-
-msgid "Please enter an IP override text"
-msgstr "Ange text för IP-åsidosättning"
-
-msgid "Please press connect to request VPN permission"
-msgstr "Tryck på anslut för att begära VPN-behörighet"
-
-msgid "Please remove a device before continuing logging in"
-msgstr "Ta bort en enhet innan du fortsätter med inloggningen"
-
-msgid "Please restart your device and try connecting again. If this does not work, please write an email to %s in Swedish or English."
-msgstr "Starta om enheten och försök att ansluta igen. Om det inte fungerar kan du skicka ett e-postmeddelande till %s på svenska eller engelska."
-
-msgid "Please try changing your filters."
-msgstr "Prova att ändra dina filter."
-
-msgid "Port is out of range"
-msgstr "Porten är utanför intervallet"
-
-msgid "Prevents the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
-msgstr "Förhindrar att enheten kontaktar vissa domäner eller webbplatser som är kända för att sprida annonser, skadlig kod, spårare med mera."
-
-msgid "Privacy policy"
-msgstr "Sekretesspolicy"
-
-msgid "Read more"
-msgstr "Läs mer"
-
-msgid "Recents disabled and history cleared"
-msgstr "Senaste har inaktiverats och historiken har rensats"
-
-msgid "Recursion limit"
-msgstr "Rekursionsgräns"
-
-msgid "Refunds will not be possible."
-msgstr "Det går inte att få återbetalningar."
-
-msgid "Remove %s?"
-msgstr "Ta bort %s?"
-
-msgid "Remove custom port"
-msgstr "Ta bort anpassad port"
-
-msgid "Reset"
-msgstr "Återställ"
-
-msgid "Reset all overrides"
-msgstr "Återställ alla åsidosättningar"
-
-msgid "Reset overrides"
-msgstr "Återställ åsidosättningar"
-
-msgid "Reset to default"
-msgstr "Återställ till standard"
-
-msgid "Resolve connection issues"
-msgstr "Lös anslutningsproblem"
-
-msgid "Restart your device"
-msgstr "Starta om enheten"
-
-msgid "Search"
-msgstr "Sök"
-
-msgid "Send email"
-msgstr "Skicka e-post"
-
-msgid "Separate filters"
-msgstr "Separata filter"
-
-msgid "Set WireGuard MTU value. Valid range: %1$d - %2$d."
-msgstr "Ange WireGuard MTU-värde. Giltigt intervall: %1$d–%2$d."
-
-msgid "Set as multihop entry"
-msgstr "Ange som första multihopp"
-
-msgid "Set as multihop entry (incompatible)"
-msgstr "Ange som första multihopp (inte kompatibelt)"
-
-msgid "Set as multihop exit"
-msgstr "Ange som sista multihopp"
-
-msgid "Set as multihop exit (incompatible)"
-msgstr "Ange som sista multihopp (inte kompatibelt)"
-
-msgid "Set entry to “Automatic”"
-msgstr "Ange ingång som \"Automatisk\""
-
-msgid "Set multihop to “Always”"
-msgstr "Ställ in multihopp som \"Alltid\""
-
-msgid "Set port"
-msgstr "Ställ in port"
-
-msgid "Settings Migrated"
-msgstr "Inställningarna har migrerats"
-
-msgid "Share…"
-msgstr "Dela …"
-
-msgid "Show location in notification"
-msgstr "Visa platsen i aviseringarna"
-
-msgid "Show system apps"
-msgstr "Visa systemappar"
-
-msgid "Shows current VPN tunnel status"
-msgstr "Visar nuvarande status för VPN-tunnel"
-
-msgid "Shows reminders when the account time is about to expire"
-msgstr "Visar påminnelser när kontots tidsgräns uppnås"
-
-msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
-msgstr "Vissa av inställningarna har migrerats. Gå igenom ändringarna och lös eventuella problem."
-
-msgid "Some of your settings have been migrated, please review the changes."
-msgstr "Vissa av inställningarna har migrerats. Gå igenom ändringarna."
-
-msgid "Something went wrong while verifying your purchase. Please contact support."
-msgstr "Något gick fel när ditt köp skulle bekräftas. Kontakta supporten."
-
-msgid "Submit"
-msgstr "Skicka"
-
-msgid "Suggested action"
-msgstr "Föreslagen åtgärd"
-
-msgid "Suggested multihop entry"
-msgstr "Föreslagen multihoppingång"
-
-msgid "System network settings"
-msgstr "Systemets nätverksinställningar"
-
-msgid "TCP"
-msgstr "TCP"
-
-msgid "Test method"
-msgstr "Testa metod"
-
-msgid "Testing %s..."
-msgstr "Testar %s ..."
-
-msgid "Text"
-msgstr "Text"
-
-msgid "Thanks for being part of our community.\\nPrivacy is for the people!"
-msgstr "Tack för att du är en del av vår community.\\nFör ett fritt internet!"
-
-msgid "The Auto-connect and Lockdown mode settings can be found in the Android system settings, follow this guide to enable one or both."
-msgstr "Inställningar för Anslut automatiskt och Låsningsläge finns i Androids systeminställningar. Följ guiden för att aktivera en av dem eller båda."
-
-msgid "The DAITA sub-setting “Direct only” has been removed and simplified to avoid blocking connections. Instead, with DAITA enabled, you make this option with the multihop setting."
-msgstr "Det underställda DAITA-alternativet \"Endast direkt\" har tagits bort och förenklats för att undvika att anslutningarna blockeras. När DAITA är aktiverat kan du istället välja det här alternativet med multihoppinställningen."
-
-msgid "The IPv6 DNS server will not work unless you enable \"IPv6\" under VPN settings."
-msgstr "IPv6 DNS-servern fungerar inte om du inte aktiverar \"IPv6\" under VPN-inställningar."
-
-msgid "The Lockdown mode is called \"Block connections without VPN\" in the Android system settings. It helps minimize leaks, however it has some known limitations which you can read more about"
-msgstr "Låsningsläget kallas \"Blockera anslutningar utan VPN\" i systeminställningarna på Android. Det minimerar läckor men det finns några kända begränsningar som du kan läsa mer om"
-
-msgid "The \"Current\" method represent which method the app is using to reach the API."
-msgstr "\"Aktuell\" metod representerar vilken metod appen använder för att nå API."
-
-msgid "The app allows local multicast and broadcast network traffic, as well as traffic to and from private IP ranges, to bypass the VPN tunnel."
-msgstr "Appen tillåter lokal multisändning och sändning av nätverkstrafik samt trafik till och från privata IP-intervall för att kringgå VPN-tunneln."
-
-msgid "The app is blocking internet, please disconnect first"
-msgstr "Appen blockerar internet, koppla först från anslutningen"
-
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "Appen kunde inte skapa ett konto eftersom det inte gick att nå Mullvad API."
-
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "Appen kunde inte logga in eftersom det inte gick att nå Mullvad API."
-
-msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
-msgstr "Appen använder bara multihopp om den inte kan ansluta till din valda plats. Det kan inträffa om servern på den platsen inte har stöd för funktionerna som du har aktiverat. I så fall leder appen automatiskt trafiken via en server som har stöd för dessa funktioner innan du når din valda plats."
-
-msgid "The local DNS server will not work unless you enable \"Local Network Sharing\" under VPN settings."
-msgstr "Den lokala DNS-servern fungerar inte om du inte aktiverar \"Lokal nätverksdelning\" under VPN-inställningar."
-
-msgid "The multihop mode “Always” now features an “Automatic” location for the entry server selection."
-msgstr "Multihoppläget \"Alltid\" har nu en \"Automatisk\" plats för val av ingångsserver."
-
-msgid "The selected %s port is not supported, please change it under"
-msgstr "Den valda %s-porten stöds inte, ändra den i"
-
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "Dessa metoder kan vara användbara i situationer där du blockeras från att nå Mullvad. När \"Automatiskt\" är valt försöker appen med alla metoder tills en fungerar."
-
-msgid "This address has already been entered."
-msgstr "Adressen har redan angetts."
-
-msgid "This ensures your connection does not get blocked due to incompatible settings."
-msgstr "Det säkerställer att din anslutning inte blockeras på grund av inkompatibla inställningar."
-
-msgid "This field is required"
-msgstr "Fältet är obligatoriskt"
-
-msgid "This impacts your anonymity"
-msgstr "Detta påverkar din anonymitet"
-
-msgid "This is already set as current"
-msgstr "Den har redan ställts in som aktuell"
-
-msgid "This might be due to censorship or network issues. Please try to:"
-msgstr "Det kan bero på censur- eller nätverksfel. Försök att:"
-
-msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
-msgstr "Det här läget ger appen möjlighet att vid behov automatiskt multihoppa via en extra server för att säkerställa att dina nuvarande inställningar fungerar med din valda plats."
-
-msgid "This will be indicated by the %1$s symbol."
-msgstr "Detta anges med symbolen %1$s."
-
-msgid "Time added"
-msgstr "Tid har lagts till"
-
-msgid "To add locations to a list, press the pen or long press on a country, city, or server."
-msgstr "Om du vill lägga till platser i en lista kan du trycka på pennan eller trycka länge på ett land, en stad eller en server."
-
-msgid "To avoid getting blocked, we recommend that you set your multihop mode to “When needed”."
-msgstr "För att undvika att blockeras rekommenderar vi att du ställer in multihoppläget \"Vid behov\"."
-
-msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to “Automatic”."
-msgstr "För att undvika att ändra ingångsservern manuellt rekommenderar vi att du ställer in ingångsservern för multihopp som \"Automatisk\"."
-
-msgid "To create a custom list press the \"+\""
-msgstr "Om du vill skapa en anpassad lista trycker du på \"+\""
-
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "Ange kontonumret nedan om du vill ta bort ditt Mullvad VPN-konto."
-
-msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
-msgstr "Appen kanske multihoppar automatiskt via en annan ingångsserver för att garantera att dina nuvarande inställningar fungerar samt för att undvika att anslutningen blockeras.\\nDetta anges av symbolen %1$s."
-
-msgid "Toggle VPN"
-msgstr "Växla VPN"
-
-msgid "Too many attempts, please try again later"
-msgstr "För många försök, försök igen senare"
-
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "Stäng av Privat DNS i %s eftersom det kan störa Mullvads DNS-inställningar."
-
-msgid "UDP"
-msgstr "UDP"
-
-msgid "Unable to apply firewall rules. Please troubleshoot or send a problem report."
-msgstr "Det går inte att tillämpa brandväggsregler. Felsök eller skicka en problemrapport."
-
-msgid "Unable to open the VPN permission dialog, please check your OS configuration"
-msgstr "Det går inte att öppna dialogrutan för VPN-behörighet, kontrollera anslutningen"
-
-msgid "Unable to parse patch"
-msgstr "Det går inte att parsa korrigering"
-
-msgid "Unable to reach API"
-msgstr "Det går inte att nå API"
-
-msgid "Unable to reach API, %s"
-msgstr "Det går inte att nå API, %s"
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "Det går inte att starta tunnelanslutning. Inaktivera Alltid på-VPN innan du använder Mullvad VPN."
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "Det går inte att starta tunnelanslutning. Inaktivera Alltid på-VPN för <b>%s</b> innan du använder Mullvad VPN."
-
-msgid "Unable to verify account number, please contact support"
-msgstr "Det går inte att verifiera kontonumret, kontakta supporten"
-
-msgid "Unable to verify purchase"
-msgstr "Det gick inte att bekräfta köpet"
-
-msgid "Unavailable"
-msgstr "Inte tillgänglig"
-
-msgid "Undo"
-msgstr "Ångra"
-
-msgid "Unknown or prohibited key \"%1$s\""
-msgstr "Okänd eller förbjuden nyckel \"%1$s\""
-
-msgid "Update DNS server"
-msgstr "Uppdatera DNS-server"
-
-msgid "Update list name"
-msgstr "Uppdatera listnamn"
-
-msgid "Update server list"
-msgstr "Uppdatera serverlistan"
-
-msgid "Updating server list in the background..."
-msgstr "Uppdaterar serverlistan i bakgrunden ..."
-
-msgid "Use method"
-msgstr "Använd metod"
-
-msgid "VPN Settings not available on device"
-msgstr "VPN-inställningarna är inte tillgängliga på enheten"
-
-msgid "VPN permission error"
-msgstr "Behörighetsfel med VPN"
-
-msgid "VPN permission was denied"
-msgstr "VPN-behörighet har nekats"
-
-msgid "VPN permission was denied or another app has \"Always-on VPN\" enabled"
-msgstr "VPN-behörighet avvisades eller så har en annan app aktiverat \"Alltid på-VPN\""
-
-msgid "VPN tunnel status"
-msgstr "VPN-tunnelstatus"
-
-msgid "Valid range for all servers: %s"
-msgstr "Giltigt intervall för alla servrar: %s"
-
-msgid "Value: %s"
-msgstr "Värde: %s"
-
-msgid "Verifying API method..."
-msgstr "Verifierar API-metod ..."
-
-msgid "Verifying purchase"
-msgstr "Verifierar köp"
-
-msgid "Verifying purchase..."
-msgstr "Verifierar köp ..."
-
-msgid "Verifying voucher…"
-msgstr "Verifierar kupong …"
-
-msgid "Voucher code is too short"
-msgstr "Kupongkoden är för kort"
-
-msgid "Warning"
-msgstr "Varning"
-
-msgid "We are still verifying your purchase, this might take some time. Your time will be added if the verification is successful."
-msgstr "Vi verifierar fortfarande ditt köp och det kan ta en stund. Din tid läggs till om verifieringen slutförs."
-
-msgid "We couldn’t verify your latest purchase. Please check your internet connection and try again. If the issue persists, please contact support."
-msgstr "Vi kunde inte bekräfta ditt senaste köp. Kontrollera internetanslutningen och försök igen. Kontakta supporten om problemet kvarstår."
-
-msgid "We couldn’t verify your purchase. Please check your internet connection and try again."
-msgstr "Vi kunde inte bekräfta ditt köp. Kontrollera internetanslutningen och försök igen."
-
-msgid "We were unable to start the payment process, please make sure you have the latest version of Google Play."
-msgstr "Vi kunde inte starta betalningsprocessen. Se till att du har den senaste versionen av Google Play."
-
-msgid "We were unable to start the payment process, please try again later."
-msgstr "Vi kunde inte starta betalningsprocessen, försök igen senare."
-
-msgid "Weather"
-msgstr "Väder"
-
-msgid "Welcome, this device is now called <b>%s</b>."
-msgstr "Välkommen. Den här enheten har fått namnet <b>%s</b>."
-
-msgid "When multihop is set to “Always” or “Never” you must manually select a DAITA server."
-msgstr "När multihopp är inställt på \"Alltid\" eller \"Aldrig\" måste du välja DAITA-server manuellt."
-
-msgid "When multihop is set to “When needed” the app might use an additional server to make sure you connect to your selected location using DAITA."
-msgstr "När multihopp är inställt på \"Vid behov\" kan appen använda en extra server för att se till att du ansluter till din valda plats via DAITA."
-
-msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
-msgstr "När det är valt väljer appen automatiskt en slumpmässig server och prioriterar dem som är närmare utgångsplatsen för bättre prestanda."
-
-msgid "WireGuard port"
-msgstr "WireGuard-port"
-
-msgid "Yes, log out device"
-msgstr "Ja, logga ut enheten"
-
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "Du är på väg att ta bort Mullvad VPN-kontot."
-
-msgid "You can add more time via the account view or website to continue using the VPN."
-msgstr "Du kan lägga till mer tid via kontovyn eller webbplatsen för att fortsätta använda VPN."
-
-msgid "You can add more time via the account view to continue using the VPN."
-msgstr "Du kan lägga till mer tid via kontovyn för att fortsätta använda VPN."
-
-msgid "You can either use our built-in content blockers or use a custom DNS server. This might cause issues on certain websites, services, and apps."
-msgstr "Du kan antingen använda våra inbyggda innehållsblockerare eller en anpassad DNS-server. Det kan leda till problem på vissa webbplatser, tjänster och appar."
-
-msgid "You will lose access to this account on all devices."
-msgstr "Du förlorar åtkomsten till kontot på alla enheter."
-
-msgid "You will lose your remaining"
-msgstr "Du förlorar dina återstående"
-
-msgid "Your current filters were applied to both entry and exit locations."
-msgstr "Dina nuvarande filter har använts på både ingångs- och utgångsplatserna."
-
-msgid "Your device"
-msgstr "Din enhet"
-
-msgid "Your device (%s)"
-msgstr "Din enhet (%s)"
-
-msgid "Your latest purchase is still being verified. Logging in to another account will cause the verification to fail. Do you still want to log out?"
-msgstr "Ditt senaste köp bekräftas fortfarande. Om du loggar in på ett annat konto kommer bekräftelsen att misslyckas. Vill du fortfarande logga ut?"
-
-msgid "Your multihop setting was migrated from “Off” to “Always”"
-msgstr "Din multihoppinställning har migrerats från \"Av\" till \"Alltid\""
-
-msgid "Your multihop setting was migrated from “Off” to “Never”"
-msgstr "Din multihoppinställning har migrerats från \"Av\" till \"Aldrig\""
-
-msgid "Your multihop setting was migrated from “Off” to “When needed”"
-msgstr "Din multihoppinställning har migrerats från \"Av\" till \"Vid behov\""
-
-msgid "Your multihop setting was migrated from “On” to “Always”"
-msgstr "Din multihoppinställning har migrerats från \"På\" till \"Alltid\""
-
-msgid "\"%s\" was created"
-msgstr "\"%s\" har skapats"
-
-msgid "\"%s\" was deleted"
-msgstr "\"%s\" har tagits bort"
-
-msgid "click here"
-msgstr "klicka här"
-
-msgid "here"
-msgstr "här"
-
-msgid "less than one day"
-msgstr "mindre än en dag"
-
-msgid "privacy policy"
-msgstr "integritetspolicy"
-
-msgid "read more here"
-msgstr "läs mer här"
-
-msgid "via %1$s, %2$s"
-msgstr "via %1$s, %2$s"
-
-msgid "“Direct Only” removed"
-msgstr "\"Endast direkt\" har tagits bort"
-
-msgid "%d day"
-msgid_plural "%d days"
-msgstr[0] "%d dag"
-msgstr[1] "%d dagar"
-
-msgid "%d location"
-msgid_plural "%d locations"
-msgstr[0] "%d plats"
-msgstr[1] "%d platser"
-
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] "%d månad"
-msgstr[1] "%d månader"
-
-msgid "1 day left on this account"
-msgid_plural "%d days left on this account"
-msgstr[0] "1 dag kvar på kontot"
-msgstr[1] "%d dagar kvar på kontot"
-
-msgid "1 year left on this account"
-msgid_plural "%d years left on this account"
-msgstr[0] "1 år kvar på kontot"
-msgstr[1] "%d år kvar på kontot"
-
-msgid "Account credit expires in a day"
-msgid_plural "Account credit expires in %d days"
-msgstr[0] "Kontokrediten slutar gälla om en dag"
-msgstr[1] "Kontokrediten slutar gälla om %d dagar"
-
-msgid "Account credit expires in an hour"
-msgid_plural "Account credit expires in %d hours"
-msgstr[0] "Kontokrediten slutar gälla om en timme"
-msgstr[1] "Kontokrediten slutar gälla om %d timmar"
-
-msgid "You will lose your remaining day."
-msgid_plural "You will lose your remaining %d days."
-msgstr[0] "Du förlorar din återstående dag."
-msgstr[1] "Du förlorar dina återstående %d dagar."
 

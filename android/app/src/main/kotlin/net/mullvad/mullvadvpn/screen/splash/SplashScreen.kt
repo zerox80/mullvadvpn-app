@@ -17,17 +17,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import net.mullvad.mullvadvpn.R
 import net.mullvad.mullvadvpn.core.Navigator
 import net.mullvad.mullvadvpn.feature.home.api.ConnectNavKey
 import net.mullvad.mullvadvpn.feature.home.api.DeviceRevokedNavKey
 import net.mullvad.mullvadvpn.feature.home.api.OutOfTimeNavKey
+import net.mullvad.mullvadvpn.feature.home.api.WelcomeNavKey
 import net.mullvad.mullvadvpn.feature.login.api.LoginNavKey
+import net.mullvad.mullvadvpn.feature.onboarding.api.OnboardingNavKey
+import net.mullvad.mullvadvpn.feature.onboarding.api.OnboardingPart2NavKey
 import net.mullvad.mullvadvpn.lib.common.compose.CollectSideEffectWithLifecycle
 import net.mullvad.mullvadvpn.lib.ui.component.ScaffoldWithTopBar
 import net.mullvad.mullvadvpn.lib.ui.theme.AppTheme
 import net.mullvad.mullvadvpn.lib.ui.theme.Dimens
-import org.koin.androidx.compose.koinViewModel
 
 @Preview
 @Composable
@@ -38,7 +41,7 @@ private fun PreviewLoadingScreen() {
 // Set this as the start destination of the default nav graph
 @Composable
 fun Splash(navigator: Navigator) {
-    val viewModel: SplashViewModel = koinViewModel()
+    val viewModel: SplashViewModel = metroViewModel()
 
     // We use CollectSideEffectWithLifecycle to re-evaluate the splash decision if the user
     // navigates away from the app to the resume before we leave the splash screen
@@ -52,6 +55,17 @@ fun Splash(navigator: Navigator) {
                 navigator.navigate(DeviceRevokedNavKey, clearBackStack = true)
             SplashUiSideEffect.NavigateToOutOfTime ->
                 navigator.navigate(OutOfTimeNavKey, clearBackStack = true)
+            SplashUiSideEffect.NavigateToWelcome ->
+                navigator.navigate(
+                    WelcomeNavKey(showPasswordManager = false),
+                    clearBackStack = true,
+                )
+            is SplashUiSideEffect.NavigateToOnboardingPart1 -> {
+                navigator.navigate(OnboardingNavKey(it.step), clearBackStack = true)
+            }
+            SplashUiSideEffect.NavigateToOnboardingPart2 -> {
+                navigator.navigate(ConnectNavKey, OnboardingPart2NavKey, clearBackStack = true)
+            }
         }
     }
 
@@ -83,12 +97,12 @@ fun SplashScreen() {
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.launch_logo),
-                        contentDescription = "",
+                        contentDescription = null,
                         modifier = Modifier.size(Dimens.splashLogoSize),
                     )
                     Image(
                         painter = painterResource(id = R.drawable.logo_text),
-                        contentDescription = "",
+                        contentDescription = null,
                         alpha = 0.6f,
                         modifier =
                             Modifier.padding(top = Dimens.mediumPadding)

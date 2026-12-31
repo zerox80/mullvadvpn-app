@@ -3,12 +3,16 @@ package net.mullvad.mullvadvpn.feature.dns.impl
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import java.net.Inet6Address
 import java.net.InetAddress
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
@@ -22,6 +26,8 @@ import net.mullvad.mullvadvpn.lib.common.constant.VIEW_MODEL_STOP_TIMEOUT
 import net.mullvad.mullvadvpn.lib.common.util.contentBlockersSettings
 import net.mullvad.mullvadvpn.lib.common.util.customDnsAddresses
 import net.mullvad.mullvadvpn.lib.common.util.isCustomDnsEnabled
+import net.mullvad.mullvadvpn.lib.di.IoDispatcher
+import net.mullvad.mullvadvpn.lib.di.UiScope
 import net.mullvad.mullvadvpn.lib.model.DefaultDnsOptions
 import net.mullvad.mullvadvpn.lib.model.DnsState
 import net.mullvad.mullvadvpn.lib.repository.SettingsRepository
@@ -48,10 +54,11 @@ sealed interface DnsSettingsSideEffect {
 }
 
 @Suppress("TooManyFunctions")
+@AssistedInject
 class DnsSettingsViewModel(
-    isModal: Boolean,
+    @Assisted isModal: Boolean,
     private val settingsRepository: SettingsRepository,
-    private val dispatcher: CoroutineDispatcher,
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val _uiSideEffect = Channel<DnsSettingsSideEffect>()
     val uiSideEffect = _uiSideEffect.receiveAsFlow()
@@ -137,16 +144,8 @@ class DnsSettingsViewModel(
         _uiSideEffect.send(DnsSettingsSideEffect.ShowToast.GenericError)
     }
 
-    fun onCustomDnsDialogSuccess() = viewModelScope.launch {
-        // This is to fix an ui issue where the switch gets stuck due to animations starting at the
-        // same time. This is likely to be fixed in the next stable version of material 3.
-        // Reverting this hack is tracked here: DROID-2734
-        delay(SHORT_DELAY)
-        settingsRepository.setDnsState(DnsState.Custom).onLeft { showGenericErrorToast() }
-    }
-
     private fun updateContentBlockersAndNotify(update: (DefaultDnsOptions) -> DefaultDnsOptions) =
-        viewModelScope.launch(dispatcher) {
+        viewModelScope.launch(ioDispatcher) {
             settingsRepository.updateContentBlockers(update).onLeft {
                 Logger.e("Failed to update content blockers")
                 _uiSideEffect.send(DnsSettingsSideEffect.ShowToast.GenericError)
@@ -163,7 +162,12 @@ class DnsSettingsViewModel(
 
     private fun InetAddress.isLocalAddress(): Boolean = isLinkLocalAddress || isSiteLocalAddress
 
-    companion object {
-        private val SHORT_DELAY = 5.milliseconds
+    @AssistedFactory
+    @ManualViewModelAssistedFactoryKey
+    @ContributesIntoMap(UiScope::class)
+    fun interface Factory : ManualViewModelAssistedFactory {
+        fun create(
+            isModal: Boolean,
+        ): DnsSettingsViewModel
     }
 }

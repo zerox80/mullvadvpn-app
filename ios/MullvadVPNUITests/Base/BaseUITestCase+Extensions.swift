@@ -58,12 +58,9 @@ extension BaseUITestCase {
             .tapSOCKS5TypeValueCell()
             .tapServerCell()
             .enterText("123.123.123.123")
-            .dismissKeyboard()
             .tapPortCell()
             .enterText("123")
-            .dismissKeyboard()
             .tapAddButton()
-            .waitForAPIUnreachableLabel()
 
         AddAccessMethodAPIUnreachableAlert(app)
             .tapSaveButton()
@@ -131,18 +128,35 @@ extension BaseUITestCase {
 
     /// Handle iOS local network access permission alert if presented, otherwise ignore
     func allowLocalNetworkAccessIfAsked() {
+        tapAllowOnSystemAlertIfShown(alertName: "Local network access")
+    }
+
+    /// Tap the Allow button of a system permission alert if one is presented, otherwise ignore.
+    /// Fails the test if the alert is still shown afterwards.
+    /// - Parameter alertName: Name of the alert, used in the failure message.
+    /// - Returns: `true` if an alert was presented.
+    @discardableResult
+    private func tapAllowOnSystemAlertIfShown(alertName: String) -> Bool {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        springboard.buttons["Allow"].tapWhenHittable(timeout: .short, failOnUnmetCondition: false)
+        let alertAllowButton = springboard.buttons["Allow"]
+
+        guard alertAllowButton.existsAfterWait(timeout: .short) else { return false }
+
+        // The alert animates into place, and the button can be found before it has settled.
+        // Fail fast if the alert was not dismissed.
+        alertAllowButton.tapWhenSettled()
+
+        let alertDismissed = alertAllowButton.notExistsAfterWait()
+        XCTAssertTrue(alertDismissed, "\(alertName) alert is still shown after tapping Allow")
+
+        return true
     }
 
     /// Handle iOS add VPN configuration permission alert if presented, otherwise ignore
     func allowAddVPNConfigurationsIfAsked() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
-        let alertAllowButton = springboard.buttons["Allow"]
-        if alertAllowButton.existsAfterWait(timeout: .short) {
-            alertAllowButton.tapWhenHittable()
-
+        if tapAllowOnSystemAlertIfShown(alertName: "Add VPN configurations") {
             if !iOSDevicePinCode.isEmpty {
 
                 // Springboard sometimes has digit buttons, sometimes they are keys?

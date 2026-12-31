@@ -20,13 +20,6 @@ class VPNSettingsPage: Page {
         app.switches.allElementsBoundByIndex.last!
     }
 
-    @discardableResult func tapBackButton() -> Self {
-        // Sometimes there is more than one button named "Settings" but only one will be hittable, so hit that
-        app.buttons.matching(identifier: "Settings").allElementsBoundByIndex.first(where: { $0.isHittable })?
-            .tap()
-        return self
-    }
-
     @discardableResult func tapDNSSettingsCell() -> Self {
         app.buttons[.dnsSettings].tap()
         return self

@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -39,15 +40,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentDataType
+import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDataType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
+import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import java.util.UUID
 import net.mullvad.mullvadvpn.core.LocalResultStore
 import net.mullvad.mullvadvpn.core.Navigator
@@ -84,8 +90,6 @@ import net.mullvad.mullvadvpn.lib.ui.resource.R
 import net.mullvad.mullvadvpn.lib.ui.tag.SAVE_BUTTON_TEST_TAG
 import net.mullvad.mullvadvpn.lib.ui.theme.AppTheme
 import net.mullvad.mullvadvpn.lib.ui.theme.Dimens
-import org.koin.androidx.compose.koinViewModel
-import org.koin.core.parameter.parametersOf
 
 @Preview
 @Composable
@@ -122,9 +126,19 @@ fun CustomVpnEdit(
     navigator: Navigator,
     isNewConfig: Boolean,
 ) {
-    val vm = koinViewModel<CustomVpnEditViewModel> { parametersOf(isNewConfig) }
+    val vm =
+        assistedMetroViewModel<CustomVpnEditViewModel, CustomVpnEditViewModel.Factory> {
+            create(isNewConfig)
+        }
     val state by vm.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val autofillManager = LocalAutofillManager.current
+
+    DisposableEffect(autofillManager) {
+        onDispose {
+            autofillManager?.cancel()
+        }
+    }
 
     LocalResultStore.current.consumeResult<RemoveCustomTunnelConfigConfirmationNavResult> {
         vm.clearConfig()
@@ -184,7 +198,7 @@ fun CustomVpnEdit(
 
 @Suppress("LongMethod")
 @Composable
-fun CustomVpnEditScreen(
+private fun CustomVpnEditScreen(
     state: Lc<Unit, CustomVpnEditUiState>,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -303,7 +317,7 @@ fun CustomVpnEditScreen(
 }
 
 @Suppress("LongParameterList")
-fun LazyListScope.interfaceSection(
+private fun LazyListScope.interfaceSection(
     modifier: Modifier = Modifier,
     nameFieldState: TextFieldState,
     nameError: FormDataError?,
@@ -315,7 +329,10 @@ fun LazyListScope.interfaceSection(
     item(key = ContentKey.INTERFACE) {
         Column(modifier = modifier) {
             TextField(
-                modifier = Modifier.fillMaxWidth().focusChainItem(FormFocus.NAME_KEY),
+                modifier =
+                    Modifier.fillMaxWidth().focusChainItem(FormFocus.NAME_KEY).semantics {
+                        contentDataType = ContentDataType.None
+                    },
                 state = nameFieldState,
                 label = { Text(stringResource(R.string.name)) },
                 isError = nameError != null,
@@ -331,7 +348,10 @@ fun LazyListScope.interfaceSection(
             val error = privateKeyError.takeIf { it?.errorValue == privateKeyTextFieldState.text }
 
             BiometricPasswordField(
-                modifier = Modifier.fillMaxWidth().focusChainItem(FormFocus.PRIVATE_KEY_KEY),
+                modifier =
+                    Modifier.fillMaxWidth().focusChainItem(FormFocus.PRIVATE_KEY_KEY).semantics {
+                        contentDataType = ContentDataType.None
+                    },
                 state = privateKeyTextFieldState,
                 label = { Text(stringResource(R.string.private_key)) },
                 isError = error != null,
@@ -368,7 +388,7 @@ fun LazyListScope.interfaceSection(
     }
 }
 
-fun LazyListScope.tunnelIpFieldList(
+private fun LazyListScope.tunnelIpFieldList(
     tunnelIpFormFieldStates: SnapshotStateList<FormTextField>,
     tunnelIpErrors: Map<String, FormDataError>,
 ) {
@@ -387,7 +407,10 @@ fun LazyListScope.tunnelIpFieldList(
                 val err = tunnelIpErrors[formFieldState.state.text]
 
                 TextField(
-                    modifier = Modifier.fillMaxWidth().focusChainItem(formFieldState.id),
+                    modifier =
+                        Modifier.fillMaxWidth().focusChainItem(formFieldState.id).semantics {
+                            contentDataType = ContentDataType.None
+                        },
                     state = formFieldState.state,
                     placeholder = { Text(IP_ADDRESS_PLACEHOLDER) },
                     label = { Text(stringResource(R.string.address)) },
@@ -412,7 +435,7 @@ fun LazyListScope.tunnelIpFieldList(
     }
 }
 
-fun LazyListScope.peersSection(
+private fun LazyListScope.peersSection(
     peerStates: SnapshotStateList<PeerState>,
     state: CustomVpnEditUiState,
 ) {
@@ -482,7 +505,7 @@ fun LazyListScope.peersSection(
 
 @Suppress("LongMethod")
 @Composable
-fun PeerItem(
+private fun PeerItem(
     modifier: Modifier = Modifier,
     title: String,
     peerState: PeerState,
@@ -517,7 +540,10 @@ fun PeerItem(
 
                 val keyError = publicKeyError?.errorValue == peerState.publicKey.text
                 TextField(
-                    modifier = Modifier.fillMaxWidth().focusChainItem(peerState.publicKeyFocusKey),
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .focusChainItem(peerState.publicKeyFocusKey)
+                            .semantics { contentDataType = ContentDataType.None },
                     state = peerState.publicKey,
                     label = { Text(stringResource(R.string.public_key)) },
                     placeholder = { Text(KEY_PLACEHOLDER) },
@@ -558,7 +584,10 @@ fun PeerItem(
                 val addressError =
                     endpointAddressError?.errorValue == peerState.endpointAddress.text
                 TextField(
-                    modifier = Modifier.fillMaxWidth().focusChainItem(peerState.endpointFocusKey),
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .focusChainItem(peerState.endpointFocusKey)
+                            .semantics { contentDataType = ContentDataType.None },
                     state = peerState.endpointAddress,
                     label = { Text(stringResource(R.string.endpoint)) },
                     placeholder = {
@@ -584,7 +613,10 @@ fun PeerItem(
 
                 val portError = endpointPortError?.errorValue == peerState.endpointPort.text
                 TextField(
-                    modifier = Modifier.fillMaxWidth().focusChainItem(peerState.portFocusKey),
+                    modifier =
+                        Modifier.fillMaxWidth().focusChainItem(peerState.portFocusKey).semantics {
+                            contentDataType = ContentDataType.None
+                        },
                     state = peerState.endpointPort,
                     label = { Text(stringResource(R.string.port)) },
                     placeholder = { Text(PORT_PLACEHOLDER) },
@@ -603,7 +635,7 @@ fun PeerItem(
 }
 
 @Composable
-fun AllowedIpFieldList(
+private fun AllowedIpFieldList(
     allowedIpTextFieldStates: SnapshotStateList<FormTextField>,
     allowedIpErrors: Map<String, FormDataError>,
 ) {
@@ -625,7 +657,10 @@ fun AllowedIpFieldList(
 
                         val error = allowedIpErrors[textFieldState.state.text]
                         TextField(
-                            modifier = Modifier.fillMaxWidth().focusChainItem(textFieldState.id),
+                            modifier =
+                                Modifier.fillMaxWidth()
+                                    .focusChainItem(textFieldState.id)
+                                    .semantics { contentDataType = ContentDataType.None },
                             state = textFieldState.state,
                             label = { Text(stringResource(R.string.allowed_ips)) },
                             placeholder = { Text(IP_ADDRESS_PLACEHOLDER) },

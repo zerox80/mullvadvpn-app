@@ -20,8 +20,10 @@ dependencies {
     implementation(libs.android.gradle.plugin)
     implementation(libs.kotlin.gradle.plugin)
     implementation(libs.android.gradle.junit5)
+    implementation(libs.ktfmt.gradle.plugin)
     compileOnly(libs.detekt.gradle.plugin)
     implementation(libs.cyclonedx.gradle.plugin)
+    implementation("dev.zacsweers.metro:gradle-plugin:1.6.1")
     // Overrides the vulnerable Jackson version used by the CycloneDX plugin.
     implementation(platform(libs.jackson.bom))
 }
@@ -37,6 +39,12 @@ gradlePlugin {
         register("detekt-config") {
             id = "mullvad.detekt-config"
             implementationClass = "DetektConfigPlugin"
+        }
+    }
+    plugins {
+        register("ktfmt-config") {
+            id = "mullvad.ktfmt-config"
+            implementationClass = "KtfmtConfigPlugin"
         }
     }
     plugins {
@@ -85,6 +93,12 @@ gradlePlugin {
         register("wireProtoPatcher") {
             id = "mullvad.wire-proto-patcher"
             implementationClass = "WireProtoPatcherPlugin"
+        }
+    }
+    plugins {
+        register("metro") {
+            id = "mullvad.metro"
+            implementationClass = "MullvadMetroPlugin"
         }
     }
 }

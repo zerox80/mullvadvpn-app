@@ -7,8 +7,6 @@ package net.mullvad.mullvadvpn.lib.grpc
 import arrow.core.Either
 import arrow.core.flatMap
 import arrow.core.left
-import arrow.core.raise.either
-import arrow.core.raise.ensure
 import arrow.core.right
 import arrow.optics.Lens
 import arrow.optics.copy
@@ -47,7 +45,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mullvad_daemon.management_interface.CustomVpnConfigError
 import mullvad_daemon.management_interface.CustomVpnRawImport
-import mullvad_daemon.management_interface.CustomVpnSettings
 import mullvad_daemon.management_interface.DaemonEvent
 import mullvad_daemon.management_interface.Device
 import mullvad_daemon.management_interface.DeviceRemoval
@@ -409,9 +406,8 @@ class ManagementService(
             .mapLeftStatus {
                 when (it.grpcStatus) {
                     GrpcStatus.UNAUTHENTICATED -> LoginAccountError.InvalidAccount
-                    GrpcStatus.RESOURCE_EXHAUSTED if it.isTooManyRequests() ->
-                        LoginAccountError.TooManyAttempts
-                    GrpcStatus.RESOURCE_EXHAUSTED ->
+                    GrpcStatus.RESOURCE_EXHAUSTED -> LoginAccountError.TooManyAttempts
+                    GrpcStatus.FAILED_PRECONDITION ->
                         LoginAccountError.MaxDevicesReached(accountNumber)
                     GrpcStatus.DEADLINE_EXCEEDED -> LoginAccountError.Timeout
                     GrpcStatus.INVALID_ARGUMENT -> LoginAccountError.InvalidInput(accountNumber)
@@ -541,7 +537,10 @@ class ManagementService(
                 val updatedDnsOptions = currentDnsOptions.copy {
                     DnsOptions.customOptions.addresses set
                         currentDnsOptions.customOptions.addresses + address
-                    DnsOptions.state set currentDnsOptions.state
+                    // If it is the first address, then turn on Custom Dns
+                    DnsOptions.state set
+                        if (currentDnsOptions.customOptions.addresses.isEmpty()) DnsState.Custom
+                        else currentDnsOptions.state
                 }
                 grpc.SetDnsOptions().executeWithRetry(updatedDnsOptions.fromDomain())
                 updatedDnsOptions.customOptions.addresses.lastIndex
@@ -913,8 +912,8 @@ class ManagementService(
         Either.catch { grpc.TestCustomApiAccessMethod().executeWithRetry(customProxy.fromDomain()) }
             .onLeft { Logger.e("Test custom api access method error") }
             .mapLeftStatus { TestApiAccessMethodError.Grpc }
-            .map { result ->
-                either { ensure(result.value) { TestApiAccessMethodError.CouldNotAccess } }
+            .flatMap {
+                if (!it.value) TestApiAccessMethodError.CouldNotAccess.left() else Unit.right()
             }
 
     suspend fun testApiAccessMethodById(
@@ -925,8 +924,8 @@ class ManagementService(
             }
             .onLeft { Logger.e("Test api access method error") }
             .mapLeftStatus { TestApiAccessMethodError.Grpc }
-            .map { result ->
-                either { ensure(result.value) { TestApiAccessMethodError.CouldNotAccess } }
+            .flatMap {
+                if (!it.value) TestApiAccessMethodError.CouldNotAccess.left() else Unit.right()
             }
 
     suspend fun setMultihop(mode: MultihopMode): Either<SetWireguardConstraintsError, Unit> =
@@ -1125,12 +1124,9 @@ class ManagementService(
             .build()
     }
 
-    private fun GrpcException.isTooManyRequests() = grpcMessage == TOO_MANY_REQUESTS
-
     companion object {
         private const val BASE_URL = "http://127.0.0.1/"
 
-        private const val TOO_MANY_REQUESTS = "429 Too Many Requests"
         // Explicit GRPC dispatcher request limit set to the same value as the default global max
         // value. In our case we set the same global max and per-host max (which is 5 by default).
         // https://github.com/lysine-dev/okhttp/blob/c3179301fc7d0266c5bf154870c2b0b9da01e7e7/okhttp/src/commonJvmAndroid/kotlin/okhttp3/Dispatcher.kt#L53

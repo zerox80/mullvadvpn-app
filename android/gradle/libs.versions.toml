@@ -1,19 +1,6 @@
 [versions]
 # Core
-# Updating the sdk version requires updating the version used in the build container.
-# See Bump SDK or container image template in Linear for more details.
-compile-sdk-major = "37"
-compile-sdk-minor = "2"
-build-tools = "37.0.0"
-# Updating the min sdk version also requires updating docker/Dockerfile, scripts/sign.sh,
-# test/baselineprofile/build.gradle.kts and docs/BuildInstructions.md.
-min-sdk = "28"
-target-sdk = "37"
 jvm-toolchain = "21"
-# Updating the ndk version also requires updating docker/Dockerfile, config/fdroid-test.yml and
-# docs/BuildInstructions.md. We also need to update the F-Droid fdroiddata repository once we
-# release next stable version.
-ndk = "27.3.13750724"
 # The android-gradle-aapt plugin version must be in sync with the android gradle plugin version.
 # Required for Gradle metadata verification to work properly, see:
 # https://github.com/gradle/gradle/issues/19228
@@ -22,19 +9,18 @@ ndk = "27.3.13750724"
 # or here:
 # https://maven.google.com/web/index.html#com.android.tools.build:aapt2
 android-gradle-aapt = "16666295"
-android-gradle-plugin = "9.5.1"
+android-gradle-plugin = "9.5.3"
 # Other
-android-billingclient = "9.1.0"
-androidx-activitycompose = "1.13.0"
+android-billingclient = "9.2.1"
+androidx-activitycompose = "1.13.1"
 androidx-appcompat = "1.8.0"
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 androidx-coresplashscreen = "1.2.0"
 androidx-credentials = "1.6.0"
 androidx-datastore = "1.3.0"
 androidx-espresso = "3.7.0"
 androidx-lifecycle = "2.11.1"
 androidx-nav3 = "1.2.2"
-androidx-adaptive = "1.3.0"
 androidx-test = "1.7.0"
 androidx-testmonitor = "1.8.0"
 androidx-testorchestrator = "1.6.1"
@@ -42,16 +28,13 @@ androidx-testrunner = "1.7.0"
 androidx-tv = "1.1.0"
 androidx-uiautomator = "2.4.1"
 androidx-work = "2.12.0"
-arrow = "2.3.0.1"
+arrow = "2.4.0"
 baselineprofile = "1.5.0"
-biometric = "1.4.0-rc01"
-biometric-compose = "1.4.0-rc01"
+biometric = "1.4.0"
 benchmark-macro-junit4 = "1.5.0"
 commonsvalidator = "1.11.0"
-compose = "1.13.0"
 compose-constraintlayout = "1.1.2"
-compose-material-icons-extended = "1.7.8"
-compose-material3 = "1.5.0"
+composeBom = "2026.12.00"
 cyclonedx-bom = "3.5.1"
 dependency-versions = "0.67.0"
 detekt = "2.0.0-alpha.6"
@@ -59,27 +42,29 @@ accompanist = "0.37.3"
 # Only used to override the vulnerable version (2.22.2) used by the CycloneDX plugin.
 # Remove explicit jackson version once it has been fixed upstream.
 jackson = "2.22.3"
+# Only used to override the vulnerable version (1.23.1) used by Compose ui-test-accessibility.
+# Remove explicit jsoup version once it has been fixed upstream.
+jsoup = "1.23.2"
 junit = "5.14.4"
 junit4 = "1.3.0"
 junit5-android = "2.0.2"
 junit5-android-plugin = "2.0.2"
-kermit = "2.2.0"
-koin = "4.2.2"
-koin-compose = "4.2.2"
+kermit = "2.2.1"
 konsist = "0.18.1"
-kotlin = "2.4.21"
-kotlin-ksp = "2.3.14"
+kotlin = "2.5.0"
+kotlin-ksp = "2.3.16"
 kotlinx = "1.11.0"
 kotlinx-serialization-json = "1.13.0"
-ktfmt = "0.28.0"
-ktor = "3.6.1"
+ktfmt = "0.29.0"
+ktor = "3.6.3"
 leakcanary = "2.14"
-mockk = "1.14.12"
+metro = "1.6.1"
+mockk = "1.14.13"
 okhttp = "5.5.1"
 play-publisher = "4.1.2"
 play-services-location = "21.4.0"
 profileinstaller = "1.4.1"
-protobuf = "4.36.2"
+protobuf = "4.37.1"
 protobuf-gradle-plugin = "0.10.1"
 turbine = "1.2.1"
 annotation-jvm = "1.11.0"
@@ -94,13 +79,13 @@ accompanist-permissions = { module = "com.google.accompanist:accompanist-permiss
 android-billingclient = { module = "com.android.billingclient:billing-ktx", version.ref = "android-billingclient" }
 android-gradle-aapt = { module = "com.android.tools.build:aapt2" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activitycompose" }
-androidx-animation = { group = "androidx.compose.animation", name = "animation", version.ref = "compose" }
+androidx-animation = { group = "androidx.compose.animation", name = "animation" }
 androidx-annotation-jvm = { group = "androidx.annotation", name = "annotation-jvm", version.ref = "annotation-jvm" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
-androidx-adaptive-layout = { module = "androidx.compose.material3.adaptive:adaptive-layout", version.ref = "androidx-adaptive" }
+androidx-adaptive-layout = { module = "androidx.compose.material3.adaptive:adaptive-layout" }
 androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "benchmark-macro-junit4" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
-androidx-biometric-compose = { module = "androidx.biometric:biometric-compose", version.ref = "biometric-compose" }
+androidx-biometric-compose = { module = "androidx.biometric:biometric-compose", version.ref = "biometric" }
 androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
 androidx-coresplashscreen = { module = "androidx.core:core-splashscreen", version.ref = "androidx-coresplashscreen" }
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "androidx-credentials" }
@@ -125,29 +110,33 @@ androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidx-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-testrunner" }
 androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidx-uiautomator" }
 androidx-tv = { module = "androidx.tv:tv-material", version.ref = "androidx-tv" }
-androidx-ui-test = { module = "androidx.compose.ui:ui-test", version.ref = "compose" }
+androidx-ui-test-accessibility = { module = "androidx.compose.ui:ui-test-accessibility" }
+androidx-ui-test = { module = "androidx.compose.ui:ui-test" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "androidx-work" }
 arrow = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }
 arrow-optics = { module = "io.arrow-kt:arrow-optics", version.ref = "arrow" }
 arrow-optics-ksp = { module = "io.arrow-kt:arrow-optics-ksp-plugin", version.ref = "arrow" }
 arrow-resilience = { module = "io.arrow-kt:arrow-resilience", version.ref = "arrow" }
 commons-validator = { module = "commons-validator:commons-validator", version.ref = "commonsvalidator" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+# Not part of compose bom
 compose-constrainlayout = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "compose-constraintlayout" }
-compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "compose" }
-compose-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "compose-material-icons-extended" }
-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "compose-material3" }
-compose-material3-windowsizeclass = { module = "androidx.compose.material3:material3-window-size-class", version.ref = "compose-material3" }
-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "compose" }
-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
-compose-ui-tooling-android-preview = { module = "androidx.compose.ui:ui-tooling-preview-android", version.ref = "compose" }
-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
-compose-ui-util = { module = "androidx.compose.ui:ui-util", version.ref = "compose" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-material3-windowsizeclass = { module = "androidx.compose.material3:material3-window-size-class" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-tooling-android-preview = { module = "androidx.compose.ui:ui-tooling-preview-android" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-ui-util = { module = "androidx.compose.ui:ui-util" }
 cyclonedx-gradle-plugin = { module = "org.cyclonedx:cyclonedx-gradle-plugin", version.ref = "cyclonedx-bom" }
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 detekt-test = { module = "dev.detekt:detekt-test", version.ref = "detekt" }
 detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "jackson" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit" }
 junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params", version.ref = "junit" }
@@ -157,10 +146,6 @@ junit5-android-test-core = { module = "de.mannodermaus.junit5:android-test-core"
 junit5-android-test-extensions = { module = "de.mannodermaus.junit5:android-test-extensions", version.ref = "junit5-android" }
 junit5-android-test-runner = { module = "de.mannodermaus.junit5:android-test-runner", version.ref = "junit5-android" }
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
-koin = { module = "io.insert-koin:koin-core", version.ref = "koin" }
-koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
-koin-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin-compose" }
-koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
 konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
 # Required for build-logic convention plugins to apply AGP and Kotlin Gradle Plugin
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -172,6 +157,8 @@ kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core",
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
+# Required for build-logic convention plugins to apply ktfmt
+ktfmt-gradle-plugin = { module = "com.ncorti.ktfmt.gradle:plugin", version.ref = "ktfmt" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
@@ -183,6 +170,9 @@ ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx
 ktor-server-core = { module = "io.ktor:ktor-server-core-jvm", version.ref = "ktor" }
 ktor-server-engine-netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
 leakCanary = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }
+metro-android = { module = "dev.zacsweers.metro:metrox-android", version.ref = "metro" }
+metro-viewmodel = { module = "dev.zacsweers.metro:metrox-viewmodel", version.ref = "metro" }
+metro-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 mockk-android = { module = "io.mockk:mockk-android", version.ref = "mockk" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "play-services-location" }
@@ -209,6 +199,7 @@ kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin-ksp" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 play-publisher = { id = "com.github.triplet.play", version.ref = "play-publisher" }
 # noinspection SimilarGradleDependency
 protobuf-core = { id = "com.google.protobuf", version.ref = "protobuf-gradle-plugin" }
@@ -223,6 +214,8 @@ mullvad-android-library-compose = { id = "mullvad.android-library-compose" }
 mullvad-android-library-unit-test = { id = "mullvad.android-library-unit-test" }
 mullvad-android-library-instrumented-test = { id = "mullvad.android-library-instrumented-test" }
 mullvad-kotlin-toolchain = { id = "mullvad.kotlin-toolchain" }
+mullvad-ktfmt-config = { id = "mullvad.ktfmt-config" }
+mullvad-metro = { id = "mullvad.metro" }
 mullvad-utilities = { id = "mullvad.utilities" }
 mullvad-unit-test = { id = "mullvad.unit-test" }
 wire = { id = "com.squareup.wire", version.ref = "wire" }

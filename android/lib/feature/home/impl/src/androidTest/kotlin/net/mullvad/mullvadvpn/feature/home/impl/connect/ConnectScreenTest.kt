@@ -4,13 +4,13 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import de.mannodermaus.junit5.compose.ComposeContext
 import io.mockk.MockKAnnotations
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.unmockkAll
 import io.mockk.verify
 import java.time.Duration
+import java.time.Instant
 import net.mullvad.mullvadvpn.lib.model.ActionAfterDisconnect
 import net.mullvad.mullvadvpn.lib.model.ConnectionPath
 import net.mullvad.mullvadvpn.lib.model.ErrorState
@@ -35,6 +35,7 @@ import net.mullvad.mullvadvpn.lib.ui.tag.RECONNECT_BUTTON_TEST_TAG
 import net.mullvad.mullvadvpn.lib.ui.tag.RECONNECT_COUNTDOWN_TEST_TAG
 import net.mullvad.mullvadvpn.lib.ui.tag.SELECT_LOCATION_BUTTON_TEST_TAG
 import net.mullvad.mullvadvpn.lib.ui.tag.TOP_BAR_ACCOUNT_BUTTON_TEST_TAG
+import net.mullvad.mullvadvpn.screen.test.ComposeContext
 import net.mullvad.mullvadvpn.screen.test.createEdgeToEdgeComposeExtension
 import net.mullvad.mullvadvpn.screen.test.setContentWithTheme
 import org.junit.jupiter.api.AfterEach
@@ -82,6 +83,8 @@ class ConnectScreenTest {
         onClickDismissAndroid16UpgradeWarning: () -> Unit = {},
         onClickShowMultihopMigrationWizard: (MultihopMigrationData) -> Unit = {},
         onClickDismissMigrateMultihopWarning: () -> Unit = {},
+        onLearnMoreAboutPrivacyClick: () -> Unit = {},
+        onDismissOnboardingCompleteClick: () -> Unit = {},
     ) {
         setContentWithTheme {
             ConnectScreen(
@@ -106,6 +109,8 @@ class ConnectScreenTest {
                 onClickDismissAndroid16UpgradeWarning = onClickDismissAndroid16UpgradeWarning,
                 onClickShowMultihopMigrationWizard = onClickShowMultihopMigrationWizard,
                 onClickDismissMigrateMultihopWarning = onClickDismissMigrateMultihopWarning,
+                onLearnMoreAboutPrivacyClick = onLearnMoreAboutPrivacyClick,
+                onDismissOnboardingCompleteClick = onDismissOnboardingCompleteClick,
             )
         }
     }

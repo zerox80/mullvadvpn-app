@@ -3,6 +3,9 @@ package net.mullvad.mullvadvpn.lib.repository
 import android.content.Context
 import arrow.core.Either
 import arrow.core.raise.either
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,6 +18,8 @@ import net.mullvad.mullvadvpn.lib.model.DisconnectReason
 import net.mullvad.mullvadvpn.lib.model.GeoIpLocation
 import net.mullvad.mullvadvpn.lib.model.TunnelState
 
+@Inject
+@SingleIn(AppScope::class)
 class ConnectionProxy(
     private val context: Context,
     private val managementService: ManagementService,
@@ -29,17 +34,20 @@ class ConnectionProxy(
     val tunnelState =
         combine(managementService.tunnelState, translationRepository.translations) {
             tunnelState,
-            translations ->
-            tunnelState.translateLocations(translations)
+            locationTranslations ->
+            tunnelState.translateLocations(locationTranslations)
         }
 
-    private fun TunnelState.translateLocations(translations: Map<String, String>): TunnelState {
+    private fun TunnelState.translateLocations(
+        locationTranslations: LocationTranslations,
+    ): TunnelState {
+        val translations = locationTranslations.translations
         return when (this) {
             is TunnelState.Connecting -> copy(location = location?.translate(translations))
             is TunnelState.Disconnected -> copy(location = location?.translate(translations))
-            is TunnelState.Disconnecting -> this
-            is TunnelState.Error -> this
             is TunnelState.Connected -> copy(location = location?.translate(translations))
+            is TunnelState.Disconnecting,
+            is TunnelState.Error -> this
         }
     }
 

@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: mullvad-app\n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
-"PO-Revision-Date: 2026-10-15 07:52\n"
+"PO-Revision-Date: 2026-12-16 15:34\n"
 
 msgid "%(amount)d more..."
 msgstr "その他%(amount)d件..."
@@ -57,6 +57,9 @@ msgstr "アカウント設定"
 msgid "Add"
 msgstr "追加"
 
+msgid "Always"
+msgstr "常に有効"
+
 msgid "Any"
 msgstr "すべて"
 
@@ -65,6 +68,9 @@ msgstr "適用"
 
 msgid "Automatic"
 msgstr "自動"
+
+msgid "Automatic (%(location)s)"
+msgstr "自動 (%(location)s)"
 
 msgid "Back"
 msgstr "戻る"
@@ -107,6 +113,9 @@ msgstr "接続中"
 
 msgid "CONNECTING..."
 msgstr "接続しています..."
+
+msgid "Continue"
+msgstr "続行"
 
 msgid "Create"
 msgstr "作成"
@@ -162,9 +171,6 @@ msgstr "編集"
 msgid "Enable"
 msgstr "有効にする"
 
-msgid "Enable anyway"
-msgstr "それでも有効にする"
-
 #. Error message shown trying to login but the app fails
 #. to fetch the list of registered devices.
 msgid "Failed to fetch list of devices"
@@ -173,8 +179,8 @@ msgstr "デバイスのリストを取得できませんでした"
 msgid "FAILED TO SECURE CONNECTION"
 msgstr "セキュリティ保護接続を確立できませんでした"
 
-msgid "Filters"
-msgstr "絞り込み"
+msgid "Go back"
+msgstr "戻る"
 
 #. Button label for system settings.
 msgid "Go to System Settings"
@@ -189,11 +195,17 @@ msgstr "ガイド"
 msgid "Import"
 msgstr "インポート"
 
+msgid "Internet"
+msgstr "インターネット"
+
 msgid "IPv4"
 msgstr "IPv4"
 
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "Kill switch"
+msgstr "キルスイッチ"
 
 msgid "Learn more"
 msgstr "詳細"
@@ -204,6 +216,9 @@ msgstr "1 日未満"
 msgid "less than a day left"
 msgstr "残り1日未満"
 
+msgid "Lockdown mode"
+msgstr "ロックダウンモード"
+
 #. This refers to the multihop setting in the VPN settings view. This is
 #. displayed when the feature is on.
 msgid "Multihop"
@@ -211,6 +226,9 @@ msgstr "マルチホップ"
 
 msgid "Name"
 msgstr "名前"
+
+msgid "Never"
+msgstr "無効"
 
 msgid "New list"
 msgstr "新規リスト"
@@ -245,8 +263,6 @@ msgstr "パスワード"
 msgid "Port"
 msgstr "ポート"
 
-#. This refers to the quantum resistance setting in the WireGuard settings view.
-#. This is displayed when the feature is on.
 msgid "Quantum resistance"
 msgstr "耐量子"
 
@@ -273,15 +289,20 @@ msgstr "必須"
 msgid "Save"
 msgstr "保存"
 
+msgid "Search entry location or server"
+msgstr "入口ロケーションまたはサーバーを検索"
+
+msgid "Search exit location or server"
+msgstr "出口ロケーションまたはサーバーを検索"
+
 msgid "Search for..."
 msgstr "検索..."
 
-#. Placeholder text for search field in select location view
-msgid "Search locations or servers"
-msgstr "場所またはサーバーを検索"
-
 msgid "SECURE CONNECTION"
 msgstr "セキュリティ保護された接続"
+
+msgid "Selected"
+msgstr "選択済み"
 
 #. Text for button that sets a location as entry relay.
 msgid "Set as entry"
@@ -299,6 +320,11 @@ msgstr "システムデフォルト"
 
 msgid "Test"
 msgstr "テスト"
+
+#. Error message informing the user that they have too many failed login
+#. attempts and must wait for a while until they can try to login again.
+msgid "Too many login attempts, please try again later"
+msgstr ""
 
 msgid "Troubleshoot"
 msgstr "トラブルシューティング"
@@ -321,6 +347,20 @@ msgstr "使用"
 msgid "Username"
 msgstr "ユーザー名"
 
+msgid "When needed"
+msgstr "必要時"
+
+msgid "Your device"
+msgstr "お使いのデバイス"
+
+#. Accessibility label for carousel slides.
+#. Available placeholders:
+#. %(index)s - Will be replaced with the active slide number.
+#. %(total)s - Will be replaced with the total number of slides.
+msgctxt "accessibility"
+msgid "%(index)s of %(total)s"
+msgstr "全%(total)s枚中%(index)s枚目"
+
 #. Text for screen readers to describe the LWO settings navigation button.
 #. Available placeholders:
 #. %(lwo)s - will be replaced with LWO
@@ -338,6 +378,11 @@ msgstr "%(title)s、ビューが読み込まれました"
 msgctxt "accessibility"
 msgid "%(wireguard)s port settings"
 msgstr "%(wireguard)sポートの設定"
+
+#. Accessibility description for the list of active filters.
+msgctxt "accessibility"
+msgid "Active filters"
+msgstr "適用中のフィルター"
 
 #. This is an accessibility label for a button that adds a location to a custom list.
 #. Available placeholders:
@@ -358,10 +403,24 @@ msgctxt "accessibility"
 msgid "Add a new custom list"
 msgstr "新しいカスタムリストを追加する"
 
-#. Accessibility description for button clearing the ownership filter.
+#. Accessibility label for link to anti-censorship settings.
 msgctxt "accessibility"
-msgid "Clear ownership filter"
-msgstr "所有者フィルターをクリアする"
+msgid "Anti-censorship settings"
+msgstr "検閲回避の設定"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic"
+msgstr "自動"
+
+#. Accessible explanation for the symbol indicating automatic multihop.
+msgctxt "accessibility"
+msgid "Automatic multihop"
+msgstr "自動マルチホップ"
+
+msgctxt "accessibility"
+msgid "Clear search"
+msgstr "検索をクリア"
 
 msgctxt "accessibility"
 msgid "Close notification"
@@ -371,12 +430,38 @@ msgctxt "accessibility"
 msgid "Collapse %(location)s"
 msgstr "%(location)sを折りたたむ"
 
-#. Accessibility label for a button that connects to a location.
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the entry location.
+msgctxt "accessibility"
+msgid "Configure filters for entry location"
+msgstr "入口ロケーションのフィルターを設定"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that they can click the button to configure filters for the exit location.
+msgctxt "accessibility"
+msgid "Configure filters for exit location"
+msgstr "出口ロケーションのフィルターを設定"
+
+#. Accessibility label for button that connects and sets an exit location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect and use %(location)s as exit"
+msgstr "接続して、%(location)sを出口ロケーションとして使用"
+
+#. Accessibility label for button that connects to a location.
 #. Available placeholders:
 #. %(location)s - The name of the location that will be connected to when the button is clicked.
 msgctxt "accessibility"
 msgid "Connect to %(location)s"
 msgstr "%(location)sに接続する"
+
+#. Accessibility label for button that connects to a location and uses an automatic entry.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Connect to %(location)s, will connect via an automatic entry"
+msgstr "%(location)sに接続します。入口サーバーは自動的に選択されます"
 
 #. Provided to accessibility tools such as screenreaders to describe a button
 #. which copies the account number to the clipboard.
@@ -389,6 +474,11 @@ msgctxt "accessibility"
 msgid "DAITA information carousel"
 msgstr "DAITA情報カルーセル"
 
+#. Accessibility label for link to DAITA settings.
+msgctxt "accessibility"
+msgid "DAITA settings"
+msgstr "DAITA設定"
+
 #. Accessibility label for button to delete a custom list.
 #. The placeholder is replaced with the name of the custom list.
 msgctxt "accessibility"
@@ -400,6 +490,12 @@ msgstr "カスタムリストの%(listName)sを削除する"
 msgctxt "accessibility"
 msgid "Edit custom list %(listName)s"
 msgstr "カスタムリストの%(listName)sを編集する"
+
+#. Label provided to accessibility tools such as screenreaders to inform the user
+#. that entry location filters are disabled due to the use of the Automatic entry location.
+msgctxt "accessibility"
+msgid "Entry location filters are overridden due to use of Automatic entry location"
+msgstr "入口ロケーションの自動選択が有効になっているため、入口ロケーションのフィルターは適用されません"
 
 msgctxt "accessibility"
 msgid "Expand %(location)s"
@@ -438,6 +534,36 @@ msgctxt "accessibility"
 msgid "Hide account number"
 msgstr "アカウント番号の非表示"
 
+#. Accessibility label for illustration of multihop entry set to automatic.
+msgctxt "accessibility"
+msgid "Illustration showing multihop entry set to automatic"
+msgstr "マルチホップの入口ロケーションを「自動」に設定した状態の図"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "accessibility"
+msgid "Illustration showing separate filters for entry and exit locations"
+msgstr "入口ロケーションと出口ロケーションに個別のフィルターを設定した状態の図"
+
+#. Alt text for an illustration showing traffic when using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop"
+msgstr "マルチホップ使用時の通信の流れを示す図"
+
+#. Alt text for an illustration showing traffic when using multihop with the "Always" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"Always\" mode enabled"
+msgstr "マルチホップで「常に有効」モードを有効にした状態の通信の流れを示す図"
+
+#. Alt text for an illustration showing traffic when using multihop with the "When needed" mode enabled.
+msgctxt "accessibility"
+msgid "Illustration showing traffic when using multihop with the \"When needed\" mode enabled"
+msgstr "マルチホップで「必要時」モードを有効にした状態の通信の流れを示す図"
+
+#. Alt text for an illustration showing traffic without using multihop.
+msgctxt "accessibility"
+msgid "Illustration showing traffic without using multihop"
+msgstr "マルチホップを使用しない状態の通信の流れを示す図"
+
 #. Alt text for an illustration showing VPN traffic with DAITA.
 msgctxt "accessibility"
 msgid "Illustration showing VPN traffic with DAITA enabled"
@@ -463,6 +589,11 @@ msgstr "アカウント番号 %(accountNumber)s でログインしてくださ�
 msgctxt "accessibility"
 msgid "More information"
 msgstr "詳細情報"
+
+#. Accessibility label for a carousel that explains the multihop feature to the user.
+msgctxt "accessibility"
+msgid "Multihop information carousel"
+msgstr "マルチホップに関する情報カルーセル"
 
 #. Accessibility label for link to go to download page.
 msgctxt "accessibility"
@@ -511,6 +642,10 @@ msgctxt "accessibility"
 msgid "Previous slide"
 msgstr "前のスライド"
 
+msgctxt "accessibility"
+msgid "Read more about the automatic entry location"
+msgstr "入口ロケーションの自動選択について詳しく見る"
+
 #. Accessibility label for button to remove a location from a custom list.
 #. The first placeholder is replaced with the name of the location.
 #. The second placeholder is replaced with the name of the custom list.
@@ -530,6 +665,28 @@ msgctxt "accessibility"
 msgid "Remove item"
 msgstr "アイテムを削除する"
 
+#. Accessibility description for button removing the ownership filter.
+msgctxt "accessibility"
+msgid "Remove ownership filter"
+msgstr "所有者フィルターを解除"
+
+#. Accessibility description for button to remove the ownership filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove ownership filter (inactive)"
+msgstr "所有者フィルターを解除 (無効)"
+
+#. Accessibility description for button removing the providers filter.
+msgctxt "accessibility"
+msgid "Remove providers filter"
+msgstr "プロバイダーフィルターを解除"
+
+#. Accessibility description for button to remove the providers filter
+#. when the filter is currently not active.
+msgctxt "accessibility"
+msgid "Remove providers filter (inactive)"
+msgstr "プロバイダーフィルターを解除 (無効)"
+
 msgctxt "accessibility"
 msgid "Select location. Current location is %(location)s"
 msgstr "場所を選択します。現在の場所は%(location)sです"
@@ -547,6 +704,17 @@ msgstr "アカウント番号の表示"
 msgctxt "accessibility"
 msgid "UDP-over-TCP settings"
 msgstr "UDP-over-TCPの設定"
+
+#. Accessibility label for button that sets an entry location.
+#. Available placeholders:
+#. %(location)s - The name of the location that will be connected to when the button is clicked.
+msgctxt "accessibility"
+msgid "Use %(location)s as entry"
+msgstr "%(location)sを入口ロケーションとして使用"
+
+msgctxt "accessibility"
+msgid "Use automatic entry location"
+msgstr "入口ロケーションを自動選択"
 
 msgctxt "accessibility"
 msgid "Use the right arrow key to focus the settings button."
@@ -831,6 +999,11 @@ msgctxt "app-info-view"
 msgid "Enable to get notified when new beta versions of the app are released."
 msgstr "有効にすると、アプリの新しいベータ版がリリースされた際に通知が届きます。"
 
+#. Label for migrated settings list item.
+msgctxt "app-info-view"
+msgid "Migrated settings"
+msgstr "移行された設定"
+
 msgctxt "app-info-view"
 msgid "This option is unavailable while using a beta version."
 msgstr "ベータ版を使用中はこのオプションを使用できません。"
@@ -1062,12 +1235,6 @@ msgstr "%(city)s (%(hostname)s)"
 msgctxt "connect-view"
 msgid "Active features"
 msgstr "有効な機能"
-
-#. This is used as a feature indicator to show that multihop is used
-#. to enable the connection.
-msgctxt "connect-view"
-msgid "Automatic multihop"
-msgstr "自動マルチホップ"
 
 msgctxt "connect-view"
 msgid "Congrats!"
@@ -1375,14 +1542,24 @@ msgctxt "error-boundary-view"
 msgid "Something went wrong. Please contact us at %(email)s"
 msgstr "何か問題が生じたようです。 %(email)s までご連絡ください。"
 
-#. Title label in navigation bar
+#. Title label in navigation bar for entry location filters
 msgctxt "filter-nav"
-msgid "Filter"
-msgstr "絞り込み"
+msgid "Entry filter"
+msgstr "入口フィルター"
+
+#. Title label in navigation bar for exit location filters
+msgctxt "filter-nav"
+msgid "Exit filter"
+msgstr "出口フィルター"
 
 msgctxt "filter-view"
 msgid "All providers"
 msgstr "すべてのプロバイダ"
+
+#. Info text describing that filters are not applied when an automatic location is used.
+msgctxt "filter-view"
+msgid "Filters are overridden when using an automatic location"
+msgstr "自動ロケーションを使用中は、フィルターが上書きされます"
 
 msgctxt "filter-view"
 msgid "Mullvad owned only"
@@ -1419,9 +1596,12 @@ msgctxt "in-app-notifications"
 msgid "%(suggestedUpgradeVersion)s is ready to be installed."
 msgstr "%(suggestedUpgradeVersion)sをインストールできます。"
 
+#. Message shown in the in-app notification when Lockdown mode is enabled and the internet is blocked.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "in-app-notifications"
-msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Please click “Connect“ or disable “%(lockdownModeSettingName)s“ to unblock internet."
-msgstr "<a>%(lockdownModeSettingName)s</a>が有効です。「接続」をクリックするか、「%(lockdownModeSettingName)s」を無効にしてインターネットのブロックを解除してください。"
+msgid "<a>%(lockdownModeSettingName)s</a> is enabled. Connect to a location or disable %(lockdownModeSettingName)s to unblock the internet. Apps excluded with split tunneling might not work properly in this mode."
+msgstr "<a>%(lockdownModeSettingName)s</a>が有効になっています。インターネットへのアクセスを再開するには、ロケーションに接続するか、%(lockdownModeSettingName)sを無効にしてください。このモードでは、Split tunnelingで除外したアプリが正常に動作しない場合があります。"
 
 msgctxt "in-app-notifications"
 msgid "ACCOUNT CREDIT EXPIRES SOON"
@@ -1443,6 +1623,10 @@ msgstr "インターネットをブロック中"
 msgctxt "in-app-notifications"
 msgid "Click here to install update."
 msgstr "更新をインストールするにはここをクリックしてください。"
+
+msgctxt "in-app-notifications"
+msgid "Click here to read more"
+msgstr "詳細はこちら"
 
 #. Notification subtitle when the installer failed.
 msgctxt "in-app-notifications"
@@ -1527,6 +1711,10 @@ msgctxt "in-app-notifications"
 msgid "READY TO INSTALL UPDATE"
 msgstr "更新をインストールできます"
 
+msgctxt "in-app-notifications"
+msgid "RESOLVE CONNECTION ISSUES"
+msgstr "接続の問題を解決してください"
+
 #. Accessibility label for the button to retry download of the installer.
 msgctxt "in-app-notifications"
 msgid "Retry download of the installer"
@@ -1541,6 +1729,18 @@ msgstr "インストールを再試行"
 msgctxt "in-app-notifications"
 msgid "Send problem report"
 msgstr "問題の報告を送信"
+
+msgctxt "in-app-notifications"
+msgid "SETTINGS MIGRATED"
+msgstr "設定が移行されました"
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
+msgstr "一部の設定が移行されました。変更内容を確認し、必要に応じて問題を解決してください。"
+
+msgctxt "in-app-notifications"
+msgid "Some of your settings have been migrated, please review the changes."
+msgstr "一部の設定が移行されました。変更内容を確認してください。"
 
 #. Notification subtitle when the installer verification failed.
 msgctxt "in-app-notifications"
@@ -1606,6 +1806,28 @@ msgstr "検証が完了しました！インストーラーを起動中..."
 msgctxt "in-app-notifications"
 msgid "VERIFICATION FAILED"
 msgstr "検証に失敗しました"
+
+#. Third paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s doesn’t protect you if you manually disconnect or quit the app. If that’s something you want, you can enable %(lockdownModeSettingName)s."
+msgstr "%(killSwitchSettingName)sは、手動で接続を切断した場合やアプリを終了した場合には、保護機能が働きません。そのような場合にも保護を有効にしたい場合は、%(lockdownModeSettingName)sを有効にしてください。"
+
+#. Second paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is a core part of the app’s leak prevention, and can’t be disabled."
+msgstr "%(killSwitchSettingName)sは、アプリの情報漏えい防止機能の中核を担っているため、無効にすることはできません。"
+
+#. First paragraph of description text in kill switch view.
+#. Available placeholders:
+#. %(killSwitchSettingName)s - The name of the Kill switch setting
+msgctxt "kill-switch-view"
+msgid "The %(killSwitchSettingName)s is active while you’re connected to the VPN. It automatically blocks all network traffic if your network, internet connection or the VPN tunnel stops working. Once your connection is restored, the app will unblock your traffic."
+msgstr "%(killSwitchSettingName)sは、VPNへの接続中に有効になります。ネットワーク、インターネット接続、またはVPNトンネルに障害が発生すると、すべてのネットワーク通信を自動的にブロックします。接続が復旧すると、アプリは通信のブロックを解除します。"
 
 #. Status text app is trying to connect to the system service.
 msgctxt "launch-view"
@@ -1702,6 +1924,10 @@ msgstr "入口"
 msgctxt "locations-feature"
 msgid "Exit"
 msgstr "出口"
+
+msgctxt "locations-feature"
+msgid "You currently have entry filters applied. Switching to “When needed”, the app will ignore filter settings for the entry server that is being automatically selected."
+msgstr "現在、入口フィルターが適用されています。「必要時」に切り替えると、自動選択される入口サーバーのフィルター設定は適用されません。"
 
 #. This is a warning message shown when the app is blocking the users
 #. internet connection while logged out.
@@ -1854,6 +2080,156 @@ msgstr "カスタムポートは次の有効範囲内の任意の値に設定で
 msgctxt "lwo-settings-view"
 msgid "Valid ranges: %(portRanges)s"
 msgstr "有効な範囲: %(portRanges)s"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "\"Direct only\" removed"
+msgstr "「ダイレクトのみ」は削除されました"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: In this mode, filters are ignored for the additional server."
+msgstr "注意: このモードでは、追加サーバーに対してフィルター設定は適用されません。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Attention: With the \"Automatic\" location, filters are ignored for the entry server."
+msgstr "注意:「自動」ロケーションでは、入口サーバーにはフィルター設定が適用されません。"
+
+#. Label for button that changes the multihop mode to "when needed" in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Change to \"When needed\""
+msgstr "「必要時」に変更"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Filters can now be set separately for entry and exit locations"
+msgstr "今後は入口と出口のロケーションでフィルターを個別に設定できます"
+
+#. Title for the migrated settings view
+msgctxt "migrated-settings-view"
+msgid "Migrated settings"
+msgstr "移行された設定"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop entry set to \"Automatic\""
+msgstr "マルチホップの入口は「自動」に設定されました"
+
+#. Description of the new multihop mode "Never".
+msgctxt "migrated-settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "マルチホップは無効になっています。接続を確立するには、選択したロケーションが現在有効なすべての設定に対応している必要があります。"
+
+#. Description of the new multihop mode "Always".
+msgctxt "migrated-settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "マルチホップは有効です。接続は入口サーバーを経由し、選択したロケーションから外部ネットワークへ接続されます。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Multihop is now split into three modes: When needed, Always, and Never. This gives you more flexibility with your connection preferences."
+msgstr "マルチホップは「必要時」「常に有効」「無効」の3つのモードに分かれました。これにより、接続設定をより柔軟に選択できます。"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "New multihop modes"
+msgstr "新しいマルチホップモード"
+
+#. Description shown in migration wizard when there are no migrations available.
+msgctxt "migrated-settings-view"
+msgid "No settings migrations are available."
+msgstr "移行できる設定はありません。"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Separate filters"
+msgstr "個別フィルター"
+
+#. Label for button that changes the multihop entry server to automatic in migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Set entry to \"Automatic\""
+msgstr "入口を「自動」に設定"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop entry"
+msgstr "マルチホップの推奨入口"
+
+#. Title shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Suggested multihop mode"
+msgstr "マルチホップの推奨モード"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The DAITA sub-setting \"Direct only\" has been removed and simplified to avoid blocking connections. Instead with DAITA enabled, you make this option with the multihop setting."
+msgstr "DAITAのサブ設定「ダイレクトのみ」は、接続がブロックされるのを防ぐために削除され、設定が簡素化されました。今後は、DAITAを有効にした状態で、マルチホップ設定からこのオプションを選択できます。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "The multihop mode \"Always\" now features an \"Automatic\" location for the entry server selection."
+msgstr "マルチホップモード「常に有効」において、入口サーバー選択時に「自動」ロケーションが選べるようになりました。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
+msgstr "このモードでは、現在選択しているサーバーと設定が正常に動作するよう、必要に応じてアプリが自動的に別のサーバーを経由してマルチホップ接続を行います。"
+
+msgctxt "migrated-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "この状態は<img></img>アイコンで示されます。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid getting blocked, we recommend that you set your multihop mode to \"When needed\"."
+msgstr "接続がブロックされるのを防ぐため、マルチホップモードを「必要時」に設定することをお勧めします。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to \"Automatic\"."
+msgstr "入口サーバーを手動で変更する手間を省くため、マルチホップの入口サーバーを「自動」に設定することをお勧めします。"
+
+#. Description of the new multihop mode "When needed".
+msgctxt "migrated-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically enable multihop via a different entry server."
+msgstr "現在の設定が選択したロケーションで機能し、接続がブロックされないように、アプリが別の入口サーバーを経由するマルチホップ接続を自動的に有効にする場合があります。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"Always\" or \"Never\" you must manually select a DAITA server."
+msgstr "マルチホップが「常に有効」または「無効」の場合は、DAITAサーバーを手動で選択する必要があります。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When multihop is set to \"When needed\" the app might use an additional server to make sure you connect to your selected location using DAITA."
+msgstr "マルチホップの設定が「必要時」の場合、DAITAを使用して選択したロケーションに確実に接続するため、アプリは追加のサーバーを使用することがあります。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
+msgstr "選択すると、パフォーマンス向上のため、出口ロケーションに近いサーバーが優先的に自動選択されます。"
+
+#. Instructions shown in one step of a migration wizard.
+msgctxt "migrated-settings-view"
+msgid "Your current filters were applied to both entry and exit locations."
+msgstr "現在のフィルター設定は、入口と出口の両方に適用されています。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Always”."
+msgstr "マルチホップ設定が「オフ」から「常に有効」に変更されました。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “Never”."
+msgstr "マルチホップ設定が「オフ」から「無効」に変更されました。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “Off” to “When needed”."
+msgstr "マルチホップ設定が「オフ」から「必要時」に変更されました。"
+
+msgctxt "migrated-settings-view"
+msgid "Your multihop setting was migrated from “On” to “Always”."
+msgstr "マルチホップ設定が「オン」から「常に有効」に変更されました。"
 
 #. Title label in navigation bar
 msgctxt "navigation-bar"
@@ -2008,6 +2384,10 @@ msgid "Unable to start tunnel connection. This could be because of conflicts wit
 msgstr "トンネル接続を開始できません。VMwareとの競合が原因である可能性があります。トラブルシューティングしてください。"
 
 msgctxt "notifications"
+msgid "Unable to start tunnel connection. This is because device installation is disabled on this system, please troubleshoot."
+msgstr ""
+
+msgctxt "notifications"
 msgid "Update available. Install the latest app version to stay up to date"
 msgstr "アップデートできます。アプリの最新バージョンをインストールして、最新の状態を維持してください"
 
@@ -2099,6 +2479,15 @@ msgctxt "select-location-view"
 msgid "Always"
 msgstr "常に有効"
 
+#. Text in dialog warning that any enabled filters are ignored for the entry server when the “Automatic” location is selected
+msgctxt "select-location-view"
+msgid "Attention: With the “Automatic” location, any enabled filters are ignored for the entry server."
+msgstr "注意:「自動」ロケーションでは、入口サーバーに対する有効なフィルター設定は適用されません。"
+
+msgctxt "select-location-view"
+msgid "Clear search"
+msgstr "検索をクリア"
+
 #. Message shown in the custom list section when the user has at least one custom list.
 #. Instructs the user how to add locations to the custom list.
 msgctxt "select-location-view"
@@ -2122,17 +2511,17 @@ msgctxt "select-location-view"
 msgid "Enable recents"
 msgstr "最近の項目を有効化"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an entry location
 msgctxt "select-location-view"
 msgid "Entry"
 msgstr "入口"
 
+#. Label for a filter chip explaining that the user is selecting
+#. an exit location
 msgctxt "select-location-view"
 msgid "Exit"
 msgstr "出口"
-
-msgctxt "select-location-view"
-msgid "Filtered:"
-msgstr "絞り込み結果:"
 
 #. Title for a menu with items for the Multihop mode setting options.
 msgctxt "select-location-view"
@@ -2145,17 +2534,24 @@ msgctxt "select-location-view"
 msgid "Never"
 msgstr "無効"
 
+#. Text describing that the user has applied filters which does not match any servers
+msgctxt "select-location-view"
+msgid "No matching servers found"
+msgstr "一致するサーバーが見つかりません"
+
 #. Message shown when the user has no recent locations.
 msgctxt "select-location-view"
 msgid "No recent selection history"
 msgstr "最近の選択履歴はありません"
 
-#. Label for indicator that shows that obfuscation is being used as a filter.
-#. Available placeholders:
-#. %(obfuscation)s - type of obfuscation in use
 msgctxt "select-location-view"
-msgid "Obfuscation: %(obfuscation)s"
-msgstr "難読化: %(obfuscation)s"
+msgid "No result for: “%(searchTerm)s“"
+msgstr "「%(searchTerm)s」に一致する結果はありません"
+
+#. Text describing that the user should try to update their filters
+msgctxt "select-location-view"
+msgid "Please try changing your filters."
+msgstr "条件を変更してみてください。"
 
 msgctxt "select-location-view"
 msgid "Providers: %(numberOfProviders)d"
@@ -2166,9 +2562,22 @@ msgctxt "select-location-view"
 msgid "Recents"
 msgstr "最近の項目"
 
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
 msgctxt "select-location-view"
-msgid "Setting: %(settingName)s"
-msgstr "設定: %(settingName)s"
+msgid "Selection does not match filter settings"
+msgstr "選択したサーバーがフィルター設定に一致しません"
+
+#. Error label informing the user that their currently selected server
+#. does not match their current filter settings
+msgctxt "select-location-view"
+msgid "Selection is unavailable"
+msgstr "選択したサーバーは利用できません"
+
+#. Text for a button that sets multihop mode to "Always".
+msgctxt "select-location-view"
+msgid "Set multihop to \"Always\""
+msgstr "マルチホップを「常に有効」に設定"
 
 #. Text showing how many locations are currently shown out of the total number of locations, e.g. "Showing 5 of 250"
 #. Available placeholders:
@@ -2178,11 +2587,32 @@ msgctxt "select-location-view"
 msgid "Showing %(visibleRelays)s of %(totalRelays)s"
 msgstr "%(totalRelays)s件中%(visibleRelays)s件を表示中"
 
+#. Text explaining that the entry server is automatically selected based on the chosen location.
+msgctxt "select-location-view"
+msgid "The entry server is currently selected to automatically work with your selected location."
+msgstr "現在、選択したロケーションに合わせて入口サーバーが自動選択されています。"
+
+#. Text explaning that if the user want to manually select a server, they need to switch multihop mode.
+msgctxt "select-location-view"
+msgid "To manually select an entry server please switch multihop mode to \"Always\"."
+msgstr "入口サーバーを手動で選択するには、マルチホップモードを「常に有効」に切り替えてください。"
+
 #. Label for a menu option to change the Multihop mode setting
 #. option to "When needed".
 msgctxt "select-location-view"
 msgid "When needed"
 msgstr "必要時"
+
+#. Text in dialog explaining the behavior of the “Automatic” location option
+msgctxt "select-location-view"
+msgid "When the “Automatic” location is selected, the app automatically picks a random entry server, prioritizing those closer to the exit location for better performance."
+msgstr "「自動」ロケーションを選択すると、アプリはパフォーマンスを向上させるため、出口ロケーションに近いサーバーを優先して入口サーバーをランダムに選択します。"
+
+#. Text in dialog explaining that selecting the “Automatic” location option
+#. will override the entry filters the user has selected.
+msgctxt "select-location-view"
+msgid "You currently have entry filters applied. Selecting the “Automatic” location, the app will ignore filter settings for the entry server."
+msgstr "現在、入口サーバーにフィルターが適用されています。「自動」ロケーションを選択すると、アプリは入口サーバーのフィルター設定を無視します。"
 
 msgctxt "settings-import"
 msgid "Clear all overrides"
@@ -2275,11 +2705,32 @@ msgctxt "settings-view"
 msgid "Multihop"
 msgstr "マルチホップ"
 
+#. Information to the user about multihop "Never" mode.
+msgctxt "settings-view"
+msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
+msgstr "マルチホップは無効になっています。接続を確立するには、選択したロケーションが現在有効なすべての設定に対応している必要があります。"
+
+#. Information to the user about multihop "Always" mode.
+msgctxt "settings-view"
+msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
+msgstr "マルチホップは有効です。接続は入口サーバーを経由し、選択したロケーションから外部ネットワークへ接続されます。"
+
+#. Information to the user about multihop in general.
+#. %(wireGuard)s - Will be replaced by "WireGuard"
+#. <br></br> - Will be replaced by a line break.
+msgctxt "settings-view"
+msgid "Multihop routes your traffic into one %(wireGuard)s server and out another, making it harder to trace. This increases anonymity online at the cost of increased latency. Multihop has three different modes to choose between: <br></br> When needed, Always, and Never."
+msgstr "マルチホップでは、通信を1台の%(wireGuard)sサーバーに送り、別のサーバーから送信することで、通信の追跡を困難にします。これにより、通信の遅延は大きくなりますが、オンラインでの匿名性は高まります。マルチホップには、次の3つのモードがあります。<br></br>「必要時」「常に有効」「無効」"
+
 #. Display name of the currently selected option for the Multihop mode setting
 #. when the "Never" option is selected.
 msgctxt "settings-view"
 msgid "Never"
 msgstr "無効"
+
+msgctxt "settings-view"
+msgid "Not all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
+msgstr "すべてのロケーションやサーバーが、アプリ内のすべての機能に対応しているわけではありません。選択したロケーションやサーバーが有効にした機能に対応していない場合、アプリは対応可能なサーバーを経由して自動的にマルチホップ接続を行います。"
 
 #. Title label in navigation bar
 msgctxt "settings-view"
@@ -2290,6 +2741,16 @@ msgstr "設定"
 msgctxt "settings-view"
 msgid "Support"
 msgstr "サポート"
+
+msgctxt "settings-view"
+msgid "This ensures your connection does not get blocked due to incompatible settings."
+msgstr "これにより、互換性のない設定によって接続がブロックされるのを防ぎます。"
+
+#. Information to the user about multihop "When needed" mode.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "settings-view"
+msgid "This will be indicated by the <img></img> symbol"
+msgstr "この状態は<img></img>アイコンで示されます"
 
 #. Label for the app info list item indicating that an update is available and can be downloaded
 msgctxt "settings-view"
@@ -2527,6 +2988,10 @@ msgid "Connecting. %(location)s"
 msgstr "接続中です。%(location)s"
 
 msgctxt "troubleshoot"
+msgid "Check if security software or a system policy on your device disables device installation."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Disable split tunneling"
 msgstr "スプリットトンネリングを無効化"
 
@@ -2547,12 +3012,20 @@ msgid "If you have installed another VPN then try to uninstall that."
 msgstr "他のVPNをインストールしている場合は、それをアンインストールしてみてください。"
 
 msgctxt "troubleshoot"
+msgid "In the registry editor, go to HKEY_LOCAL_MACHINE > SYSTEM > CurrentControlSet > Services > DeviceInstall > Parameters."
+msgstr ""
+
+msgctxt "troubleshoot"
 msgid "Make sure you have NF tables support."
 msgstr "nftablesがサポートされていることを確認します。"
 
 msgctxt "troubleshoot"
 msgid "Open system settings"
 msgstr "システム設定を開く"
+
+msgctxt "troubleshoot"
+msgid "Set the registry value “DeviceInstallDisabled” to 0, or delete it."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "This error can happen when something other than Mullvad is actively updating the DNS."
@@ -2581,6 +3054,10 @@ msgstr "VMwareのアンインストールを試してください。"
 msgctxt "troubleshoot"
 msgid "Unable to communicate with the split tunnel driver."
 msgstr "スプリットトンネルドライバーと通信できません。"
+
+msgctxt "troubleshoot"
+msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is caused by device installation being disabled on this system."
+msgstr ""
 
 msgctxt "troubleshoot"
 msgid "Unable to start tunnel connection because of a failure when creating the tunnel device. This is often caused by conflicts with the VMware Bridge Protocol."
@@ -2696,10 +3173,6 @@ msgid "Anti-censorship"
 msgstr "検閲回避"
 
 msgctxt "vpn-settings-view"
-msgid "Attention: enabling this will always require a Mullvad VPN connection in order to reach the internet."
-msgstr "注意: この設定を有効にすると、インターネットにアクセスするために常にMullvad VPNへの接続が必要になります。"
-
-msgctxt "vpn-settings-view"
 msgid "Attention: this setting cannot be used in combination with <b>%(customDnsFeatureName)s</b>"
 msgstr "注意: この設定を「<b>%(customDnsFeatureName)s</b>」と一緒に使用することはできません"
 
@@ -2773,10 +3246,6 @@ msgid "It does this by allowing network communication outside the tunnel to loca
 msgstr "これは、トンネル外のネットワーク通信をローカルのマルチキャストおよびブロードキャスト範囲、および以下のプライベート IP 範囲との間で許可することによって行われます。"
 
 msgctxt "vpn-settings-view"
-msgid "Kill switch"
-msgstr "キルスイッチ"
-
-msgctxt "vpn-settings-view"
 msgid "Launch app on start-up"
 msgstr "システム起動時にアプリを起動"
 
@@ -2803,24 +3272,8 @@ msgid "Social media"
 msgstr "ソーシャルメディア"
 
 msgctxt "vpn-settings-view"
-msgid "The app’s built-in kill switch is always on. This setting will additionally block the internet if clicking Disconnect or Quit."
-msgstr "アプリに組み込まれているキルスイッチは常にオンになっています。この設定を有効にすると、\"接続解除\" または \"終了\" をクリックした場合にインターネットが補助的にブロックされます。"
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents."
-msgstr "キルスイッチとロックダウンモードの違いは、キルスイッチではトンネルの自動再接続やソフトウェアのクラッシュなどが発生した場合に漏洩を防止できることです。"
-
-msgctxt "vpn-settings-view"
-msgid "The difference between the Kill Switch and Lockdown Mode is that the Kill Switch will prevent any leaks from happening during automatic tunnel reconnects, software crashes and similar accidents. With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "キルスイッチとロックダウンモードの違いは、キルスイッチではトンネルの自動再接続やソフトウェアのクラッシュなどが発生した場合に漏洩を防止できるのに対し、ロックダウンモードが有効な場合はMullvad VPNサーバーに接続しなければインターネットにアクセスできないことです。手動で接続を解除するか、アプリを終了すると接続がブロックされます。"
-
-msgctxt "vpn-settings-view"
 msgid "The DNS server you want to add is a private IP. You must ensure that your network interfaces are configured to use it."
 msgstr "追加するDNSサーバーのIPアドレスは、プライベートIPです。ネットワークインターフェイスがこのアドレスを使用するように構成されていることを確認してください。"
-
-msgctxt "vpn-settings-view"
-msgid "This built-in feature prevents your traffic from leaking outside of the VPN tunnel if your network suddenly stops working or if the tunnel fails, it does this by blocking your traffic until your connection is reestablished."
-msgstr "この組み込みの機能は、突然のネットワーク停止やトンネルの障害が発生した場合に接続が再確立されるまでトラフィックをブロックすることで、トラフィックがVPNトンネルの外に漏洩するのを防ぎます。"
 
 msgctxt "vpn-settings-view"
 msgid "This feature allows access to other devices on the local network, such as for sharing, printing, streaming, etc."
@@ -2854,6 +3307,11 @@ msgctxt "vpn-settings-view"
 msgid "Warning: The malware blocker is not an anti-virus and should not be treated as such, this is just an extra layer of protection."
 msgstr "警告: マルウェアブロッカーはウィルス対策ではありませんので、そのような用途には使用しないでください。あくまで追加の保護レイヤーに過ぎません。"
 
+#. Warning message shown in dialog when enabling lockdown mode.
+msgctxt "vpn-settings-view"
+msgid "Warning: this will block the internet if you aren’t connected through the Mullvad app."
+msgstr "警告: Mullvadアプリ経由で接続していない場合、インターネットへのアクセスがブロックされます。"
+
 msgctxt "vpn-settings-view"
 msgid "When this feature is enabled it stops the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
 msgstr "この機能を有効にすると、広告、マルウェア、トラッカーなどの配信が確認されている特定のドメインまたはWebサイトへのデバイスの接続が阻止されます。"
@@ -2862,9 +3320,12 @@ msgctxt "vpn-settings-view"
 msgid "When this feature is enabled, IPv6 can be used alongside IPv4 in the VPN tunnel to communicate with internet services."
 msgstr "この機能が有効である場合、VPNトンネルにIPv6とIPv4を併用してインターネットサービスと通信できます。"
 
+#. Explanation shown in the info dialog for Lockdown mode.
+#. Available placeholders:
+#. %(lockdownModeSettingName)s - The name of the Lockdown mode setting
 msgctxt "vpn-settings-view"
-msgid "With Lockdown Mode enabled, you must be connected to a Mullvad VPN server to be able to reach the internet. Manually disconnecting or quitting the app will block your connection."
-msgstr "ロックダウンモードが有効な場合はMullvad VPNサーバーに接続しなければインターネットにアクセスできません。手動で接続を解除するか、アプリを終了すると接続がブロックされます。"
+msgid "With %(lockdownModeSettingName)s enabled, you can only reach the internet if you’re connected through the Mullvad app. Your network traffic will be blocked if you manually disconnect or quit the app."
+msgstr "%(lockdownModeSettingName)sを有効にすると、Mullvadアプリ経由で接続している場合にのみインターネットにアクセスできます。手動で接続を切断した場合やアプリを終了した場合は、ネットワークトラフィックがブロックされます。"
 
 #. Title label in navigation bar
 msgctxt "wireguard-settings-nav"
@@ -2900,8 +3361,17 @@ msgid "Always"
 msgstr "常に有効"
 
 msgctxt "wireguard-settings-view"
+msgid "An additional server is used to match your settings for your selected location"
+msgstr "選択したロケーションの設定に合わせるため、追加のサーバーが使用されます"
+
+msgctxt "wireguard-settings-view"
 msgid "Attention: This increases network traffic and will also negatively affect speed, latency, and battery usage. Use with caution on limited plans."
 msgstr "注意: これによりネットワークトラフィックが増加し、速度、遅延、およびバッテリー使用率に悪影響を及ぼします。上限付きプランでは注意して使用してください。"
+
+#. Warning about ignoring filter settings for the automatically selected entry server.
+msgctxt "wireguard-settings-view"
+msgid "Attention: This will ignore filter settings for the entry server that is being automatically selected."
+msgstr "注意: これにより、自動選択される入口サーバーのフィルター設定は無視されます。"
 
 msgctxt "wireguard-settings-view"
 msgid "By using sophisticated AI it’s possible to analyze the traffic of data packets going in and out of your device (even if the traffic is encrypted)."
@@ -2935,10 +3405,6 @@ msgstr "MTU"
 msgctxt "wireguard-settings-view"
 msgid "Multihop"
 msgstr "マルチホップ"
-
-msgctxt "wireguard-settings-view"
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online."
-msgstr "マルチホップはトラフィックをあるWireGuardサーバーにルーティングし、別サーバーに送出することで追跡を困難にします。これによって遅延が増加しますが、オンラインの匿名性は高まります。"
 
 #. Label for the Multihop mode setting's option to never use the multihop
 #. feature.
@@ -2994,6 +3460,17 @@ msgctxt "wireguard-settings-view"
 msgid "This feature makes the WireGuard tunnel resistant to potential attacks from quantum computers."
 msgstr "この機能は、WireGuardトンネルに量子コンピューターからの潜在的な攻撃に対する耐性を与えます。"
 
+#. Explanation for the symbol indicating automatic multihop.
+#. <img></img> - Will be replaced by an icon.
+msgctxt "wireguard-settings-view"
+msgid "This will be indicated by the <img></img> symbol."
+msgstr "この状態は<img></img>アイコンで示されます。"
+
+#. Explanation for the "When needed" option in the Multihop mode setting.
+msgctxt "wireguard-settings-view"
+msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server."
+msgstr "現在の設定が選択したロケーションで機能し、接続がブロックされないように、アプリは別の入口サーバーを経由するマルチホップ接続を自動的に行う場合があります。"
+
 msgctxt "wireguard-settings-view"
 msgid "UDP-over-TCP"
 msgstr "UDP-over-TCP"
@@ -3019,1134 +3496,4 @@ msgstr "必要時"
 msgctxt "wireguard-settings-view"
 msgid "Which TCP port the UDP-over-TCP obfuscation protocol should connect to on the VPN server."
 msgstr "UDP-over-TCP難読化プロトコルで接続する必要のあるVPNサーバーのTCPポートです。"
-
-msgid "%1$d out of %2$d"
-msgstr "%1$d / %2$d"
-
-msgid "%1$s Back"
-msgstr "%1$s 戻る"
-
-msgid "%1$s more..."
-msgstr "その他%1$s件…"
-
-msgid "%1$s was added to \"%2$s\""
-msgstr "%1$sが「%2$s」に追加されました"
-
-msgid "%1$s was removed from \"%2$s\""
-msgstr "%1$sが「%2$s」から削除されました"
-
-msgid "%1$s, %2$s, %3$s"
-msgstr "%1$s、%2$s、%3$s"
-
-msgid "%s (Entry)"
-msgstr "%s (入口)"
-
-msgid "%s (Exit)"
-msgstr "%s (出口)"
-
-msgid "%s (added)"
-msgstr "%s (追加済み)"
-
-msgid "%s (removed)"
-msgstr "%s (削除済み)"
-
-msgid "%s is already selected as entry relay"
-msgstr "%sはすでに入口中継サーバーとして選択されています"
-
-msgid "%s is already selected as exit relay"
-msgstr "%sはすでに出口中継サーバーとして選択されています"
-
-msgid "%s is unavailable"
-msgstr "%sは使用できません"
-
-msgid "%s settings."
-msgstr "%sの設定。"
-
-msgid "%s was added to your account."
-msgstr "ご利用のアカウントに %s が追加されました。"
-
-msgid "(%d)"
-msgstr "(%d)"
-
-msgid "1. After clicking on the \"Go to VPN settings\" button below, click on the cogwheel next to the \"Mullvad VPN\" name."
-msgstr "1. 下の [VPN設定に移動] ボタンをクリックし、[Mullvad VPN] 名の横にある歯車をクリックします。"
-
-msgid "2. To enable Auto-connect, click on the toggle next to \"Always-on VPN\"."
-msgstr "2. 自動接続を有効にするには、[Always-on VPN] の横のトグルボタンをクリックします。"
-
-msgid "3. To enable Lockdown mode, click on the toggle next to \"Block connections without VPN\".<br /><br /><b>Warning: This setting blocks split apps and the Local Network Sharing feature.</b>"
-msgstr "3. ロックダウンモードを有効にするには、[VPN 以外の接続のブロック] の横にあるトグルボタンをクリックします。<br /><br /><b>警告: この設定では、分割アプリとローカルネットワーク共有の機能がブロックされます。</b>"
-
-msgid "30 days was added to your account."
-msgstr "アカウントに30日分が追加されました。"
-
-msgid "90 days was added to your account."
-msgstr "アカウントに90日分が追加されました。"
-
-msgid "<b>Account recovery will not be possible.</b>"
-msgstr "<b>アカウントの復旧はできません。</b>"
-
-msgid "<b>Always</b>\\nMultihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "<b>常に有効</b>\\nマルチホップが有効になります。通信は入口サーバーを経由し、選択したロケーションから送信されます。"
-
-msgid "<b>Attention: DNS settings might not go into effect immediately.</b>"
-msgstr "<b>注意：DNS設定はすぐに反映されない場合があります。</b>"
-
-msgid "<b>Attention:</b> Local network sharing is not compatible with “Block connections without VPN”."
-msgstr "<b>注意: </b>ローカルネットワーク共有と「VPNなしの接続をブロック」は併用できません。"
-
-msgid "<b>Attention:</b> Only some servers support the full port range."
-msgstr "<b>注意:</b> 全ポート範囲をサポートしているのは一部のサーバーのみです。"
-
-msgid "<b>Attention:</b> The app will close automatically and needs to be manually opened again after selecting a new icon and title. This will not impact your VPN connection."
-msgstr "<b>注意：</b>新しいアイコンとタイトルを選択すると、アプリは自動的に終了します。その後、手動で再起動する必要があります。なお、この操作によってVPN接続が切断されることはありません。"
-
-msgid "<b>DNS content blockers</b>"
-msgstr "<b>DNSコンテンツブロッカー</b>"
-
-msgid "<b>Never</b>\\nMultihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "<b>無効</b>\\nマルチホップが無効になります。接続を確立するには、選択したロケーションが有効になっているすべての設定に対応している必要があります。"
-
-msgid "<b>Please note that these methods do not improve performance, and may increase system utilization and battery consumption.</b>"
-msgstr "<b>これらの方式はパフォーマンスを向上させるものではなく、システム使用率やバッテリー消費量を増加させる可能性がありますのでご注意ください。</b>"
-
-msgid "<b>Private IP ranges</b>"
-msgstr "<b>プライベートIPアドレス範囲</b>"
-
-msgid "<b>This action cannot be undone.</b>"
-msgstr "<b>この操作は取り消すことができません。</b>"
-
-msgid "<b>This can impact your anonymity.</b> Avoid enabling this on public or untrusted networks, as your device may become visible to others."
-msgstr "<b>匿名性が損なわれる可能性があります。</b> 公共のネットワークや信頼できないネットワークでは有効にしないでください。デバイスが他のユーザーから見える状態になる可能性があります。"
-
-msgid "<b>Warning:</b>"
-msgstr "<b>警告：</b>"
-
-msgid "<b>When needed</b>\\nNot all our locations/servers support every feature in the app. If your selected location/server doesn’t support the features you’ve enabled, the app will automatically multihop via a compatible server."
-msgstr "<b>必要時</b>\\nすべてのロケーションやサーバーが、アプリのすべての機能に対応しているわけではありません。選択したロケーションやサーバーが有効にした機能に対応していない場合、アプリは対応するサーバーを経由して自動的にマルチホップ接続を行います。"
-
-msgid "<b>You will lose access to this account on all devices.</b>"
-msgstr "<b>すべてのデバイスでこのアカウントへのアクセス権が失われます。</b>"
-
-msgid "API reachable, adding method..."
-msgstr "API に到達可能です。方法を追加しています..."
-
-msgid "API unreachable, save method anyway?"
-msgstr "API に到達できません。方法を保存しますか？"
-
-msgid "Account credit expires in a few minutes"
-msgstr "アカウントのクレジットが数分後に無効になります"
-
-msgid "Account deleted"
-msgstr "アカウントを削除しました"
-
-msgid "Account number must match"
-msgstr "アカウント番号が一致している必要があります"
-
-msgid "Account recovery will not be possible."
-msgstr "アカウントの復旧はできません。"
-
-msgid "Account time reminders"
-msgstr "アカウント時間のリマインダー"
-
-msgid "Add 30 days time (%s)"
-msgstr "30日分を追加する (%s)"
-
-msgid "Add 90 days time (%s)"
-msgstr "90日分を追加 (%s)"
-
-msgid "Add DNS server"
-msgstr "DNS サーバーを追加"
-
-msgid "Add locations"
-msgstr "場所の追加"
-
-msgid "Add time"
-msgstr "時間を追加"
-
-msgid "Add to list"
-msgstr "リストに追加"
-
-msgid "Adding method..."
-msgstr "方法を追加しています..."
-
-msgid "After updating a VPN app on Android 16, devices might end up in a state where VPN apps are no longer able to reach the internet."
-msgstr "Android 16でVPNアプリを更新すると、デバイス上のVPNアプリがインターネットにアクセス不可能な状態になる可能性があります。"
-
-msgid "All"
-msgstr "すべて"
-
-msgid "All applications"
-msgstr "すべてのアプリケーション"
-
-msgid "All overrides will be reset and servers IP addresses, in the Select location view, will go back to default."
-msgstr "すべてのオーバーライドはリセットされ、場所の選択ビューのサーバーの IP アドレスはデフォルトに戻ります。"
-
-msgid "Always-on VPN assigned to %s"
-msgstr "Always-on VPNは%sに割り当てられました"
-
-msgid "Always-on VPN assigned to other VPN"
-msgstr "Always-on VPNは他のVPNに割り当てられました"
-
-msgid "An additional server is used to match your settings for your selected location"
-msgstr "選択したロケーションの設定に合わせるため、追加のサーバーが使用されます"
-
-msgid "An entry server is currently selected automatically when needed to ensure a working connection. To manually select an entry server, please switch multihop mode to “Always”."
-msgstr "安定した接続を確保するため、必要に応じて入口サーバーが自動的に選択されます。入口サーバーを手動で選択するには、マルチホップモードを「常に有効」に切り替えてください。"
-
-msgid "Android 16 has a known issue. Please restart your device and try again. To learn more,"
-msgstr "Android 16には既知の問題があります。デバイスを再起動して再試行してください。詳細は、"
-
-msgid "Any remaining time will be null and void."
-msgstr "残りの期間はすべて無効となります。"
-
-msgid "App icon"
-msgstr "アプリのアイコン"
-
-msgid "Appearance"
-msgstr "外観"
-
-msgid "Applying changes..."
-msgstr "変更内容を適用しています…"
-
-msgid "Are you sure you want to log <b>%s</b> out?"
-msgstr "本当に<b>%s</b>をログアウトしますか？"
-
-msgid "At least one method needs to be enabled"
-msgstr "方法は少なくとも 1 つは有効化する必要があります"
-
-msgid "Attention: If \"Block connections without VPN\" is enabled, split apps will not have Internet. Always keep in mind that split tunneling is a privacy risk."
-msgstr "注意: [VPNを使用していない接続をブロックする] が有効な場合、スプリット対象のアプリはインターネットを使用できません。スプリットトンネリングにはプライバシーのリスクがあることに常に注意してください。"
-
-msgid "Attention: In this mode, filters are ignored for the additional server."
-msgstr "注意: このモードでは、追加サーバーに対してフィルター設定は適用されません。"
-
-msgid "Attention: This will ignore filter settings for the server that is being used as an entry point."
-msgstr "注意: これにより、入口に使用されるサーバーのフィルター設定は無視されます。"
-
-msgid "Attention: With the “Automatic” location, filters are ignored for the entry server."
-msgstr "注意: 場所を「自動」にすると、入口サーバーのフィルター設定は無視されます。"
-
-msgid "Auto-connect & Lockdown mode"
-msgstr "自動接続とロックダウンモード"
-
-msgid "Auto-connect is called Always-on VPN in the Android system settings and it makes sure you are constantly connected to the VPN tunnel and auto connects after restart."
-msgstr "自動接続はAndroidシステム設定で「Always-on VPN」と呼ばれており、確実に一貫してVPNトンネルに接続し、再起動の後に自動接続を行う機能です。"
-
-msgid "Automatic (%s)"
-msgstr "自動 (%s)"
-
-msgid "Automatically connect on device start-up."
-msgstr "デバイスの起動時に自動接続します。"
-
-msgid "Blocking internet (device offline)"
-msgstr "インターネットをブロック中 (デバイスがオフライン)"
-
-msgid "Blocking..."
-msgstr "ブロック中…"
-
-msgid "Browser"
-msgstr "ブラウザ"
-
-msgid "By attaching your account token it links this report to your account, which helps us resolve your issue quicker. All reports are automatically deleted after a period of time."
-msgstr "アカウントトークンを添付するとこのレポートがアカウントに関連付けられ、より迅速に問題を解決することができます。すべてのレポートは一定期間が経過した後に自動で削除されます。"
-
-msgid "By checking this box I agree to the risks involved with deleting my account"
-msgstr "このボックスにチェックを入れることで、アカウント削除に伴うリスクに同意します"
-
-msgid "Can’t connect?"
-msgstr "接続できませんか？"
-
-msgid "Change the title and icon of the Mullvad VPN app on your Android device. This will not change the icon for any Mullvad VPN related notifications."
-msgstr "Androidデバイス上で、Mullvad VPNアプリのタイトルとアイコンを変更します。この変更は、Mullvad VPNに関連する通知のアイコンには適用されません。"
-
-msgid "Change to “When needed”"
-msgstr "「必要時」に変更"
-
-msgid "Clear input"
-msgstr "入力をクリア"
-
-msgid "Click here to read more"
-msgstr "詳細はこちら"
-
-msgid "Collapse"
-msgstr "折りたたむ"
-
-msgid "Connect on device start-up"
-msgstr "デバイス起動時に接続"
-
-msgid "Connect to a different network"
-msgstr "別のネットワークに接続する"
-
-msgid "Connecting..."
-msgstr "接続中..."
-
-msgid "Contact support"
-msgstr "サポートに問い合わせる"
-
-msgid "Continue"
-msgstr "続行"
-
-msgid "Copied Mullvad account number to clipboard"
-msgstr "Mullvadアカウント番号をクリップボードにコピーしました"
-
-msgid "Copied logs to clipboard"
-msgstr "ログをクリップボードにコピーしました"
-
-msgid "Copy"
-msgstr "コピー"
-
-msgid "Could not display remaining days."
-msgstr "残り日数を表示できませんでした。"
-
-msgid "Create new list"
-msgstr "リストの新規作成"
-
-msgid "Critical error (your attention is required)"
-msgstr "重大なエラー (ご注意ください)"
-
-msgid "Current: %s"
-msgstr "現在の設定: %s"
-
-msgid "Custom DNS server addresses %1$s are invalid"
-msgstr "カスタムDNSサーバーアドレス %1$s は無効です"
-
-msgid "DNS settings"
-msgstr "DNS設定"
-
-msgid "DNS settings might not go into effect immediately."
-msgstr "DNS設定はすぐに適用されない可能性があります."
-
-msgid "Delete \"%s\"?"
-msgstr "\"%s\" を削除しますか？"
-
-msgid "Delete account"
-msgstr "アカウントを削除する"
-
-msgid "Delete method"
-msgstr "方法を削除"
-
-msgid "Delete method?"
-msgstr "方法を削除しますか？"
-
-msgid "Deleting your account cannot be undone."
-msgstr "アカウントを削除すると元に戻すことはできません。"
-
-msgid "Deleting your account:"
-msgstr "アカウントの削除："
-
-msgid "Direct"
-msgstr "ダイレクト"
-
-msgid "Disable all \"%s\" above to activate this setting."
-msgstr "この設定を有効にするには、上の [%s] をすべて無効にしてください。"
-
-msgid "Disable multihop"
-msgstr "マルチホップを無効化する"
-
-msgid "Discard"
-msgstr "破棄"
-
-msgid "Discard changes?"
-msgstr "変更内容を破棄しますか？"
-
-msgid "Disconnected (No VPN permission)"
-msgstr "接続が解除されました (VPN のアクセス許可なし)"
-
-msgid "Disconnecting..."
-msgstr "接続解除中..."
-
-msgid "Dismiss"
-msgstr "閉じる"
-
-msgid "Edit custom lists"
-msgstr "カスタムリストを編集する"
-
-msgid "Edit list"
-msgstr "リストの編集"
-
-msgid "Edit lists"
-msgstr "リストを編集"
-
-msgid "Edit locations"
-msgstr "場所の編集"
-
-msgid "Enable all & retry"
-msgstr "すべて有効化してもう一度試す"
-
-msgid "Enable all access methods in the app"
-msgstr "アプリですべてのアクセス方法を有効にする"
-
-msgid "Enable method"
-msgstr "方法を有効化する"
-
-msgid "Enable this for services such as file sharing, printing, media streaming, and device discovery to work while connected to the VPN."
-msgstr "VPN接続中にファイル共有、印刷、メディアストリーミング、デバイス検出などの機能を使用できるようにします。"
-
-msgid "Enter MTU"
-msgstr "MTU を入力"
-
-msgid "Enter account number digits"
-msgstr "アカウント番号を入力してください"
-
-msgid "Enter an account number"
-msgstr "アカウント番号を入力"
-
-msgid "Entry filter"
-msgstr "入口フィルター"
-
-msgid "Entry relay is the same as exit relay"
-msgstr "入口中継サーバーと出口中継サーバーが同じです"
-
-msgid "Excluded applications"
-msgstr "除外対象アプリケーション"
-
-msgid "Exit filter"
-msgstr "出口フィルター"
-
-msgid "Expand"
-msgstr "展開"
-
-msgid "External link"
-msgstr "外部リンク"
-
-msgid "FAILED TO CONNECT"
-msgstr "接続に失敗しました"
-
-msgid "Failed to apply patch"
-msgstr "パッチを適用できませんでした"
-
-msgid "Failed to delete account, please contact support"
-msgstr "アカウントを削除できません。サポートまでお問い合わせください"
-
-msgid "Failed to load products, please try again"
-msgstr "製品を読み込めませんでした。再試行してください"
-
-msgid "Failed to set to current - API not reachable"
-msgstr "現在の設定に設定できませんでした。API に到達できません"
-
-msgid "Failed to set to current - Unknown reason"
-msgstr "現在の設定に設定できません。原因は不明です"
-
-msgid "File"
-msgstr "ファイル"
-
-msgid "Filters are overridden when using an automatic location"
-msgstr "自動ロケーションを使用中は、フィルターが上書きされます"
-
-msgid "Filters can now be set separately for entry and exit locations."
-msgstr "今後は入口と出口のロケーションでフィルターを個別に設定できます。"
-
-msgid "For details, please see our %s."
-msgstr "詳細については、当社の%sをご覧ください。"
-
-msgid "For the VPN to connect automatically on device startup, the app must have VPN permissions. You can grant these by clicking “Connect” in the map view and selecting “OK” if prompted. Additionally, ensure the app is installed on the internal storage by checking the storage information in the app details in system settings."
-msgstr "デバイスの起動時にVPNを自動接続するには、アプリにVPNへのアクセス許可が必要です。このアクセス許可は、地図表示で [接続] をクリックし、プロンプトが表示されたら [OK] を選択すると付与できます。また、システム設定のアプリの詳細でストレージ情報を調べ、内部ストレージにアプリがインストールされていることも確認してください。"
-
-msgid "Generating..."
-msgstr "生成中…"
-
-msgid "Go to VPN settings"
-msgstr "VPN設定に移動"
-
-msgid "Going to login will unblock the internet on this device."
-msgstr "ログインに進むと、このデバイスのインターネットのブロックが解除されます。"
-
-msgid "Google Play payment pending"
-msgstr "Google Playの決済は未完了です"
-
-msgid "Google Play payment pending, this might take some time"
-msgstr "Google Playの決済は未完了です。これには時間がかかる場合があります"
-
-msgid "Google Play payment verification failed"
-msgstr "Google Playの支払い確認に失敗しました"
-
-msgid "Google Play unavailable"
-msgstr "Google Playを使用できません"
-
-msgid "How it works"
-msgstr "仕組み"
-
-msgid "IPv4 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv4は利用できません。「デバイスのIPバージョン」の設定を変更してみてください。"
-
-msgid "IPv6 is not available, please try changing \"Device IP version\" setting."
-msgstr "IPv6は利用できません。「デバイスのIPバージョン」の設定を変更してみてください。"
-
-msgid "Icon and title"
-msgstr "アイコンとタイトル"
-
-msgid "If the icon and title is still not changed after the app has closed, please try restarting the device."
-msgstr "アプリを終了してもアイコンとタイトルが変更されない場合は、デバイスを再起動してみてください。"
-
-msgid "If these steps don’t work, please send an email to support using the button below. It will automatically attach the logs which have been anonymized."
-msgstr "これらの手順で問題が解決しない場合には、以下のボタンを使ってサポートまでメールをお送りください。匿名化されたログが自動で添付されます。"
-
-msgid "If you have any issues"
-msgstr "問題が発生した場合"
-
-msgid "Import new overrides by"
-msgstr "新しいオーバーライドのインポート"
-
-msgid "Import successful, overrides active"
-msgstr "インポートが正常に完了しました。オーバーライドは有効です"
-
-msgid "Importing new overrides might replace some previously imported overrides."
-msgstr "新しいオーバーライドをインポートすると、以前インポートしたオーバーライドが置き換えられる可能性があります。"
-
-msgid "In-app products unavailable, please make sure you have the latest version of Google Play."
-msgstr "アプリ内アイテムを利用できません。最新バージョンのGoogle Playを使用していることを確認してください。"
-
-msgid "Include my account token for faster help with payment or account related issues"
-msgstr "お支払いやアカウント関連の問題を迅速に解決するために、私のアカウントトークンを含めます"
-
-msgid "Info"
-msgstr "情報"
-
-msgid "Internet"
-msgstr "インターネット"
-
-msgid "Invalid IP address"
-msgstr "無効なIPアドレス"
-
-msgid "Invalid IPv6 config, please try to change the VPN settings."
-msgstr "IPv6の設定が無効です。VPNの設定を変更してください。"
-
-msgid "Invalid MTU value"
-msgstr "無効なMTU値"
-
-msgid "Invalid or missing value \"%1$s\""
-msgstr "値「%1$s」は無効であるか、欠測しています"
-
-msgid "It does this by performing an extra key exchange using a quantum safe algorithm and mixing the result into WireGuard’s regular encryption. This extra step uses approximately 500 kiB of traffic every time a new tunnel is established."
-msgstr "耐量子アルゴリズムで追加の鍵の交換を実行し、結果をWireGuardの通常の暗号化に混合させることで行われます。この追加ステップでは、新しいトンネルが確立されるたびに約500kiBのトラフィックが使用されます。"
-
-msgid "Less than a day left on this account"
-msgstr "このアカウントの残り時間は1日未満です"
-
-msgid "Lets you select apps that should access the Internet directly without going through the VPN tunnel."
-msgstr "VPN トンネルを経由せずに、直接インターネットにアクセスするアプリを選択できます。"
-
-msgid "List name"
-msgstr "リスト名"
-
-msgid "Loading products"
-msgstr "製品を読み込み中"
-
-msgid "Locations"
-msgstr "場所"
-
-msgid "Locations were changed for \"%s\""
-msgstr "\"%s\" の場所が変更されました"
-
-msgid "Log in"
-msgstr "ログイン"
-
-msgid "Makes sure the device is always on the VPN tunnel."
-msgstr "デバイスが必ずVPNトンネルを使用するようにします。"
-
-msgid "Migrated settings"
-msgstr "移行された設定"
-
-msgid "More actions"
-msgstr "その他の操作"
-
-msgid "Mullvad services unavailable"
-msgstr "Mullvadサービスを使用できません"
-
-msgid "Multihop entry set to “Automatic”"
-msgstr "マルチホップの入口は「自動」に設定されました"
-
-msgid "Multihop is disabled"
-msgstr "マルチホップは無効です"
-
-msgid "Multihop is disabled. Your selected location must support all active settings in order to establish a connection."
-msgstr "マルチホップは無効になっています。接続を確立するには、選択したロケーションが現在有効なすべての設定に対応している必要があります。"
-
-msgid "Multihop is enabled"
-msgstr "マルチホップは有効です"
-
-msgid "Multihop is enabled. Your connection is routed through an entry server before exiting through the selected location."
-msgstr "マルチホップは有効です。接続は入口サーバーを経由し、選択したロケーションから外部ネットワークへ接続されます。"
-
-msgid "Multihop is now split into three modes: When needed, Always, and Never.\\nThis gives you more flexibility with your connection preferences."
-msgstr "マルチホップが「必要時」「常に有効」「無効」の3つのモードに分かれました。\\nこれにより、接続設定をより柔軟に選択できるようになっています。"
-
-msgid "Multihop routes your traffic into one WireGuard server and out another, making it harder to trace. This results in increased latency but increases anonymity online. Multihop has three different modes to choose between:\\nWhen needed, Always, and Never."
-msgstr "マルチホップは、通信を1つのWireGuardサーバー経由で別のサーバーから送信することで、追跡を困難にします。これにより、遅延は増加しますが、オンラインでの匿名性が高まります。マルチホップには、次の3つのモードがあります。\\n「必要時」「常に有効」「無効」"
-
-msgid "Multihop when needed"
-msgstr "必要時にマルチホップ"
-
-msgid "Name is already taken."
-msgstr "名前はすでに使用されています。"
-
-msgid "Name was changed to %s"
-msgstr "名前が %s に変更されました"
-
-msgid "Navigate"
-msgstr "移動"
-
-msgid "New multihop modes"
-msgstr "新しいマルチホップモード"
-
-msgid "Next %1$s"
-msgstr "次へ %1$s"
-
-msgid "No Android app store installed, could not open link"
-msgstr "Androidアプリストアがインストールされていないため、リンクを開けませんでした"
-
-msgid "No browser app installed, could not open link"
-msgstr "ブラウザアプリがインストールされていないため、リンクを開けませんでした"
-
-msgid "No changelog was added for this version"
-msgstr "このバージョンに追加された変更履歴はありません。"
-
-msgid "No custom lists available"
-msgstr "利用可能なカスタムリストはありません"
-
-msgid "No email app available on the device"
-msgstr "デバイスに利用可能なメールアプリがありません"
-
-msgid "No entry server match your settings, try changing server or other settings."
-msgstr "設定に一致する入口サーバーが見つかりません。サーバーやその他の設定の変更をお試しください。"
-
-msgid "No exit server match your settings, try changing server or other settings."
-msgstr "設定に一致する出口サーバーが見つかりません。サーバーやその他の設定の変更をお試しください。"
-
-msgid "No internet connection"
-msgstr "インターネット接続がありません"
-
-msgid "No matching servers found."
-msgstr "一致するサーバーが見つかりません。"
-
-msgid "No result for \"%s\", please try a different search"
-msgstr "「%s」の結果はありません。別の検索をお試しください。"
-
-msgid "Not found"
-msgstr "見つかりませんでした"
-
-msgid "Notes"
-msgstr "メモ"
-
-msgid "Notification settings"
-msgstr "通知設定"
-
-msgid "Open app details"
-msgstr "アプリの詳細を開く"
-
-msgid "Overrides active"
-msgstr "オーバーライドは有効です"
-
-msgid "Overrides cleared"
-msgstr "オーバーライドがクリアされました"
-
-msgid "Overrides inactive"
-msgstr "オーバーライドは無効です"
-
-msgid "Password (optional)"
-msgstr "パスワード (オプション)"
-
-msgid "Paste or write overrides to be imported"
-msgstr "インポートするオーバーライドを貼り付けるか、または記入してください"
-
-msgid "Patch not matching specification"
-msgstr "パッチが仕様に一致していません"
-
-msgid "Picks a suitable location based on your exit location, this is based on a number of different factors such as distance, provider, and server load."
-msgstr "出口の場所を基準に最適な場所を自動選択します。距離、プロバイダー、サーバーの負荷などのさまざまな要因を考慮して決定されます。"
-
-msgid "Please enter a message"
-msgstr "メッセージを入力してください"
-
-msgid "Please enter a name"
-msgstr "名前を入力してください"
-
-msgid "Please enter a port"
-msgstr "ポートを入力してください"
-
-msgid "Please enter a valid IPv4 or IPv6 address"
-msgstr "有効な IPv4 または IPv6 アドレスを入力してください"
-
-msgid "Please enter a valid remote server port"
-msgstr "有効なリモートサーバーのポートを入力してください"
-
-msgid "Please enter a value"
-msgstr "値を入力してください"
-
-msgid "Please enter an IP address"
-msgstr "IPアドレスを入力してください"
-
-msgid "Please enter an IP override text"
-msgstr "IPオーバーライドテキストを入力してください"
-
-msgid "Please press connect to request VPN permission"
-msgstr "[接続] を押してVPNへのアクセス許可をリクエストしてください"
-
-msgid "Please remove a device before continuing logging in"
-msgstr "ログインを続ける前にデバイスを削除してください"
-
-msgid "Please restart your device and try connecting again. If this does not work, please write an email to %s in Swedish or English."
-msgstr "デバイスを再起動して再接続してください。それでも問題が解決しない場合は、%sにスウェーデン語か英語のメールでお問い合わせください。"
-
-msgid "Please try changing your filters."
-msgstr "条件を変更してみてください。"
-
-msgid "Port is out of range"
-msgstr "ポートが範囲外です"
-
-msgid "Prevents the device from contacting certain domains or websites known for distributing ads, malware, trackers and more."
-msgstr "広告、マルウェア、トラッカーなどを配信する特定のドメインやウェブサイトへの接続を防ぎます。"
-
-msgid "Privacy policy"
-msgstr "プライバシーポリシー"
-
-msgid "Read more"
-msgstr "続きを読む"
-
-msgid "Recents disabled and history cleared"
-msgstr "最近の項目を無効化し、履歴を消去しました"
-
-msgid "Recursion limit"
-msgstr "繰り返しの制限"
-
-msgid "Refunds will not be possible."
-msgstr "返金はできません。"
-
-msgid "Remove %s?"
-msgstr "%sを削除しますか？"
-
-msgid "Remove custom port"
-msgstr "カスタムポートを削除"
-
-msgid "Reset"
-msgstr "リセット"
-
-msgid "Reset all overrides"
-msgstr "すべてのオーバーライドをリセット"
-
-msgid "Reset overrides"
-msgstr "オーバーライドをリセット"
-
-msgid "Reset to default"
-msgstr "デフォルトにリセット"
-
-msgid "Resolve connection issues"
-msgstr "接続の問題を解決"
-
-msgid "Restart your device"
-msgstr "デバイスを再起動する"
-
-msgid "Search"
-msgstr "検索"
-
-msgid "Send email"
-msgstr "メールを送信する"
-
-msgid "Separate filters"
-msgstr "個別フィルター"
-
-msgid "Set WireGuard MTU value. Valid range: %1$d - %2$d."
-msgstr "WireGuardのMTU値を設定します。有効範囲: %1$d ～ %2$d"
-
-msgid "Set as multihop entry"
-msgstr "マルチホップの入口に設定"
-
-msgid "Set as multihop entry (incompatible)"
-msgstr "マルチホップの入口に設定（非対応）"
-
-msgid "Set as multihop exit"
-msgstr "マルチホップの出口に設定"
-
-msgid "Set as multihop exit (incompatible)"
-msgstr "マルチホップの出口に設定（非対応）"
-
-msgid "Set entry to “Automatic”"
-msgstr "入口を「自動」に設定"
-
-msgid "Set multihop to “Always”"
-msgstr "マルチホップを「常に有効」に設定"
-
-msgid "Set port"
-msgstr "ポートを設定"
-
-msgid "Settings Migrated"
-msgstr "設定が移行されました"
-
-msgid "Share…"
-msgstr "共有…"
-
-msgid "Show location in notification"
-msgstr "通知に場所を表示する"
-
-msgid "Show system apps"
-msgstr "システムアプリの表示"
-
-msgid "Shows current VPN tunnel status"
-msgstr "現在のVPNトンネルのステータスを表示します"
-
-msgid "Shows reminders when the account time is about to expire"
-msgstr "アカウントの期限切れが迫っているときにリマインダーを表示します"
-
-msgid "Some of your settings have been migrated, please review the changes and resolve any issues."
-msgstr "一部の設定が移行されました。変更内容を確認し、必要に応じて問題を解決してください。"
-
-msgid "Some of your settings have been migrated, please review the changes."
-msgstr "一部の設定が移行されました。変更内容を確認してください。"
-
-msgid "Something went wrong while verifying your purchase. Please contact support."
-msgstr "購入の確認中に問題が発生しました。サポートにお問い合わせください。"
-
-msgid "Submit"
-msgstr "送信"
-
-msgid "Suggested action"
-msgstr "推奨アクション"
-
-msgid "Suggested multihop entry"
-msgstr "マルチホップの推奨入口"
-
-msgid "System network settings"
-msgstr "システムのネットワーク設定"
-
-msgid "TCP"
-msgstr "TCP"
-
-msgid "Test method"
-msgstr "方法をテストする"
-
-msgid "Testing %s..."
-msgstr "%s をテストしています..."
-
-msgid "Text"
-msgstr "テキスト"
-
-msgid "Thanks for being part of our community.\\nPrivacy is for the people!"
-msgstr "ご利用いただきありがとうございました。\\nプライバシーをすべての人に！"
-
-msgid "The Auto-connect and Lockdown mode settings can be found in the Android system settings, follow this guide to enable one or both."
-msgstr "自動接続とロックダウンモードの設定はAndroidシステム設定にあります。どちらか、または両方をこのガイドに従って有効にしてください。"
-
-msgid "The DAITA sub-setting “Direct only” has been removed and simplified to avoid blocking connections. Instead, with DAITA enabled, you make this option with the multihop setting."
-msgstr "DAITAのサブ設定「ダイレクトのみ」は、接続のブロックを防ぐため削除され、よりシンプルになりました。今後はDAITAを有効にすると、マルチホップ設定でこのオプションを選択できます。"
-
-msgid "The IPv6 DNS server will not work unless you enable \"IPv6\" under VPN settings."
-msgstr "VPN設定で [IPv6] を有効にしない限り、IPv6 DNSサーバーは機能しません。"
-
-msgid "The Lockdown mode is called \"Block connections without VPN\" in the Android system settings. It helps minimize leaks, however it has some known limitations which you can read more about"
-msgstr "このロックダウンモードは、Androidのシステム設定では [VPN以外の接続のブロック] と呼ばれています。情報漏洩の可能性を低減することが可能ですが、既知の制限がいくつかあります。制限については、"
-
-msgid "The \"Current\" method represent which method the app is using to reach the API."
-msgstr "\"現在の設定\" の方法は、アプリが API に到達するために使用する方法を指しています。"
-
-msgid "The app allows local multicast and broadcast network traffic, as well as traffic to and from private IP ranges, to bypass the VPN tunnel."
-msgstr "このアプリでは、ローカルのマルチキャストおよびブロードキャスト通信、ならびにプライベートIPアドレス範囲との通信をVPNトンネルを経由せずに許可します。"
-
-msgid "The app is blocking internet, please disconnect first"
-msgstr "アプリがインターネットをブロックしています。先に切断してください"
-
-msgid "The app was unable to create an account due to not being able to reach the Mullvad API."
-msgstr "アプリがMullvad APIに接続できず、アカウントを作成できませんでした。"
-
-msgid "The app was unable to login due to not being able to reach the Mullvad API."
-msgstr "アプリがMullvad APIに接続できず、ログインできませんでした。"
-
-msgid "The app will only multihop if it can’t connect to your selected location. This can happen if the server in that location doesn’t support the features you’ve enabled. In that case, the app will automatically route your traffic through a server that support those features before reaching your selected location."
-msgstr "アプリは、選択したロケーションに接続できない場合にのみ、マルチホップ接続を行います。これは、選択したロケーションのサーバーが有効にした機能に対応していない場合に発生することがあります。その場合、アプリはそれらの機能に対応するサーバーを経由し、選択したロケーションに通信を自動的にルーティングします。"
-
-msgid "The local DNS server will not work unless you enable \"Local Network Sharing\" under VPN settings."
-msgstr "VPN設定で [ローカルネットワーク共有] を有効にしない限り、ローカルDNSサーバーは機能しません。"
-
-msgid "The multihop mode “Always” now features an “Automatic” location for the entry server selection."
-msgstr "マルチホップモード「常に有効」において、入口サーバー選択時に「自動」ロケーションが選べるようになりました。"
-
-msgid "The selected %s port is not supported, please change it under"
-msgstr "選択した%sポートには対応していません。"
-
-msgid "These methods may be useful in situations where you are blocked from reaching Mullvad. When “Automatic” is selected, the app will attempt all methods until one works."
-msgstr "これらの方式は、Mullvadへの接続がブロックされている状況で役立つ可能性があります。「自動」を選択すると、アプリは有効な方法が見つかるまですべての方式を試します。"
-
-msgid "This address has already been entered."
-msgstr "このアドレスは入力済みです。"
-
-msgid "This ensures your connection does not get blocked due to incompatible settings."
-msgstr "これにより、互換性のない設定によって接続がブロックされるのを防ぎます。"
-
-msgid "This field is required"
-msgstr "このフィールドは必須です"
-
-msgid "This impacts your anonymity"
-msgstr "これはあなたの匿名性に影響を与えます"
-
-msgid "This is already set as current"
-msgstr "これはすでに現在の設定として設定されています"
-
-msgid "This might be due to censorship or network issues. Please try to:"
-msgstr "検閲やネットワークの問題が原因である可能性があります。次の操作をお試しください。"
-
-msgid "This mode allows the app to automatically multihop through an additional server if needed to ensure your current settings work with your selected location."
-msgstr "このモードでは、現在選択しているサーバーと設定が正常に動作するよう、必要に応じてアプリが自動的に別のサーバーを経由してマルチホップ接続を行います。"
-
-msgid "This will be indicated by the %1$s symbol."
-msgstr "この状態は%1$sアイコンで示されます。"
-
-msgid "Time added"
-msgstr "時間が追加されました"
-
-msgid "To add locations to a list, press the pen or long press on a country, city, or server."
-msgstr "リストに場所を追加するには鉛筆アイコンをタップするか、国、都市、サーバーを長押ししてください。"
-
-msgid "To avoid getting blocked, we recommend that you set your multihop mode to “When needed”."
-msgstr "接続がブロックされるのを防ぐため、マルチホップモードを「必要時」に設定することをお勧めします。"
-
-msgid "To avoid having to change the entry server manually, we recommend you set the multihop entry server to “Automatic”."
-msgstr "入口サーバーを手動で変更する手間を省くため、マルチホップの入口サーバーを「自動」に設定することをお勧めします。"
-
-msgid "To create a custom list press the \"+\""
-msgstr "カスタムリストを作成するには [+] を押してください"
-
-msgid "To delete your Mullvad VPN account, please enter your account number below."
-msgstr "Mullvad VPNアカウントを削除するには、以下にアカウント番号を入力してください。"
-
-msgid "To ensure your current settings work with your selected location, and to avoid blocking your connection, the app might automatically multihop via a different entry server.\\nThis will be indicated by the %1$s symbol."
-msgstr "現在の設定を選択した場所で正常に機能させ、接続のブロックを防ぐため、アプリが別の入口サーバーを経由して自動的にマルチホップを行う場合があります。\\nこの場合、%1$sマークが表示されます。"
-
-msgid "Toggle VPN"
-msgstr "VPNの切り替え"
-
-msgid "Too many attempts, please try again later"
-msgstr "試行回数が多すぎます。後でもう一度お試しください"
-
-msgid "Turn off Private DNS in %s as it might interfere with Mullvad’s DNS settings."
-msgstr "MullvadのDNS設定に干渉する可能性があるため、%sでプライベートDNSをオフにしてください。"
-
-msgid "UDP"
-msgstr "UDP"
-
-msgid "Unable to apply firewall rules. Please troubleshoot or send a problem report."
-msgstr "ファイアウォールのルールを適用できません。問題に対処するか、問題の報告を送信してください。"
-
-msgid "Unable to open the VPN permission dialog, please check your OS configuration"
-msgstr "VPN権限ダイアログを開けませんでした。OSの設定を確認してください"
-
-msgid "Unable to parse patch"
-msgstr "パッチを解析できません"
-
-msgid "Unable to reach API"
-msgstr "APIに接続できません"
-
-msgid "Unable to reach API, %s"
-msgstr "APIに接続できません。%s"
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN before using Mullvad VPN."
-msgstr "トンネル接続を開始できません。Mullvad VPNを使用する前にAlways-on VPNを無効にしてください。"
-
-msgid "Unable to start tunnel connection. Please disable Always-on VPN for <b>%s</b> before using Mullvad VPN."
-msgstr "トンネル接続を開始できません。Mullvad VPNを使用する前に<b>%s</b>のAlways-on VPNを無効にしてください。"
-
-msgid "Unable to verify account number, please contact support"
-msgstr "アカウント番号を確認できません。サポートまでお問い合わせください"
-
-msgid "Unable to verify purchase"
-msgstr "購入を確認できません"
-
-msgid "Unavailable"
-msgstr "使用不可"
-
-msgid "Undo"
-msgstr "元に戻す"
-
-msgid "Unknown or prohibited key \"%1$s\""
-msgstr "キー「%1$s」は不明であるか、禁止されています"
-
-msgid "Update DNS server"
-msgstr "DNS サーバーを更新"
-
-msgid "Update list name"
-msgstr "リスト名の更新"
-
-msgid "Update server list"
-msgstr "サーバーリストを更新"
-
-msgid "Updating server list in the background..."
-msgstr "サーバーリストをバックグラウンドで更新中..."
-
-msgid "Use method"
-msgstr "この方法を使用する"
-
-msgid "VPN Settings not available on device"
-msgstr "デバイスのVPN設定を利用できません"
-
-msgid "VPN permission error"
-msgstr "VPN許可エラー"
-
-msgid "VPN permission was denied"
-msgstr "VPNへアクセスする許可がありません"
-
-msgid "VPN permission was denied or another app has \"Always-on VPN\" enabled"
-msgstr "VPNへのアクセス許可が拒否されたか、別のアプリで「Always-on VPN」が有効になっています"
-
-msgid "VPN tunnel status"
-msgstr "VPNトンネルのステータス"
-
-msgid "Valid range for all servers: %s"
-msgstr "全サーバーの有効範囲: %s"
-
-msgid "Value: %s"
-msgstr "値: %s"
-
-msgid "Verifying API method..."
-msgstr "API 接続方法を検証しています..."
-
-msgid "Verifying purchase"
-msgstr "購入を確認中"
-
-msgid "Verifying purchase..."
-msgstr "購入を確認中..."
-
-msgid "Verifying voucher…"
-msgstr "バウチャーを確認中…"
-
-msgid "Voucher code is too short"
-msgstr "バウチャーコードが短すぎます"
-
-msgid "Warning"
-msgstr "警告"
-
-msgid "We are still verifying your purchase, this might take some time. Your time will be added if the verification is successful."
-msgstr "現在購入の確認を行っており、これには時間がかかる場合があります。確認が完了すると、時間が追加されます。"
-
-msgid "We couldn’t verify your latest purchase. Please check your internet connection and try again. If the issue persists, please contact support."
-msgstr "最新の購入内容を確認できませんでした。インターネット接続を確認してから、もう一度お試しください。問題が解決しない場合は、サポートまでお問い合わせください。"
-
-msgid "We couldn’t verify your purchase. Please check your internet connection and try again."
-msgstr "購入を確認できませんでした。インターネット接続を確認してから、もう一度お試しください。"
-
-msgid "We were unable to start the payment process, please make sure you have the latest version of Google Play."
-msgstr "決済処理を開始できませんでした。最新バージョンのGoogle Playを使用していることを確認してください。"
-
-msgid "We were unable to start the payment process, please try again later."
-msgstr "決済処理を開始できませんでした。後でもう一度お試しください。"
-
-msgid "Weather"
-msgstr "天気"
-
-msgid "Welcome, this device is now called <b>%s</b>."
-msgstr "ようこそ。このデバイス名は<b>%s</b>です。"
-
-msgid "When multihop is set to “Always” or “Never” you must manually select a DAITA server."
-msgstr "マルチホップが「常に有効」または「無効」の場合は、DAITAサーバーを手動で選択する必要があります。"
-
-msgid "When multihop is set to “When needed” the app might use an additional server to make sure you connect to your selected location using DAITA."
-msgstr "マルチホップの設定が「必要時」の場合、DAITAを使用して選択したロケーションに確実に接続するため、アプリは追加のサーバーを使用することがあります。"
-
-msgid "When selected, the app automatically picks a random server, prioritizing those closer to the exit location for better performance."
-msgstr "選択すると、パフォーマンス向上のため、出口ロケーションに近いサーバーが優先的に自動選択されます。"
-
-msgid "WireGuard port"
-msgstr "WireGuardポート"
-
-msgid "Yes, log out device"
-msgstr "はい。デバイスをログアウトします"
-
-msgid "You are about to delete your Mullvad VPN account."
-msgstr "Mullvad VPNアカウントを削除しようとしています。"
-
-msgid "You can add more time via the account view or website to continue using the VPN."
-msgstr "アカウント画面かウェブサイトから時間を追加することで、VPNを引き続き使用できます。"
-
-msgid "You can add more time via the account view to continue using the VPN."
-msgstr "アカウント画面から時間を追加することで、VPNを引き続き使用できます。"
-
-msgid "You can either use our built-in content blockers or use a custom DNS server. This might cause issues on certain websites, services, and apps."
-msgstr "内蔵のコンテンツブロッカー、またはカスタムDNSサーバーを使用できます。これにより、一部のウェブサイトやサービス、アプリが正常に動作しない場合があります。"
-
-msgid "You will lose access to this account on all devices."
-msgstr "すべてのデバイスでこのアカウントへのアクセス権が失われます。"
-
-msgid "You will lose your remaining"
-msgstr "残り期間が失われます"
-
-msgid "Your current filters were applied to both entry and exit locations."
-msgstr "現在のフィルター設定は、入口と出口の両方に適用されています。"
-
-msgid "Your device"
-msgstr "お使いのデバイス"
-
-msgid "Your device (%s)"
-msgstr "お使いのデバイス (%s)"
-
-msgid "Your latest purchase is still being verified. Logging in to another account will cause the verification to fail. Do you still want to log out?"
-msgstr "最新の購入情報を現在確認中です。別のアカウントにログインすると確認処理が失敗します。それでもログアウトしますか？"
-
-msgid "Your multihop setting was migrated from “Off” to “Always”"
-msgstr "マルチホップ設定が「オフ」から「常に有効」に移行されました"
-
-msgid "Your multihop setting was migrated from “Off” to “Never”"
-msgstr "マルチホップ設定が「オフ」から「無効」に移行されました"
-
-msgid "Your multihop setting was migrated from “Off” to “When needed”"
-msgstr "マルチホップ設定が「オフ」から「必要時」に移行されました"
-
-msgid "Your multihop setting was migrated from “On” to “Always”"
-msgstr "マルチホップ設定が「オン」から「常に有効」に移行されました"
-
-msgid "\"%s\" was created"
-msgstr "\"%s\" が作成されました"
-
-msgid "\"%s\" was deleted"
-msgstr "\"%s\" は削除されました"
-
-msgid "click here"
-msgstr "ここをクリックしてください"
-
-msgid "here"
-msgstr "こちらをご覧ください。"
-
-msgid "less than one day"
-msgstr "1日未満"
-
-msgid "privacy policy"
-msgstr "プライバシーポリシー"
-
-msgid "read more here"
-msgstr "続きはこちら"
-
-msgid "via %1$s, %2$s"
-msgstr "%1$s、%2$s経由"
-
-msgid "“Direct Only” removed"
-msgstr "「ダイレクトのみ」は削除されました"
-
-msgid "%d day"
-msgid_plural "%d days"
-msgstr[0] "%d日"
-
-msgid "%d location"
-msgid_plural "%d locations"
-msgstr[0] "%d 件の場所"
-
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] "%dヶ月"
-
-msgid "1 day left on this account"
-msgid_plural "%d days left on this account"
-msgstr[0] "このアカウントの残り時間は%d日です"
-
-msgid "1 year left on this account"
-msgid_plural "%d years left on this account"
-msgstr[0] "このアカウントの残り時間は%d年です"
-
-msgid "Account credit expires in a day"
-msgid_plural "Account credit expires in %d days"
-msgstr[0] "アカウントのクレジットが%d日後に無効になります"
-
-msgid "Account credit expires in an hour"
-msgid_plural "Account credit expires in %d hours"
-msgstr[0] "アカウントのクレジットが%d時間後に無効になります"
-
-msgid "You will lose your remaining day."
-msgid_plural "You will lose your remaining %d days."
-msgstr[0] "残りの%d日分が失われます。"
 

@@ -130,6 +130,16 @@ and then invokes the lambda that can call methods on the page.
 ```bash
 ./gradlew :app:connectedOssDebugAndroidTest
 ```
+The Compose UI tests need Android 15 or later and also run accessibility checks. Issues listed in
+`lib/screen-test/src/main/assets/accessibility-baseline.txt` don't fail the tests. To record a new
+baseline, build the APKs and run the tests with recording enabled:
+```bash
+./gradlew :app:assembleOssProdDebug :app:assembleOssProdDebugAndroidTest
+mkdir -p /tmp/a11y
+REPORT_DIR=/tmp/a11y ENABLE_ACCESSIBILITY_BASELINE_RECORDING=true \
+    ./scripts/run-instrumented-tests.sh --test-type app --infra-flavor prod --billing-flavor oss
+cp /tmp/a11y/accessibility-baseline.txt lib/screen-test/src/main/assets/
+```
 
 ### E2E tests
 ```bash
@@ -148,7 +158,7 @@ they only work when running on the `stagemole` backend):
 
 ### Detekt
 ```bash
-./gradlew detekt
+./gradlew detektMain
 ```
 
 ### Android lint

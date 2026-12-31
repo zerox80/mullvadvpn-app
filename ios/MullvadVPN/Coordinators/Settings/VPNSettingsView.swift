@@ -27,6 +27,7 @@ struct VPNSettingsView: View {
 
     @State var ipSectionIsExpanded: Bool = true
     @State private var alert: MullvadAlert?
+    @State private var scrollId: String?
     private let quantumResistantTunnelLabel = NSLocalizedString("Quantum-resistant tunnel", comment: "")
 
     private struct IPSettingOption: Identifiable {
@@ -44,26 +45,24 @@ struct VPNSettingsView: View {
     ]
 
     var body: some View {
-        ScrollViewReader { proxy in
-            SettingsContainerView {
-                DNSandIPSettingsView()
-                antiCensorshipView()
-                quantumResistanceView()
-                IPVersionView()
-            }
-            .onAppear {
-                forceScrollToSection(proxy: proxy)
-            }
+        SettingsContainerView(scrollId: $scrollId) {
+            DNSandIPSettingsView()
+            antiCensorshipView()
+            quantumResistanceView()
+            IPVersionView()
+        }
+        .onAppear {
+            forceScrollToSection()
         }
         .navigationTitle("VPN settings")
     }
 
-    func forceScrollToSection(proxy: ScrollViewProxy) {
+    func forceScrollToSection() {
         switch forceScrollTo {
         case .quantumResistance:
-            proxy.scrollTo(quantumResistantTunnelLabel)
+            scrollId = quantumResistantTunnelLabel
         case .ipVersion:
-            proxy.scrollTo(IPOptions.last?.id)
+            scrollId = IPOptions.last.map { String(describing: $0.id) }
         case .none, .obfuscation:
             break
         }
@@ -80,6 +79,7 @@ struct VPNSettingsView: View {
                         .navigationTitle("DNS settings")
                         .scrollable(fill: [.horizontal, .vertical])
                         .background(Color.mullvadBackground)
+                        .withCustomBackButton()
                 },
                 leading: {
                     itemFactory.leading(
@@ -100,6 +100,7 @@ struct VPNSettingsView: View {
                             .navigationTitle("Server IP override")
                             .scrollable(fill: [.horizontal, .vertical])
                             .background(Color.mullvadBackground)
+                            .withCustomBackButton()
                         },
                         leading: {
                             itemFactory.leading(
@@ -107,9 +108,9 @@ struct VPNSettingsView: View {
                         },
                         trailing: {
                             itemFactory.trailing(for: .drillDown(title: ""))
-                        },
+                        }
                     )
-                },
+                }
             )
             .padding(.leading, UIMetrics.contentInsets.left)
             .padding(.trailing, UIMetrics.contentInsets.right)
@@ -131,6 +132,7 @@ struct VPNSettingsView: View {
                         options: [.automatic, .port51820, .port53]
                     )
                     .navigationTitle("WireGuard port")
+                    .withCustomBackButton()
                 },
                 leading: {
                     itemFactory.leading(
@@ -156,6 +158,7 @@ struct VPNSettingsView: View {
                                 settingsInteractor: settingsInteractor,
                                 settings: settings
                             )
+                            .withCustomBackButton()
                         },
                         leading: {
                             itemFactory.leading(
@@ -221,7 +224,7 @@ struct VPNSettingsView: View {
                     }
                 }
             )
-            .id(option.id)
+            .id(String(describing: option.id))
         }
     }
 

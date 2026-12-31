@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +24,11 @@ import net.mullvad.mullvadvpn.lib.ui.theme.color.positive
 @Preview
 @Composable
 private fun PreviewCopyableObfuscationView() {
-    AppTheme { CopyableObfuscationView("1111222233334444", {}, modifier = Modifier.fillMaxWidth()) }
+    AppTheme {
+        Surface {
+            CopyableObfuscationView("1111222233334444", {}, modifier = Modifier.fillMaxWidth())
+        }
+    }
 }
 
 @Composable
@@ -57,8 +62,12 @@ fun CopyableObfuscationView(
 }
 
 @Composable
-fun CopyAnimatedIconButton(onClick: () -> Unit) {
+fun CopyAnimatedIconButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
     AnimatedIconButton(
+        modifier = modifier,
         defaultIcon = Icons.Rounded.ContentCopy,
         secondaryIcon = Icons.Rounded.Check,
         defaultIconTint = MaterialTheme.colorScheme.onSurface,
@@ -66,5 +75,21 @@ fun CopyAnimatedIconButton(onClick: () -> Unit) {
         isToggleButton = false,
         contentDescription = stringResource(id = R.string.copy_account_number),
         onClick = onClick,
+    )
+}
+
+@Composable
+fun CopyAnimatedIcon(
+    modifier: Modifier = Modifier,
+    state: AnimatedIconState,
+) {
+    AnimatedIcon(
+        modifier = modifier,
+        state = state,
+        defaultIcon = Icons.Rounded.ContentCopy,
+        secondaryIcon = Icons.Rounded.Check,
+        defaultIconTint = MaterialTheme.colorScheme.onSurface,
+        secondaryIconTint = MaterialTheme.colorScheme.positive,
+        contentDescription = stringResource(id = R.string.copy_account_number),
     )
 }

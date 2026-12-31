@@ -3,6 +3,9 @@ package net.mullvad.mullvadvpn.feature.login.impl
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
@@ -24,6 +27,8 @@ import net.mullvad.mullvadvpn.lib.common.constant.VIEW_MODEL_STOP_TIMEOUT
 import net.mullvad.mullvadvpn.lib.common.util.delayAtLeast
 import net.mullvad.mullvadvpn.lib.common.util.getOrNull
 import net.mullvad.mullvadvpn.lib.common.util.isBeforeNowInstant
+import net.mullvad.mullvadvpn.lib.di.IoDispatcher
+import net.mullvad.mullvadvpn.lib.di.UiScope
 import net.mullvad.mullvadvpn.lib.model.AccountNumber
 import net.mullvad.mullvadvpn.lib.model.CreateAccountError
 import net.mullvad.mullvadvpn.lib.model.LoginAccountError
@@ -32,6 +37,8 @@ import net.mullvad.mullvadvpn.lib.pushnotification.accountexpiry.AccountExpiryNo
 import net.mullvad.mullvadvpn.lib.repository.AccountRepository
 import net.mullvad.mullvadvpn.lib.repository.NewDeviceRepository
 import net.mullvad.mullvadvpn.lib.usecase.InternetAvailableUseCase
+import net.mullvad.mullvadvpn.lib.userpreferences.OnboardingCheckpoint
+import net.mullvad.mullvadvpn.lib.userpreferences.UserPreferencesRepository
 
 private const val MINIMUM_LOADING_SPINNER_TIME_MILLIS = 500L
 
@@ -61,13 +68,18 @@ sealed interface LoginUiSideEffect {
     data object GenericError : LoginUiSideEffect
 }
 
+@Inject
+@ViewModelKey
+@ContributesIntoMap(UiScope::class)
+@Suppress("LongParameterList")
 class LoginViewModel(
     private val accountRepository: AccountRepository,
     private val newDeviceRepository: NewDeviceRepository,
     private val internetAvailableUseCase: InternetAvailableUseCase,
-    private val ioDispatcher: CoroutineDispatcher,
+    private val preferencesRepository: UserPreferencesRepository,
     scheduleNotificationAlarmUseCase: ScheduleNotificationAlarmUseCase,
     accountExpiryNotificationProvider: AccountExpiryNotificationProvider,
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val _loginState = MutableStateFlow(LoginUiState.INITIAL.loginState)
     private val _loginInput = MutableStateFlow(LoginUiState.INITIAL.accountNumberInput)
@@ -162,6 +174,8 @@ class LoginViewModel(
         newDeviceRepository.newDeviceCreated()
 
         viewModelScope.launch(ioDispatcher) {
+            preferencesRepository.setOnboardingCheckpoint(OnboardingCheckpoint.COMPLETED)
+
             // Find if user is out of time
             val isOutOfTimeDeferred = async {
                 accountRepository.fetchAccountData()?.expiryDate?.isBeforeNowInstant()

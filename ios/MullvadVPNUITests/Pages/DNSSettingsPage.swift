@@ -33,12 +33,6 @@ class DNSSettingsPage: Page {
         return self
     }
 
-    @discardableResult func tapBackButton() -> Self {
-        // Workaround for setting accessibility identifier on navigation bar button being non-trivial
-        app.buttons.matching(identifier: "VPN settings").allElementsBoundByIndex.last?.tap()
-        return self
-    }
-
     @discardableResult func tapDNSContentBlockersHeaderExpandButton() -> Self {
         let headerView = app.otherElements[AccessibilityIdentifier.dnsContentBlockersHeaderView]
         let expandButton = headerView.buttons[AccessibilityIdentifier.expandButton]

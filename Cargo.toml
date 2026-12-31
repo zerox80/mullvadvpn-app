@@ -1,7 +1,6 @@
 [workspace]
 resolver = "2"
 members = [
-  "android/translations-converter",
   "desktop/packages/nseventforwarder",
   "desktop/packages/windows-utils",
   "installer-downloader",
@@ -77,12 +76,12 @@ bytes = "1.11.1"
 chrono = { version = "0.4.26", default-features = false }
 clap = { version = "4.4.18", features = ["cargo", "derive"] }
 csv = "1.3.1"
-ctrlc = "3.5"
 dirs = "6.0.0"
 duplicate = "2.0.1"
+ed25519-dalek = "3.0.0"
 either = "1.15.0"
 futures = "0.3.15"
-gotatun = { version = "0.10.3", default-features = false, features = ["aws-lc-rs"] }
+gotatun = { version = "0.11.0", default-features = false, features = ["aws-lc-rs"] }
 hex = { version = "0.4" }
 hickory-proto = "0.26.1"
 hickory-resolver = { version = "0.26.1", default-features = false, features = ["tokio"] }
@@ -93,6 +92,7 @@ hyper-util = { version = "0.1.8", features = [
   "tokio",
 ] }
 insta = { version = "1.42", features = ["yaml"] }
+internet-checksum = "0.2"
 ipnetwork = "0.21.1"
 itertools = "0.14"
 log = "0.4"
@@ -125,16 +125,17 @@ objc2-foundation = "0.3.2"
 objc2-service-management = "0.3.2"
 once_cell = "1.16"
 pnet_packet = "0.35.0"
-proptest = "1.9"
+proptest = "1.12"
 prost = "0.14.3"
 prost-types = "0.14.3"
+protox = { version = "0.10.0", default-features = false }
 quinn = { version = "0.11", default-features = false, features = [
   "log",
   "runtime-tokio",
   "rustls-aws-lc-rs"
 ] }
 quinn-proto = { version = "0.11", default-features = false }
-rand = "0.9.3"
+rand = "0.10.4"
 reqwest = { version = "0.12.23", default-features = false, features = [
   "rustls-tls-webpki-roots-no-provider"
 ] }
@@ -155,14 +156,14 @@ shadowsocks = { version = "1.25.0", default-features = false, features = [
   "stream-cipher"
 ] }
 shadowsocks-crypto = { version = "0.8.0", features = ["v1-stream"] }
-sigsum = "0.3.0"
+sigsum = "0.4.0"
 socket2 = "0.6.5"
 strum = { version = "0.27" }
-surge-ping = "0.8.4"
+surge-ping = "0.9.1"
 system-configuration = "0.7.0"
 talpid-cgroup = { path = "./talpid-cgroup" }
 talpid-core = { path = "./talpid-core" }
-talpid-dbus = { path = "./talpid-dbus", default-features = false, features = ["libdbus"] }
+talpid-dbus = { path = "./talpid-dbus" }
 talpid-dns = { path = "./talpid-dns" }
 talpid-error = { path = "./talpid-error" }
 talpid-future = { path = "./talpid-future" }
@@ -183,10 +184,12 @@ tempfile = "3.27.0"
 thiserror = "2.0"
 tipsy = "0.7.0"
 tokio = { version = "1.54" }
+tokio-stream = "0.1"
 tokio-util = "0.7"
-tonic = "0.14.6"
-tonic-prost = "0.14.6"
-tonic-prost-build = { version = "0.14.6", default-features = false }
+toml = "1.2.3"
+tonic = "0.14.10"
+tonic-prost = "0.14.10"
+tonic-prost-build = { version = "0.14.10", default-features = false }
 tower = { version = "0.5.1", features = ["util"] }
 tracing = "0.1.44"
 tracing-appender = "0.2.4"
@@ -204,6 +207,7 @@ windows-result = "0.4.1"
 windows-sys = "0.61.2"
 winresource = "0.1.31"
 wmi = "0.18.1"
+x25519-dalek = "3.0.0"
 zbus = "6.0.0"
 # We cannot use zerocopy "0.8.32" or above due to https://github.com/google/zerocopy/issues/2880
 # TODO: Update the version when the issue is resolved

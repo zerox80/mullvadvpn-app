@@ -1,8 +1,8 @@
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
+import java.util.Properties
 import utilities.PreBuildTask
 import utilities.appVersionProvider
 import utilities.isNonStableVersion
-import utilities.isReleaseBuild
 
 plugins {
     alias(libs.plugins.mullvad.utilities)
@@ -17,6 +17,7 @@ plugins {
     alias(libs.plugins.protobuf.core) apply false
     alias(libs.plugins.rust.android) apply false
     alias(libs.plugins.wire) apply false
+    alias(libs.plugins.mullvad.metro) apply false
 
     alias(libs.plugins.detekt) apply true
     alias(libs.plugins.dependency.versions) apply true
@@ -47,7 +48,6 @@ buildscript {
             classpath("$protoc:linux-x86_32@exe")
             classpath("$protoc:linux-x86_64@exe")
             classpath("$protoc:osx-aarch_64@exe")
-            classpath("$protoc:osx-x86_64@exe")
             classpath("$protoc:windows-x86_32@exe")
             classpath("$protoc:windows-x86_64@exe")
 
@@ -56,7 +56,6 @@ buildscript {
             classpath("$prebuilt:windows-x86_64@zip")
             classpath("$prebuilt:linux-x86_64@tar.gz")
             classpath("$prebuilt:macos-aarch64@tar.gz")
-            classpath("$prebuilt:macos-x86_64@tar.gz")
         }
     }
 
@@ -72,43 +71,42 @@ buildscript {
     }
 }
 
-allprojects {
-    apply(plugin = rootProject.libs.plugins.ktfmt.get().pluginId)
-
-    // Should be the same as ktfmt config in buildSrc/build.gradle.kts
-    configure<com.ncorti.ktfmt.gradle.KtfmtExtension> {
-        kotlinLangStyle()
-        maxWidth.set(100)
-        removeUnusedImports.set(true)
-    }
-}
-
 tasks.withType<DependencyUpdatesTask> {
     gradleReleaseChannel = "current"
     rejectVersionIf { candidate.version.isNonStableVersion() }
 }
 
+// F-Droid's build server deletes this file, so only check it when it exists.
+val daemonJvmVersion =
+    providers
+        .fileContents(layout.projectDirectory.file("gradle/gradle-daemon-jvm.properties"))
+        .asText
+        .orNull
+        ?.let { Properties().apply { load(it.reader()) }.getProperty("toolchainVersion") }
+
+val jvmToolchainVersion = libs.versions.jvm.toolchain.get()
+
+check(daemonJvmVersion == null || daemonJvmVersion == jvmToolchainVersion) {
+    """
+    JVM version mismatch:
+    jvm-toolchain = $jvmToolchainVersion (in gradle/libs.versions.toml)
+    toolchainVersion = $daemonJvmVersion (in gradle/gradle-daemon-jvm.properties)
+    """
+        .trimIndent()
+}
+
 tasks.register("cleanAll") { dependsOn("clean", subprojects.map { "${it.path}:clean" }) }
 
-// The preflight configuration is done at the project root level to ensure
-// it runs before any other build tasks. This is a known limitation:
+// The preflight task is registered in the root project and settings.gradle.kts makes it
+// run before any other build tasks. This is a known limitation:
 // https://github.com/gradle/gradle/issues/29064
 //
 // The substringAfterLast split is used in order to catch both the plain
 // and fully qualified task names ("fdroidRelease" and ":app:fdroidRelease").
 val preflightSkipDirtyCheck =
     gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "fdroidRelease" }
-val releasePreflight =
-    tasks.register<PreBuildTask>("releasePreflight") {
-        this.skipDirtyCheck.set(preflightSkipDirtyCheck)
-        this.versionName.set(appVersionProvider.map { it.name.value })
-    }
 
-if (isReleaseBuild()) {
-    allprojects {
-        tasks.configureEach {
-            if (name != "releasePreflight" && !name.contains("clean", ignoreCase = true))
-                dependsOn(releasePreflight)
-        }
-    }
+tasks.register<PreBuildTask>("releasePreflight") {
+    this.skipDirtyCheck.set(preflightSkipDirtyCheck)
+    this.versionName.set(appVersionProvider.map { it.name.value })
 }

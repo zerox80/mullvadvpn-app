@@ -22,4 +22,21 @@ class LoggedOutUITestCase: BaseUITestCase {
     override class var appPreferencesPolicy: UITestAppPreferencesPolicy {
         .all
     }
+
+    nonisolated override func tearDownWithError() throws {
+        MainActor.assumeIsolated {
+            continuingAfterFailure {
+                try resetApp()
+            }
+            if app.otherElements[.revokedDeviceView].existsAfterWait(timeout: .short) {
+                RevokedDevicePage(app)
+                    .tapGoToLogin()
+            } else if app.otherElements[.connectionView].existsAfterWait(timeout: .short) {
+                HeaderBar(app).tapAccountButton()
+                AccountPage(app).tapLogOutButton()
+            }
+        }
+
+        try super.tearDownWithError()
+    }
 }

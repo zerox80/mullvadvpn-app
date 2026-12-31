@@ -12,7 +12,7 @@ byteorder = "1"
 either = { workspace = true, optional = true }
 futures = { workspace = true }
 gotatun = { workspace = true, features = ["daita", "device", "tun"] }
-internet-checksum = "0.2"
+internet-checksum = { workspace = true }
 ip_network = { version = "0.4", optional = true }
 ip_network_table = { version = "0.2", optional = true }
 ipnetwork = { workspace = true }
@@ -30,7 +30,7 @@ talpid-tunnel-config-client.workspace = true
 talpid-types.workspace = true
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["fs", "process", "rt-multi-thread"] }
-tokio-stream = { version = "0.1", features = ["io-util"] }
+tokio-stream = { workspace = true, features = ["io-util"] }
 tokio-util = { workspace = true, features = ["rt"] }
 tun = { workspace = true }
 tunnel-obfuscation = { path = "../tunnel-obfuscation", features = ["gotatun"] }
@@ -47,6 +47,7 @@ netlink-packet-route = { workspace = true }
 netlink-proto = { workspace = true }
 rtnetlink = { workspace = true }
 talpid-dbus = { workspace = true }
+zbus.workspace = true
 zerocopy = { workspace = true, features = ["derive"] }
 
 [target."cfg(unix)".dependencies]

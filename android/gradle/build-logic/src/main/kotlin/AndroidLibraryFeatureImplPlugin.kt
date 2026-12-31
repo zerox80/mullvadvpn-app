@@ -11,8 +11,12 @@ class AndroidLibraryFeatureImplPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             apply(plugin = "mullvad.android-library")
+            // Included in the feature plugin since almost all features include a visual aspect that
+            // uses compose
+            apply(plugin = "mullvad.android-library-compose")
             apply(plugin = "mullvad.unit-test")
             apply(plugin = "mullvad.android-library-instrumented-test")
+            apply(plugin = "mullvad.metro")
 
             extensions.configure<LibraryExtension> {
                 testOptions.animationsDisabled = true
@@ -34,7 +38,7 @@ class AndroidLibraryFeatureImplPlugin : Plugin<Project> {
 
             extensions.configure<AndroidJUnitPlatformExtension> {
                 instrumentationTests {
-                    version.set(libs.findPlugin("junit5.android").get().get().version.strictVersion)
+                    version.set(libs.findVersion("junit5-android").get().requiredVersion)
                     includeExtensions.set(true)
                 }
             }
@@ -43,6 +47,7 @@ class AndroidLibraryFeatureImplPlugin : Plugin<Project> {
                 "implementation"(project(":lib:model"))
                 "implementation"(project(":lib:common"))
                 "implementation"(project(":lib:common-compose"))
+                "implementation"(project(":lib:di"))
                 "implementation"(project(":lib:ui:theme"))
                 "implementation"(project(":lib:ui:designsystem"))
                 "implementation"(project(":lib:ui:component"))
@@ -52,6 +57,8 @@ class AndroidLibraryFeatureImplPlugin : Plugin<Project> {
                 "implementation"(libs.findLibrary("kermit").get())
                 "implementation"(libs.findLibrary("compose.icons.extended").get())
                 "implementation"(libs.findLibrary("androidx.lifecycle.viewmodel").get())
+                "implementation"(libs.findLibrary("metro.viewmodel").get())
+                "implementation"(libs.findLibrary("metro.viewmodel.compose").get())
 
                 "testImplementation"(project(":lib:common-test"))
 

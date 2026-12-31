@@ -4,12 +4,8 @@ import android.content.Context
 import android.content.res.XmlResourceParser
 import co.touchlab.kermit.Logger
 import java.util.Locale
-import kotlin.collections.set
-import kotlin.collections.toMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -17,31 +13,46 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 
-typealias Translations = Map<String, String>
-
-fun Translations.lookup(key: String): String = getOrDefault(key, key)
+data class LocationTranslations(
+    val target: Locale,
+    val translations: Map<String, String>,
+) {
+    fun lookup(key: String): String = translations.getOrDefault(key, key)
+}
 
 class RelayLocationTranslationRepository(
     val context: Context,
     localeRepository: LocaleRepository,
-    externalScope: CoroutineScope = MainScope(),
-    val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    externalScope: CoroutineScope,
+    val ioDispatcher: CoroutineDispatcher,
 ) {
-    val translations: StateFlow<Translations> =
+    val translations: StateFlow<LocationTranslations> =
         localeRepository.currentLocale
             .filterNotNull()
             .map { loadTranslations(it) }
-            .stateIn(externalScope, SharingStarted.Eagerly, emptyMap())
+            .stateIn(
+                externalScope,
+                SharingStarted.Eagerly,
+                LocationTranslations(
+                    Locale.Builder().setLanguage(DEFAULT_LANGUAGE).build(),
+                    emptyMap(),
+                ),
+            )
 
-    private suspend fun loadTranslations(locale: Locale): Translations =
-        withContext(dispatcher) {
+    private suspend fun loadTranslations(locale: Locale): LocationTranslations =
+        withContext(ioDispatcher) {
             Logger.d("Updating translations based on $locale")
-            if (locale.language == DEFAULT_LANGUAGE) emptyMap()
-            else {
-                // Load current translations
-                val xml = context.resources.getXml(R.xml.relay_locations)
-                xml.loadRelayTranslation()
-            }
+            LocationTranslations(
+                target = locale,
+                translations =
+                    if (locale.language == DEFAULT_LANGUAGE) {
+                        emptyMap()
+                    } else {
+                        // Load current translations
+                        val xml = context.resources.getXml(R.xml.relay_locations)
+                        xml.loadRelayTranslation()
+                    },
+            )
         }
 
     private fun XmlResourceParser.loadRelayTranslation(): Map<String, String> {

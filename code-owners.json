@@ -38,7 +38,8 @@
     ".github/workflows/ios*",
     "ci/ios/**",
     "ios/**",
-    "mullvad-ios/**"
+    "mullvad-ios/**",
+    "dist-assets/maybenot_machines"
   ],
   "appteam-android": [
     "android/**",
@@ -48,7 +49,8 @@
     "scripts/check-apostrophe-style",
     "mullvad-jni/**",
     ".github/workflows/android-*",
-    "building/install-cyclonedx.sh"
+    "building/install-cyclonedx.sh",
+    "nix/android*"
   ],
   "appteam-lead": [
     ".github/pinact.yml",

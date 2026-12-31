@@ -1,6 +1,8 @@
 package net.mullvad.mullvadvpn.lib.ui.component
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -9,20 +11,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 
-private val PRESS_EFFECT_TIME_SPAN: Duration = 1000.milliseconds
-
 @Suppress("LongParameterList")
 @Composable
 fun AnimatedIconButton(
+    modifier: Modifier = Modifier,
     defaultIcon: ImageVector,
     secondaryIcon: ImageVector,
-    pressEffectDuration: Duration = PRESS_EFFECT_TIME_SPAN,
+    pressEffectDuration: Duration = AnimatedIconButtonDefaults.pressEffectDuration,
     defaultIconTint: Color,
     secondaryIconTint: Color,
     contentDescription: String,
@@ -38,6 +42,7 @@ fun AnimatedIconButton(
     }
 
     IconButton(
+        modifier = modifier,
         onClick = {
             when (state) {
                 ButtonState.IDLE -> {
@@ -75,8 +80,52 @@ fun AnimatedIconButton(
     }
 }
 
+@Suppress("LongParameterList")
+@Composable
+fun AnimatedIcon(
+    modifier: Modifier = Modifier,
+    defaultIcon: ImageVector,
+    secondaryIcon: ImageVector,
+    defaultIconTint: Color,
+    secondaryIconTint: Color,
+    contentDescription: String,
+    state: AnimatedIconState,
+) {
+
+    Box(
+        modifier = modifier.size(40.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        AnimatedContent(targetState = state, label = contentDescription) { targetState ->
+            val imageVector: ImageVector
+            val tint: Color
+            when (targetState) {
+                AnimatedIconState.DEFAULT -> {
+                    imageVector = defaultIcon
+                    tint = defaultIconTint
+                }
+                AnimatedIconState.SECONDARY -> {
+                    imageVector = secondaryIcon
+                    tint = secondaryIconTint
+                }
+            }
+
+            Icon(imageVector = imageVector, contentDescription = contentDescription, tint = tint)
+        }
+    }
+}
+
 enum class ButtonState {
     IDLE,
     TOGGLED,
     PRESSED,
+}
+
+enum class AnimatedIconState {
+    DEFAULT,
+    SECONDARY,
+}
+
+object AnimatedIconButtonDefaults {
+    val pressEffectDuration: Duration = 1000.milliseconds
 }

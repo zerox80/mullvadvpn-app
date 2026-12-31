@@ -18,12 +18,6 @@ class IncludeAllNetworksPage: Page {
         waitForPageToBeShown()
     }
 
-    @discardableResult func tapBackButton() -> Self {
-        // Workaround for setting accessibility identifier on navigation bar button being non-trivial
-        app.buttons.matching(identifier: "Settings").allElementsBoundByIndex.last?.tap()
-        return self
-    }
-
     @discardableResult func tapEnableIncludeAllNetworks() -> Self {
         app.switches[.includeAllNetworksSwitch].switches.firstMatch.tap()
         return self
